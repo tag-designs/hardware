@@ -73,8 +73,9 @@ Above the parts (U3 is the tallest there, top z 1.21) the feet join a slab
 whose underside is at z 1.6.
 
 The lids float on their screws, which are at x −5, between the feet and the
-far end, so tightening the screws loads both ends. Both lids end at the board's
-far edge.
+far end, so tightening the screws loads both ends. Each lid ends at its far
+bearing area: the battery lid at the pouch's far edge (x −15), the no-battery
+lid at its J401 block (x −18.75).
 
 - **Battery lid.** Its flat underside bears on the pouch top, across the whole
   9 × 10.5 pouch. A pouch sitting high or low only tilts the lid, by about 1°

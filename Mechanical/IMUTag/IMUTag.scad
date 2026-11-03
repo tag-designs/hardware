@@ -202,7 +202,9 @@ lid_far_block_gap = 0.2;
 lid_far_block_min = [board_x[0] + 0.25, -2.7];
 lid_far_block_max = [-15.75, 2.9];
 
-lid_body_x = [board_x[0], lid_foot_plus_x[1]];
+// Each lid ends at its far bearing area: the battery lid at the pouch's far
+// edge, the no-battery lid at its J401 block.
+function lid_body_x(nb) = [nb ? lid_far_block_min[0] : lipo_min[0], lid_foot_plus_x[1]];
 lid_body_halfwidth = board_half_width;
 dowel_relief_radius = 1.1;
 
@@ -221,7 +223,7 @@ version_string = "IMUTAG";
 base_text_pos = [-15.0, 0, -seat_height];
 lid_text_pos = [post_center[0], 0, lid_body_height];
 lid_nb_text = "TEST";
-lid_nb_text_pos = [(lid_body_x[0] + post_center[0] - post_radius) / 2, 0, lid_body_height];
+lid_nb_text_pos = [(lid_body_x(true)[0] + post_center[0] - post_radius) / 2, 0, lid_body_height];
 
 marker_size_base = 3.5;            // glyph 1.99 x 1.92
 marker_size_lid = 5;               // glyph 2.81 x 2.70
@@ -376,7 +378,8 @@ module makeBase() {
 module lid_solid(nb) {
     z = lid_z(nb);
     crossbar_with_holes(lid_body_height, lid_end_height, screw_hole_radius);
-    box_from([lid_body_x[0], -lid_body_halfwidth], [lid_body_x[1], lid_body_halfwidth],
+    bx = lid_body_x(nb);
+    box_from([bx[0], -lid_body_halfwidth], [bx[1], lid_body_halfwidth],
              0, lid_body_height);
     // Slab over the pogo end, and the two feet below it.
     box_from([lid_slab_x[0], -lid_slab_halfwidth], [lid_slab_x[1], lid_slab_halfwidth],
