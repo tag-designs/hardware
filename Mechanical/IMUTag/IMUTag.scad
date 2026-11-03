@@ -3,7 +3,8 @@ $fn = 120; // steps in generating circles
 makelid = true;
 makebase = true;
 // Second lid, for testing a board before its LiPo is fitted: it sits lower,
-// with the same contacts (TAGCASE-PROCESS.md step 6).
+// and its far end bears on the J401 pads instead of the pouch
+// (TAGCASE-PROCESS.md step 6).
 lid_no_battery = false;
 makeassembly = false;  // base + lid in place, with the tag as simple solids
 makechecks = false;    // interference volumes only; should render empty
@@ -14,9 +15,10 @@ makechecks = false;    // interference volumes only; should render empty
 //   - the old lid's pogo block came down across the BMM350 magnetometer (U2),
 //     C4, C505 and C506; these lids press only bare board, on two feet that
 //     straddle the pogo pins;
-//   - the old far block (underside z 2.8) landed on the LiPo, which lies flat
-//     on the board top over x -15..-6; these lids' far block rests on the base,
-//     beyond the board end, so the LiPo is never loaded;
+//   - the old far block (underside z 2.8) came down on the edge of the LiPo,
+//     which lies flat on the board top over x -15..-6; the battery lid bears
+//     on the pouch's top with its flat underside instead, and the no-battery
+//     lid's far block on the bare J401 pads;
 //   - seat height from the 855 drawing with 1.0 compression, as BitTag.scad.
 //
 // All dimensions are millimetres. Coordinates are centred on J201 (the pogo
@@ -168,10 +170,12 @@ lid_preview_z = 10;
 lid_body_height = 3;
 lid_end_height = 4;
 
-// Lid underside when seated. The battery lid clears the pouch by
-// lid_top_gap; the no-battery lid sits as low as the inserts allow.
-lid_top_gap = 0.5;
-lid_battery_z = lipo_top_z + lid_top_gap;    // 4.59
+// Lid underside when seated. The battery lid's flat underside bears on the
+// pouch top. The screws (x -5) lie between the pouch and the pogo-end feet,
+// so tightening them loads both. A pouch sitting high or low only tilts the
+// lid, by about 1 degree per 0.15, and the feet still reach the board. The
+// no-battery lid sits as low as the inserts allow.
+lid_battery_z = lipo_top_z;                  // 4.09
 lid_nb_z = 2.8;                              // 1.8 above the post tops
 insert_proud_allowance = 1.0;
 lid_post_clearance_min = 0.5;
@@ -190,14 +194,15 @@ lid_slab_bottom_z = 1.6;
 lid_slab_x = [-4.0, 2.25];                   // 2.0 clear of the pouch end
 lid_slab_halfwidth = 5.5;
 
-// Far block: rests on the base top beyond the board's far end, not on the
-// board, whose far end is all LiPo tab and J401. 0.2 short, so the pogo end
+// No-battery lid's far block: with no pouch fitted it bears on the bare J401
+// pads, where the pouch tab would be soldered (courtyard x -18.25..-15.75,
+// y -2.7..2.9), 0.25 in from the board end. It is 0.2 short, so the pogo end
 // seats first and screw tension closes the gap.
 lid_far_block_gap = 0.2;
-lid_far_block_x = [-22.5, -19.5];
-lid_far_block_halfwidth = 4.0;
+lid_far_block_min = [board_x[0] + 0.25, -2.7];
+lid_far_block_max = [-15.75, 2.9];
 
-lid_body_x = [lid_far_block_x[0], lid_foot_plus_x[1]];
+lid_body_x = [board_x[0], lid_foot_plus_x[1]];
 lid_body_halfwidth = board_half_width;
 dowel_relief_radius = 1.1;
 
@@ -216,7 +221,7 @@ version_string = "IMUTAG";
 base_text_pos = [-15.0, 0, -seat_height];
 lid_text_pos = [post_center[0], 0, lid_body_height];
 lid_nb_text = "TEST";
-lid_nb_text_pos = [(lid_far_block_x[0] + post_center[0] - post_radius) / 2, 0, lid_body_height];
+lid_nb_text_pos = [(lid_body_x[0] + post_center[0] - post_radius) / 2, 0, lid_body_height];
 
 marker_size_base = 3.5;            // glyph 1.99 x 1.92
 marker_size_lid = 5;               // glyph 2.81 x 2.70
@@ -381,10 +386,10 @@ module lid_solid(nb) {
                  board_top_z - z, lid_body_height);
     box_from([lid_foot_plus_x[0], lid_foot_plus_y[0]], [lid_foot_plus_x[1], lid_foot_plus_y[1]],
              board_top_z - z, lid_body_height);
-    // Far block, on the base top.
-    box_from([lid_far_block_x[0], -lid_far_block_halfwidth],
-             [lid_far_block_x[1], lid_far_block_halfwidth],
-             base_top_z + lid_far_block_gap - z, lid_body_height);
+    // No-battery lid: far block, on the J401 pads.
+    if (nb)
+        box_from(lid_far_block_min, lid_far_block_max,
+                 board_top_z + lid_far_block_gap - z, lid_body_height);
 }
 
 module makeLid(nb=lid_no_battery) {
@@ -434,9 +439,10 @@ module tag_board() {
     translate([0, 0, tag_check_lift]) { tag_board_bare(); tag_parts(); }
 }
 
-module lipo(d=[0, 0], g=0) {
+// g grows it in x and y; gz on top, where the battery lid bears.
+module lipo(d=[0, 0], g=0, gz=0) {
     translate([d[0], d[1], 0]) {
-        box_from(lipo_min - [g, g], lipo_max + [g, g], lipo_bottom_z - g, lipo_top_z + g);
+        box_from(lipo_min - [g, g], lipo_max + [g, g], lipo_bottom_z - g, lipo_top_z + gz);
         box_from(lipo_tab_min - [g, g], lipo_tab_max + [g, g], board_top_z + 0.001, lipo_tab_top_z + g);
     }
 }
@@ -481,7 +487,9 @@ if (makechecks) {
         intersection() { lid_in_place(nb); insert_allowance(); }
         intersection() { lid_in_place(nb); dowel_tops(); }
     }
-    for (d = lipo_shifts) intersection() { lid_in_place(false); lipo(d, lipo_gap_min); }
+    // The battery lid's underside rests on the pouch top; nothing else of the
+    // lid comes within lipo_gap_min of the pouch, wherever it is placed.
+    for (d = lipo_shifts) intersection() { lid_in_place(false); lipo(d, lipo_gap_min, 0); }
     // Design rules as geometry: anything here is a violation.
     if (pogo_compression < pogo_mid_stroke || pogo_compression > pogo_max_stroke - 0.3)
         cube(1);

@@ -31,12 +31,13 @@ POST_TOP = 1.0                     # base_top_z
 PIN = (-8.5, 10.0)                 # lipo-base alignment pins
 BASE_PCB_THICKNESS = 1.6
 BOARD_TOP = 0.4
-LID_DROP = {False: 4.09 + 0.5 - BOARD_TOP,  # lid_battery_z - board top
+LID_DROP = {False: 4.09 - BOARD_TOP,        # lid_battery_z (pouch top) - board top
             True: 2.8 - BOARD_TOP}          # lid_nb_z - board top
+POUCH_X = (-15.0, -6.0)                     # lipo_min/max x, for the tilt
 FEET = [((-1.99, -1.29), (-5.5, -2.2)),
         ((-1.99, -1.29), (-0.16, 5.5)),
         ((1.57, 2.25), (-3.45, 3.45))]
-FAR_BLOCK = ((-22.5, -19.5), (-4.0, 4.0))
+FAR_BLOCK = ((-18.75, -15.75), (-2.7, 2.9))  # no-battery lid, on the J401 pads
 INSERT_PROUD_ALLOWANCE = 1.0
 LIPO_GAP_MIN = 0.3
 
@@ -205,21 +206,37 @@ for nb, label, mesh, raw in ((True, "no-battery lid", lid_nb_mesh, lid_nb_raw),
     # Seats where its feet first meet the board.
     seat_z = max(top_under(tag, f) for f in FEET)
     z = seat_z + LID_DROP[nb]
+    print("\n%s: feet on z %.3f, underside z %.3f, %.3f above the post tops" % (label, seat_z, z, z - POST_TOP))
+    if not nb:
+        # The underside bears on the pouch top. Where the pouch stands proud
+        # of the design height, the lid tilts about the feet onto it; check
+        # it raised by that much, which only opens the gaps at the pogo end.
+        proud_by = pouch.BoundBox.ZMax - z
+        span = (POUCH_X[0] + POUCH_X[1]) / 2 - FEET[0][0][0]
+        print("    pouch top %.3f: %+.3f against the design height; lid tilt %.2f deg"
+              % (pouch.BoundBox.ZMax, proud_by, abs(proud_by / span) * 57.2958))
+        z += max(proud_by, 0) + 0.001
     lid = raw.copy()
     lid.translate(Vector(0, 0, z))
-    print("\n%s: feet on z %.3f, underside z %.3f, %.3f above the post tops" % (label, seat_z, z, z - POST_TOP))
     must_clear("%s vs components (feet 0.2 clear)" % label, lid, components, 0.2)
     must_clear("%s vs board and pads" % label, lid,
                Part.makeCompound([pcb, parts[pad_name]]).translated(Vector(0, 0, -0.001)))
     if not nb:
-        must_clear("%s vs LiPo" % label, lid, lipo, LIPO_GAP_MIN)
+        must_clear("%s vs LiPo (bears on the pouch top)" % label, lid, lipo)
+        # Everything but the flat underside keeps LIPO_GAP_MIN from the
+        # pouch's sides and tab.
+        must_clear("%s vs LiPo sides and tab" % label, lid,
+                   lipo.cut(Part.makeBox(40, 40, 1, Vector(-30, -20, pouch.BoundBox.ZMax - 0.5))),
+                   LIPO_GAP_MIN)
     must_clear("%s vs base" % label, lid, base)
     for d in dowels:
         must_clear("%s vs dowel at y %+.1f" % (label, d.BoundBox.Center.y), lid, d)
     must_clear("%s vs inserts %.1f proud" % (label, INSERT_PROUD_ALLOWANCE), lid, proud, 0.5)
-    (x0, x1), (y0, y1) = FAR_BLOCK
-    far = lid.common(Part.makeBox(x1 - x0 - 0.1, y1 - y0 - 0.1, 20, Vector(x0 + 0.05, y0 + 0.05, -5)))
-    print("    %-48s %.3f" % ("far block to base top", far.BoundBox.ZMin - POST_TOP))
+    if nb:
+        (x0, x1), (y0, y1) = FAR_BLOCK
+        far = lid.common(Part.makeBox(x1 - x0 - 0.1, y1 - y0 - 0.1, 20, Vector(x0 + 0.05, y0 + 0.05, -5)))
+        print("    %-48s %.3f" % ("far block to J401 pads",
+                                     far.BoundBox.ZMin - top_under(tag, FAR_BLOCK)))
     if not nb:
         add_mesh("Lid", moved_mesh(mesh, (0, 0, z)))
 
