@@ -244,10 +244,10 @@ lid_end_height = 4;
 //   the tallest top part, PresTag U2 (LPS27HHW, top z 2.25), by 0.55;
 //   the dowels, through dowel_relief holes, whatever their length.
 lid_nb_pogo_block_drop = 2.4;
-// Battery lid. The body runs on over the cell, so the drop is the MS920 stack
-// plus a 0.2 gap, counted from the bare board top: if the block lands beside
-// the tab foot instead of on it, the cell still clears. With the tab under it
-// the gap is 0.35 (MS920) / 0.5 (MS621), so the cell is retained, not loaded.
+// Battery lid. The drop is the MS920 stack plus a 0.2 gap, counted from the
+// bare board top: if the block lands beside the tab foot instead of on it,
+// the cell still clears. With the tab under it the gap is 0.35 (MS920) / 0.5
+// (MS621), so the cell is never loaded.
 lid_cell_gap = 0.2;
 lid_pogo_block_drop = ms920_stack_height + lid_cell_gap;
 lid_pogo_block_x = [-0.9, 0.9];    // over the pins (x +-0.635), short of the cell tabs' rise
@@ -263,9 +263,9 @@ lid_far_block_gap = 0.2;
 lid_far_block_min = [board_far_x + 0.25, -2.3];
 lid_far_block_max = [-9.35, -1.43];
 
-// The battery lid covers the cell out to the base end; the no-battery lid
-// stops at the pogo block.
-function lid_body_x(nb) = [lid_far_block_min[0], nb ? lid_pogo_block_x[1] : base_x[1]];
+// Both lids stop at the pogo block. The cell is held by its soldered tabs,
+// so the lid does not run on over it (designer, 2026-11-03).
+function lid_body_x(nb) = [lid_far_block_min[0], lid_pogo_block_x[1]];
 lid_body_y = [-4.5, 4.5];
 dowel_relief_radius = 1.1;
 

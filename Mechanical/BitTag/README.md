@@ -120,13 +120,14 @@ it lands on the cell's tab foot, which runs out over the J401 pads to x −0.74.
 |---|---|---|
 | pogo-end block drop | 2.4 | 3.05 = MS920 stack 2.85 + 0.2 |
 | underside, 0.4 board | z 2.8 | z 3.45 (bare board), 3.6 on the tab foot |
-| body | stops at the pogo block (x 0.9) | runs on over the cell to x 6.6 |
+| body | stops at the pogo block (x 0.9) | stops at the pogo block (x 0.9) |
 | cell clearance | — | ≥ 0.2 to an MS920 even if the block misses the tab foot; 0.35 on it (MS621 0.5) |
 | far block | drop − 0.2 | drop − 0.2 |
 | text | `BTAG`, `TEST` | `BTAG` |
 
-The battery lid covers and retains the cell (it cannot lift more than the
-gap) without ever loading it, so the pogo force always goes through the board.
+Neither lid runs on over the cell, which is held by its soldered tabs
+(designer, 2026-11-03; an earlier battery lid covered it out to x 6.6). The
+cell is never loaded, so the pogo force always goes through the board.
 
 **Far block.** The only board top near the far end that is free on every
 board is a 1.5 × 0.9 patch at x −10.89…−9.35, y −2.3…−1.43: 0.25 in from the
@@ -192,8 +193,8 @@ board/base pairs, no overlaps.**
 On every board:
 - **No-battery lid:** underside 1.79 above the post tops (1.99 on v7). The
   far block is 0.200 above the board when the pogo block has seated.
-- **Battery lid:** clears the cell by 0.35 for an MS920 and 0.50 for an
-  MS621, with the tab foot excluded. It is 1.635 over 1.0-proud inserts, and
+- **Battery lid:** clears the cell by 0.70 for both cells, with the tab foot
+  excluded (it no longer runs on over the cell). It is 1.635 over 1.0-proud inserts, and
   the far block is 0.395 above the board.
 - **Dowel tops:** z 2.655 on the main base, 2.455 on the v6 base.
 - **Insulator top:** z −0.98 on the main base, −1.18 on the v6 base.
