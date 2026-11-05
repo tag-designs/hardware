@@ -331,8 +331,14 @@ mask, or a house-standard via:
 - Ask whether this footprint or pattern has been fabricated before, and check
   sibling boards for the same pattern — it is usually a house convention.
 - Check the fab outputs of boards that *were* built (`pcbway_production/`,
-  `jlcpcb/`) rather than reasoning only from the current board file. Only
-  BitTagNG, PresTag, CompassTag and BitTag have been fabbed.
+  `jlcpcb/`) rather than reasoning only from the current board file. Of the
+  tags, only BitTagNG, PresTag, CompassTag and BitTag have been fabbed. Bases
+  known to be fabbed: `tag-breakout-l432v1`, `tag-breakout-l432-u375-lipo-v1`,
+  `tag-breakout-u375-v2` and `tag-breakout-u375-smps-v1` (ordered 2026-08-21).
+  `tag-breakout-u375-smps` (no `-v1`) is an undeveloped copy of `u375-v2`, now in
+  `BoardDesigns/Archive/`. `tag-breakout-l432v2` was *not*, despite having a
+  complete `jlcpcb/` package; a fab package is not evidence of an order (see
+  `BoardDesigns/Bases/README.md`).
 - **Gerber `RoundRect` aperture macro corner coordinates are the centres of the
   corner circles, not the outer extents** — add 2r to width and height. Reading
   them as extents produced a bogus 25% exposed-pad paste figure where the true
