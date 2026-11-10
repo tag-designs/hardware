@@ -44,8 +44,9 @@ tag-board.step: $(BOARD)
 	$(KICAD_CLI) pcb export step --include-pads --user-origin=149x108mm -f -o $@ $(BOARD)
 
 # Base, lid, tag, both cells, base PCB, pogo connector and dowel pins in
-# BitPresTagBMP585-assembly.FCStd, with an interference report.
-assembly: $(STLS) tag-board.step assemble.py
+# BitPresTagBMP585-assembly.FCStd. Writes assembly.log and fails on any unmet
+# requirement (../tools/fitcheck.py).
+assembly: $(STLS) tag-board.step assemble.py ../tools/fitcheck.py
 	$(FREECADCMD) assemble.py
 
 clean:

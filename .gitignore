@@ -60,10 +60,10 @@ __pycache__/
 Mechanical/*/check.log
 Mechanical/*/check-*.log
 Mechanical/*/check.stl
-# BitTag case: `make assembly` log and the per-board STEPs it exports from KiCad
-Mechanical/BitTag/assembly.log
+# Tag-case `make assembly` report (tools/fitcheck.py); BitTag's and IMUTag's
+# tag STEPs, exported from KiCad
+Mechanical/*/assembly.log
 Mechanical/BitTag/tag-*.step
-Mechanical/IMUTag/assembly.log
 Mechanical/IMUTag/tag-board.step
 Mechanical/IMUTag/check.log
 Mechanical/IMUTag/check.stl

@@ -39,7 +39,7 @@ BOARD := ../../BoardDesigns/Tags/imutag-smps/imutag-smps.kicad_pcb
 tag-board.step: $(BOARD)
 	$(KICAD_CLI) pcb export step --subst-models --include-pads -f --user-origin=159x107.25mm -o $@ $(BOARD)
 
-assembly: $(STLS) tag-board.step assemble.py
+assembly: $(STLS) tag-board.step assemble.py ../tools/fitcheck.py
 	$(FREECADCMD) assemble.py
 
 clean:

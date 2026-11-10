@@ -201,14 +201,31 @@ OpenSCAD -o neg.stl -D makechecks=true -D 'battery_stop_height=1.0' <case>.scad
 
 **`make assembly`** is the real check. It runs `kicad-cli pcb export step
 --include-pads --user-origin=<cx>x<cy>mm`, which gives the actual board with
-every component model and the MS621. Then `assemble.py` builds the `.FCStd`
-and reports. To reuse it for another board, change the constants at its top:
+every component model and the MS621. Then `assemble.py` builds the `.FCStd`,
+writes the report to `assembly.log`, and **exits non-zero if any requirement
+fails**, so `make assembly` fails with it.
 
-- `POGO`, `PIN_Y`, `J401_X`, `J201_PADS`;
-- the cell list;
+The machinery is shared, in `tools/fitcheck.py`: loading the KiCad STEP and
+the STLs, the MS920 on the J401 pads, the tag base (base PCB, 855 connector,
+the drawing's insulator, dowels) at a given pogo compression, and the
+requirement report. Each case's `assemble.py` is only its constants and its
+requirements, so to reuse one for another board, copy the nearest case's and
+change:
+
+- `POGO`, `PINS`, `J401_X`, the lid block rectangles and drops;
+- the cell list, or `cell_prefix=None` for a tag without a coin cell;
 - the `--user-origin` in the Makefile.
 
-Gotchas found while writing it:
+Every measured number is a requirement. `fit.clear(label, a, b, min_gap)` fails
+on any overlap or a gap under `min_gap`; `fit.need(label, value, lo, hi)` fails
+outside the bounds; `fit.block_gap()` measures a lid block over the part it
+bears on (by default it must be > 0, so the pogo end seats first, and ≤ 0.5,
+which screw tension closes). Use `fit.info()` only for numbers that are context,
+not requirements. Each `assemble.py` names its margins at the top
+(`MIN_TOP_PART_GAP`, …); a margin is a design decision, so change it in one
+place and say why in the case README's **Settled** section.
+
+Gotchas found while writing it (`tools/fitcheck.py` handles each):
 
 - `Import.insert` gives each part its **local** placement. Use
   `o.getGlobalPlacement()`. `Part.read` flattens correctly but loses the part

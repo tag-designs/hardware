@@ -63,8 +63,9 @@ tag-PresTag-v5.step: $(PRESTAG_V5)
 TAG_STEPS := tag-BitTagv7.step tag-BitTagNG.step tag-PresTag.step tag-PresTag-v5.step tag-PresTag-v6.step
 
 # Bases, lids, every tag with both cells, the base PCB, pogo connector and
-# dowel pins in BitTag-assembly.FCStd, with an interference report.
-assembly: $(STLS) $(TAG_STEPS) assemble.py
+# dowel pins in BitTag-assembly.FCStd. Writes assembly.log and fails on any
+# unmet requirement (../tools/fitcheck.py).
+assembly: $(STLS) $(TAG_STEPS) assemble.py ../tools/fitcheck.py
 	$(FREECADCMD) assemble.py
 
 clean:
