@@ -7784,82 +7784,6 @@
 				)
 			)
 		)
-	)	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 205.74 34.29 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6d102340-f1b5-45b7-9bc0-57c31a593066")
-		(property "Reference" "#FLG0103"
-			(at 203.835 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 199.39000000000001 34.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 205.74 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 205.74 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 205.74 34.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9854030e-1e15-4998-911c-c49bc1d6fe76")
-		)
-		(instances
-			(project "UIUCTag"
-				(path "/e44ca67a-43be-444b-8652-f54825a2eb6f"
-					(reference "#FLG0103")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8251,7 +8175,7 @@
 				)
 			)
 		)
-		(property "MFN" "AVX"
+		(property "MFN" "Murata"
 			(at 0 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8262,7 +8186,7 @@
 				)
 			)
 		)
-		(property "MPN" "04026D226MAT2A"
+		(property "MPN" "GRM155R60J226ME11D"
 			(at 0 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8273,7 +8197,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2179118"
+		(property "LCSC" "C415703"
 			(at 245.11 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -9915,6 +9839,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 205.74 34.29 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6d102340-f1b5-45b7-9bc0-57c31a593066")
+		(property "Reference" "#FLG0103"
+			(at 203.835 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 199.39 34.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 205.74 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9854030e-1e15-4998-911c-c49bc1d6fe76")
+		)
+		(instances
+			(project "UIUCTag"
+				(path "/e44ca67a-43be-444b-8652-f54825a2eb6f"
+					(reference "#FLG0103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VCC")
 		(at 19.05 143.51 0)
 		(unit 1)
@@ -11471,7 +11472,7 @@
 				)
 			)
 		)
-		(property "MFN" "AVX"
+		(property "MFN" "Murata"
 			(at 10.16 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -11482,7 +11483,7 @@
 				)
 			)
 		)
-		(property "MPN" "04026D226MAT2A"
+		(property "MPN" "GRM155R60J226ME11D"
 			(at 10.16 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -11493,7 +11494,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2179118"
+		(property "LCSC" "C415703"
 			(at 255.27 39.37 0)
 			(hide yes)
 			(show_name no)

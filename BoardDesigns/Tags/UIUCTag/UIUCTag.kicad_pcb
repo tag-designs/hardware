@@ -516,7 +516,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2179118"
+		(property "LCSC" "C415703"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -528,7 +528,7 @@
 				)
 			)
 		)
-		(property "MFN" "AVX"
+		(property "MFN" "Murata"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -552,7 +552,7 @@
 				)
 			)
 		)
-		(property "MPN" "04026D226MAT2A"
+		(property "MPN" "GRM155R60J226ME11D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -879,7 +879,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/clkout")
 			(pinfunction "CLKOUT_1")
-			(pintype "input")
+			(pintype "output")
 			(solder_mask_margin 0.102)
 			(uuid "39199f5b-2f87-4045-aa77-136fe759f69f")
 		)
@@ -889,7 +889,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "unconnected-(U501-~{INT}-Pad2)")
 			(pinfunction "~{INT}_2")
-			(pintype "input+no_connect")
+			(pintype "open_collector+no_connect")
 			(solder_mask_margin 0.102)
 			(uuid "4b45de70-32b3-440b-86cc-4659a9349ab5")
 		)
@@ -909,7 +909,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/SDA")
 			(pinfunction "SDA_4")
-			(pintype "input")
+			(pintype "bidirectional")
 			(solder_mask_margin 0.102)
 			(uuid "ef8d7de6-85ac-4586-99ad-01272b9c93b7")
 		)
@@ -919,7 +919,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
 			(pinfunction "GND_5")
-			(pintype "power_out")
+			(pintype "power_in")
 			(solder_mask_margin 0.102)
 			(uuid "f063f0e6-39ed-405b-b532-8b3f84d6aa89")
 		)
@@ -939,7 +939,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "VIN")
 			(pinfunction "VDD_7")
-			(pintype "input")
+			(pintype "power_in")
 			(solder_mask_margin 0.102)
 			(uuid "40c73b43-b756-4626-8086-fd50c3225f97")
 		)
@@ -6885,7 +6885,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-NC-Pad2)")
 			(pinfunction "NC_2")
-			(pintype "output+no_connect")
+			(pintype "no_connect")
 			(uuid "496b60ba-5875-4dc8-8513-7f871fc69715")
 		)
 		(pad "3" smd rect
@@ -6894,7 +6894,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-RES-Pad3)")
 			(pinfunction "RES_3")
-			(pintype "output+no_connect")
+			(pintype "passive+no_connect")
 			(uuid "1a4bd19d-5e9d-4cfc-8199-b9dccf3ec927")
 		)
 		(pad "4" smd rect
@@ -6912,7 +6912,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-RES-Pad5)")
 			(pinfunction "RES_5")
-			(pintype "output+no_connect")
+			(pintype "passive+no_connect")
 			(uuid "8efe65ae-3a09-4401-b852-0f40ae29f33e")
 		)
 		(pad "6" smd rect
@@ -7002,7 +7002,7 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "unconnected-(U2-NC-Pad15)")
 			(pinfunction "NC_15")
-			(pintype "passive+no_connect")
+			(pintype "no_connect")
 			(uuid "83021561-7a17-42fd-9228-0a9e8d23a212")
 		)
 		(pad "16" smd rect
@@ -7111,7 +7111,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2179118"
+		(property "LCSC" "C415703"
 			(at 293.56 -210.082 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -7124,7 +7124,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MFN" "AVX"
+		(property "MFN" "Murata"
 			(at 293.56 -210.082 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -7150,7 +7150,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "04026D226MAT2A"
+		(property "MPN" "GRM155R60J226ME11D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
