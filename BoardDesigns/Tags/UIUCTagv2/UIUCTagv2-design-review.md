@@ -302,11 +302,14 @@ meaningful power.
 
 ## Housekeeping
 
-- **v1 files copied into this directory.** `UIUCTag-design-review.md` (v1's report),
-  `archive/` (BitPresTagBMP581 files plus `panel.kicad_pro`) and the duplicate
-  `um2237…(1).pdf` came across with the copy. The two `.kicad_pro` files in `archive/`
-  are one level down and did not reach the analyzer (`rules_source` is correct). The
-  stale review is worth deleting so it isn't mistaken for this board's.
+- **v1 files copied into this directory.** `archive/` (BitPresTagBMP581 files plus
+  `panel.kicad_pro`) and the duplicate `um2237…(1).pdf` came across with the copy. The
+  two `.kicad_pro` files in `archive/` are one level down and did not reach the analyzer
+  (`rules_source` is correct). A copy of v1's report, `UIUCTag-design-review.md`, also
+  came across; it was deleted on 2026-12-02 so it isn't mistaken for this board's. The
+  original is in `../UIUCTag/`.
+- **`datasheets/`** arrived as a 95 MB copy of the shared store, byte-identical, and was
+  restored to the house symlink `../../libraries/datasheets` on 2026-12-02.
 - **Schematic title block.** It still reads "BitTag with External Memory and BMP585",
   dated 2026-08-19, inherited through v1.
 - **`CMakeLists.txt`** said `add_board_renders(UIUCTag)` and now says
