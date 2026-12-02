@@ -90,7 +90,20 @@ With R2 the requirement is met by construction.
 Two further points worth carrying into firmware. The ADXL362 is driven from
 USART2 in synchronous mode, not from an SPI peripheral. And it is used only for
 activity detection, in its motion-activated wake-up mode, never in measurement
-mode: its `INT2` drives `PA0`/`WKUP1` to wake the processor.
+mode: its `INT2` drives `PA0`/`WKUP1` to wake the processor, and `INT1` is left
+unconnected.
+
+!!! warning "The wake line is INT2, not INT1"
+
+    Accelerometer pin 9 goes to `WKUP1`. On the ADXL362 that pin is `INT2`, so
+    firmware must map `AWAKE` to `INTMAP2`, as BitTag does. The first ADXL362
+    firmware (UIUCTag 3.0.0) carried the ADXL367 build's `INT1` mapping over;
+    the wake line then read high continuously and every activity bucket logged
+    100%. UIUCTag 3.1.0 (software `fb9d1e0f`, 2026-12-02) maps `INT2` and uses
+    BitTag's ADXL362 wake configuration: ±4 g, activity and inactivity both
+    referenced to the resting attitude (`ACT_INACT_CTL` 0x3F), inactivity at the
+    activity threshold. On the first board a still tag then logged 0% and a
+    20-30 s shake logged 95%, 95%, 0% across the minute's three buckets.
 
 !!! note "Why an ADXL362 and not the ADXL367"
 
@@ -101,35 +114,55 @@ mode: its `INT2` drives `PA0`/`WKUP1` to wake the processor.
 
 ## What it records
 
-Activity and altitude together. The accelerometer produces the same one-bit
-activity record a BitTag does, while the pressure sensor adds barometric
-altitude on its own schedule. Having both on one tag means an active period can
-be read alongside the altitude profile that accompanied it, rather than inferring
-one from the other.
+Activity and altitude together, in one 8-byte record a minute: the active
+seconds in each of the minute's three 20 s buckets, from the accelerometer's
+wake line, and one pressure and temperature reading. Having both on one tag
+means an active period can be read alongside the altitude profile that
+accompanied it, rather than inferring one from the other. The 4 MB flash holds
+524,288 records, **364 days** of continuous collection.
 
 ## Power
 
-Measured with the **ADXL367** accelerometer UIUCTag replaced, on firmware
-[`fw-v0.6`](https://github.com/tag-designs/software/releases/tag/fw-v0.6) at 2.4960 V from an unregulated 2.5 V cell, at the shipped
-300 s sample period. UIUCTag itself has not yet been measured.
+Measured on UIUCTag itself (ADXL362), firmware 3.1.0, software `fb9d1e0f`, at
+2.4961 V from a Joulescope standing in for the unregulated 2.5 V cell, on
+2026-12-02. One board; the running figure is a single 300 s window, an
+indication rather than a qualification.
 
 | State | Current |
 | --- | ---: |
-| `IDLE` | 0.16 µA |
-| `RUNNING`, 300 s period | **0.56 µA** |
-| `FINISHED` | 0.16 µA |
+| `IDLE` | 0.14 µA |
+| `RUNNING`, one record a minute, still | **0.81 µA** |
+| `FINISHED` | 0.14 µA |
 
-The ADXL362's wake-up mode draws 270 nA against the ADXL367's 180 nA (both from
-the datasheets), so expect UIUCTag to run about 0.09 µA higher, near 0.65 µA.
-That is an estimate, not a measurement. At 0.56 µA the cell alone gives roughly
-**410 days** recording on a 5.5 mAh cell and **820 days** on 11 mAh; at 0.65 µA,
-about **350** and **700**. Storage has not been analysed for this tag; PresTag,
-which carries the same 4 MB flash, turns out to be memory-limited rather than
-battery-limited over much of its range, so expect the same question here.
+That is 0.024 µA above the same firmware design on the ADXL367 board (0.79 µA),
+in line with the ADXL362's higher wake-up current (270 nA against 180 nA). The
+release check's running bound is 0.9 µA.
 
-Bring-up of the ADXL367 build measured about 0.76 µA running against the 0.56 µA
-above. The difference is real and unexplained; the likeliest cause is
-accelerometer configuration, since bring-up was still resolving a pegged ADXL367.
+**Where the running current goes.** Each minute record — waking, a BMP585
+conversion and an 8-byte flash write — costs about **17 µC**, measured as the
+0.23 µA rise when records went from every 5 minutes to every minute. That is
+0.29 µA of the 0.81. The rest, about **0.53 µA**, is the floor while running:
+RTC, the accelerometer in wake-up mode, and the processor's sleep. Activity is
+charged per wake, and BitTag measured it on the
+[activity test stand](https://github.com/tag-designs/hardware/blob/main/Mechanical/ActivityTestStand/SERVO-AND-TEST-PLAN.md)
+with the same ADXL362 configuration: about **1.3 µC per bout** at an 8-sample
+inactivity count (UIUCTag uses 10), and about 3.2 µC at 1 sample, when a bout
+breaks into several wakes. One minute record costs as much as about 13 bouts.
+
+**What a deployment gets.** Estimates from those figures, for a still tag and
+for the test stand's workload that is active about 20% of the time (0.09 bouts
+a second, about +0.12 µA):
+
+| Pressure every | Current, still / 20% active | 5.5 mAh cell | 11 mAh cell | Memory |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 min (as built) | 0.81 / 0.93 µA | 280 / 245 days | 560 / 490 days | **364 days** |
+| 2 min | 0.67 / 0.79 µA | 340 / 290 days | 680 / 580 days | 364 days |
+| 5 min | 0.59 / 0.70 µA | 390 / 325 days | 780 / 650 days | 364 days |
+
+On the 11 mAh cell the flash, not the battery, ends a deployment: records are
+written once a minute for the activity buckets, so storage fills in a year
+whatever the pressure rate. A slower pressure rate only extends a deployment
+on the 5.5 mAh cell, or if records are also written less often.
 
 Full log: [UIUCTag power results](https://github.com/tag-designs/software/blob/main/embedded/tags/UIUCTag/design/power-results.md).
 
