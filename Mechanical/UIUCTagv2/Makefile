@@ -12,22 +12,22 @@ lid: UIUCTagv2-lid.stl
 
 lid-nobattery: UIUCTagv2-lid-nobattery.stl
 
-UIUCTagv2-base.stl: $(SCAD)
+UIUCTagv2-base.stl: $(SCAD) board_outline.scad
 	$(OPENSCAD) -o $@ -D makebase=true -D makelid=false $(SCAD)
 
 # Exported at lid_preview_z=0, so the lid's underside is at z=0.
-UIUCTagv2-lid.stl: $(SCAD)
+UIUCTagv2-lid.stl: $(SCAD) board_outline.scad
 	$(OPENSCAD) -o $@ -D makebase=false -D makelid=true -D lid_preview_z=0 $(SCAD)
 
 # For testing a board before its coin cell is fitted; same screws.
-UIUCTagv2-lid-nobattery.stl: $(SCAD)
+UIUCTagv2-lid-nobattery.stl: $(SCAD) board_outline.scad
 	$(OPENSCAD) -o $@ -D makebase=false -D makelid=true -D lid_no_battery=true -D lid_preview_z=0 $(SCAD)
 
 # Base/tag, lid/board and lid/base interference. Passes when OpenSCAD reports
 # an empty top-level object and writes nothing.
 # Also fails on any OpenSCAD WARNING: an undefined variable once dropped the
 # no-battery lid's far block entirely and the interference check still passed.
-check: $(SCAD)
+check: $(SCAD) board_outline.scad
 	@rm -f check.stl check.log
 	@$(OPENSCAD) -o check.stl -D makechecks=true $(SCAD) > check.log 2>&1; \
 	if grep -q WARNING check.log; then grep WARNING check.log; echo "check: OPENSCAD WARNINGS"; exit 1; fi; \
@@ -39,6 +39,10 @@ check: $(SCAD)
 KICAD_CLI ?= /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
 FREECADCMD ?= /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd
 BOARD := ../../BoardDesigns/Tags/UIUCTagv2/UIUCTagv2.kicad_pcb
+
+# The board groove is the board's Edge.Cuts outline, not a hand-drawn shape.
+board_outline.scad: $(BOARD) ../tools/board_geometry.py
+	python3 ../tools/board_geometry.py $(BOARD) --scad $@ > /dev/null
 
 tag-board.step: $(BOARD)
 	$(KICAD_CLI) pcb export step --include-pads --user-origin=148.75x108.25mm -f -o $@ $(BOARD)

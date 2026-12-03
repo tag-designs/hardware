@@ -62,9 +62,15 @@ fit.end_stop("battery-end stop (tab tip)", base.solid, tag,
 # The groove walls either side of the tab locate it in y.
 for s in (-1, 1):
     y0 = s * TAB_Y
-    fit.end_stop("tab side wall at y %+.0f" % s, base.solid, tag,
+    fit.end_stop("tab side wall at %sy" % ("-" if s < 0 else "+"), base.solid, tag,
                  box(((7.5, 9.5), (min(y0, y0 + s * 0.3), max(y0, y0 + s * 0.3))), -10, 10),
                  max_wall_top=tag.body_top)
+# The body's shoulders either side of the tab (x 7.0) are stops too. No cap
+# on their height: the cell's tabs cross only the tab tip, and where a cell
+# overhangs a shoulder the relief cuts the wall down (base vs cell, above).
+for s in (-1, 1):
+    fit.end_stop("shoulder wall at %sy" % ("-" if s < 0 else "+"), base.solid, tag,
+                 box(((7.0, 7.3), (min(s * 3.2, s * 4.5), max(s * 3.2, s * 4.5))), -10, 10))
 # The tab rests on the base: battery support.
 fit.need("base under the tab (mm3)",
          base.solid.common(box(((7.5, 9.5), (-1.5, 1.5)), -1, 0)).Volume, lo=1.0)

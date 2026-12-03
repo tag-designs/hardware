@@ -30,17 +30,19 @@ eps = 0.1;
 // Board and manufacturing tolerances
 // ---------------------------------------------------------------------------
 
-// Outline (Edge.Cuts): body x -9.75..7.0, y +-4.75, corner radius 1; tab
-// x 7.0..9.75, y -2.0..1.975, tip corners radius 0.5, radius-1 fillets where
-// it meets the body. The tab is drawn +-2.0 (0.0125 is lost in the clearance).
+// The outline itself is the board's Edge.Cuts, chained into a polygon by
+// `make board_outline.scad` (Mechanical/tools/board_geometry.py --scad):
+// body x -9.75..7.0, y +-4.75, corner radius 1; tab x 7.0..9.75,
+// y -2.0..1.975, tip corners radius 0.5, radius-1 fillets where it meets the
+// body. The groove is that polygon grown by board_edge_clearance, so the board
+// is held by its real shape: the tab tip, the tab sides and fillets, and the
+// body's shoulders either side of the tab.
+include <board_outline.scad>
 board_nominal_len = 19.5;
 board_nominal_width = 9.5;
-board_body_end_x = 7.0;
+board_body_end_x = 7.0;            // the shoulders either side of the tab
 board_tab_halfwidth = 2.0;
-board_tab_tip_radius = 0.5;
-board_tab_fillet_radius = 1.0;
 board_thickness = 0.4;             // (general (thickness 0.4)) in the .kicad_pcb
-board_corner_radius = 1.0;
 board_sweep_height = 4.0;          // vertical clearance swept by the PCB
 
 board_edge_clearance = 0.0015 * 25.4; // routing/board-fab tolerance per edge
@@ -135,20 +137,26 @@ base_width = board_width + case_margin_width;
 base_extra_height = 1;             // base top above the board underside
 base_height = pogo_pin_height_at_board + base_extra_height;
 
-// Each slot covers its corner holes, set so its -x edge sits just past the
-// holes' -x edge: at the far end that keeps the end ledge wide, at the pogo
-// end it keeps a support bar between the pocket and the slot.
+// Each slot covers its corner holes. The far-end slot's -x edge sits just past
+// the holes' -x edge, which keeps the far-end ledge wide. The pogo-end slot is
+// set the other way, its +x edge just past the holes' +x edge (x 3.68..6.18):
+// set like the far one it ran to x 7.38, through the body's shoulders at 7.0,
+// and left the tab tip as the only stop.
 harness_slot_width = 2.5;
 harness_slot_margin = 0.1;
 function harness_slot_x(hole_x) =
     hole_x - corner_hole_radius - harness_slot_margin + harness_slot_width / 2;
+function harness_slot_x_toward_end(hole_x) =
+    hole_x + corner_hole_radius + harness_slot_margin - harness_slot_width / 2;
+harness_slot_centers = [harness_slot_x(corner_hole_x[0]),
+                        harness_slot_x_toward_end(corner_hole_x[1])];
 
 // The pocket runs on into the pogo-end harness slot, so there is no
 // free-standing bar between the pocket and the slot/pogo window (UIUCTag,
-// designer 2026-10-14). The pogo-end slot (x 4.88..7.38) also takes out the
-// base beside the body's shoulders; the tab beyond it rests on the base.
+// designer 2026-10-14). Between that slot (to x 6.18) and the shoulders (7.0)
+// the base carries the board's corners; the tab beyond rests on the base.
 under_pocket_min = bottom_parts_min - [1, 1] * bottom_parts_clearance;
-under_pocket_max = [harness_slot_x(corner_hole_x[1]),
+under_pocket_max = [harness_slot_centers[1],
                     bottom_parts_max[1] + bottom_parts_clearance];
 
 // ---------------------------------------------------------------------------
@@ -299,35 +307,14 @@ module engraved_text(s, size, depth) {
 // Board volume
 // ---------------------------------------------------------------------------
 
-// The board outline, grown by `grow` per edge. The tab-root fillets are
-// filled square: the groove keeps a sharp inside corner there, which clears
-// the board's radius-1 fillet.
-module board_outline_2d(grow=0, sharp_fillets=false) {
-    offset(delta=grow) {
-        translate([(board_far_x + board_body_end_x) / 2, 0])
-            rounded_rect_2d([board_body_end_x - board_far_x, board_nominal_width],
-                            board_corner_radius);
-        // Tab, overlapping the body so the union is closed.
-        translate([(board_body_end_x - 1 + board_end_x) / 2, 0])
-            rounded_rect_2d([board_end_x - board_body_end_x + 1, 2 * board_tab_halfwidth],
-                            board_tab_tip_radius);
-        // Fillets where the tab meets the body.
-        r = board_tab_fillet_radius;
-        for (side = [-1, 1])
-            difference() {
-                translate([board_body_end_x - eps, side > 0 ? board_tab_halfwidth - eps
-                                                            : -board_tab_halfwidth - r])
-                    square([r + eps, r + eps]);
-                if (!sharp_fillets)
-                    translate([board_body_end_x + r, side * (board_tab_halfwidth + r)])
-                        circle(r=r);
-            }
-    }
+// The board outline from Edge.Cuts, grown by `grow` per edge.
+module board_outline_2d(grow=0) {
+    offset(delta=grow) polygon(board_outline);
 }
 
 module board_clearance_volume() {
     linear_extrude(height=board_sweep_height, convexity=10)
-        board_outline_2d(board_edge_clearance, sharp_fillets=true);
+        board_outline_2d(board_edge_clearance);
 }
 
 // ---------------------------------------------------------------------------
@@ -384,8 +371,8 @@ module under_board_pocket() {
 }
 
 module harness_slots() {
-    for (hx = corner_hole_x)
-        translate([harness_slot_x(hx), 0, -under_board_cut_depth])
+    for (sx = harness_slot_centers)
+        translate([sx, 0, -under_board_cut_depth])
             xy_centered_cube([harness_slot_width, base_width + eps,
                               board_sweep_height + under_board_cut_depth]);
 }

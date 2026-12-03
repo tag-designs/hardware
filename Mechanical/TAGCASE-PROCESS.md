@@ -91,7 +91,20 @@ heights from it.
 ## 4. Size the base around the tag
 
 - **Board groove.** The board outline plus 0.038 (1.5 mil) per edge, to
-  `base_extra_height` (1) above the underside.
+  `base_extra_height` (1) above the underside. For anything but a plain
+  rounded rectangle, take the outline from Edge.Cuts, never a hand-drawn
+  approximation: `board_geometry.py <board>.kicad_pcb --scad board_outline.scad`
+  writes it as a polygon to `include`, and the Makefile regenerates it from
+  the board (see `UIUCTagv2/`). On UIUCTagv2 a hand-drawn groove squared off
+  the tab-root fillets and so lost contact with the board there.
+- **Harness slots must not cut through a stop.** The slots run the full base
+  width, so a slot that crosses an edge the board registers against removes
+  that stop. On UIUCTagv2 the pogo-end slot, set as on the other cases, ran
+  through the shoulders beside the tab and left only the tab tip holding the
+  board. There the slot is set the other way round, with its +x edge just past
+  the holes. Probe the base STL at mid-board height to confirm the board is
+  walled where it should be. `assemble.py` checks each stop with
+  `fit.end_stop`.
 - **Under-board pocket.** The B.Cu envelope plus 0.2, not "board minus a
   fixed ledge". This makes the ledges as wide as the parts allow.
   Depth 1.5 (tallest bottom part here 1.06).
