@@ -144,9 +144,9 @@ conversion and an 8-byte flash write — costs about **17 µC**, measured as the
 0.29 µA of the 0.81. The rest, about **0.53 µA**, is the floor while running:
 RTC, the accelerometer in wake-up mode, and the processor's sleep. Activity is
 charged per wake, and BitTag measured it on the
-[activity test stand](https://github.com/tag-designs/hardware/blob/main/Mechanical/ActivityTestStand/SERVO-AND-TEST-PLAN.md)
+[activity test stand](https://github.com/tag-designs/software/blob/main/docs/bench/activity-stand-results.md)
 with the same ADXL362 configuration: about **1.3 µC per bout** at an 8-sample
-inactivity count (UIUCTag uses 10), and about 3.2 µC at 1 sample, when a bout
+inactivity count (UIUCTag's default since 2026-12-06), and about 3.2 µC at 1 sample, when a bout
 breaks into several wakes. One minute record costs as much as about 13 bouts.
 
 **What a deployment gets.** Estimates from those figures, for a still tag and
