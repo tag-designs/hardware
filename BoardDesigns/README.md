@@ -17,7 +17,7 @@ Boards are grouped by role; each board is `<Group>/<board>/`:
   superseded tag variants are in Tags/Obsolete/
 * Bases/ -- boards a tag plugs into: tagbase-* production baseboards and the MCU-carrying tag-breakout-* boards
 * Prototypes/ -- tag circuits laid out as breakouts, ST eval daughter cards, imutag-daughtercard, UIUCBreakout
-* Chargers/ -- MultiCharger and its JLCPCB variant
+* Chargers/ -- MultiCharger and its JLCPCB variants (Multicharger-jlcpcb = V5.1 boards in use; Multicharger-jlcpcb-v6 = parts refresh, 2026-12)
 * Development/ -- bench and test equipment (TagPwrMonitor, js320-faceplate)
 
 Shared infrastructure stays at this level: libraries/, kicad_libraries/,

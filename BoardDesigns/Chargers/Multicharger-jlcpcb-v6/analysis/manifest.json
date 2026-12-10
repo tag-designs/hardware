@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "project": "Multicharger-jlcpcb-v6.kicad_pro",
+  "current": "2026-12-09_1916",
+  "runs": {
+    "2026-12-09_1916": {
+      "source_hashes": {
+        "Multicharger-jlcpcb-v6.kicad_sch": "sha256:a084485246f2fd6a5f2d333bd907a4ae1883706f7f80a7999b44025a14fcfeb3",
+        "Multicharger-jlcpcb-v6.kicad_pcb": "sha256:2fa7f3bc55db3e665e74fd75fa6c95770f973385d95babf96200a6d14816c8ba"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py Multicharger-jlcpcb-v6.kicad_sch"
+      },
+      "generated": "2026-12-09T19:16:58-05:00",
+      "pinned": false
+    }
+  }
+}

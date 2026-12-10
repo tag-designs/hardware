@@ -8,7 +8,7 @@ board plays. Each board is its own directory, `<Group>/<board>/`.
 | `Tags/` | The animal-borne tags themselves — BitTag, PresTag, BitPresTag, CompassTag, IMUTag and their revisions |
 | `Bases/` | Boards a tag plugs into: the `tagbase-*` production baseboards and the MCU-carrying `tag-breakout-*` boards |
 | `Prototypes/` | Tag circuits laid out as breakouts, ST evaluation daughter cards, and the IMUTag daughtercard |
-| `Chargers/` | MultiCharger and its JLCPCB variant |
+| `Chargers/` | MultiCharger and its JLCPCB variants: `Multicharger-jlcpcb` (V5.1, in use) and `Multicharger-jlcpcb-v6` (parts refresh, 2026-12) |
 | `Development/` | Bench and test equipment: `TagPwrMonitor`, `js320-faceplate` |
 
 Superseded designs are kept rather than deleted — retired tags in
