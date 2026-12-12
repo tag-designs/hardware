@@ -1,7 +1,8 @@
 # tagbase-v7
 
 The original tag base, and the one most of the project's current measurements
-were made on. A finished tag sits in a 3D-printed holder and six spring-loaded
+were made on. Its successor for coin-cell tags is
+[tagbase-v8](tagbase-v8.md). A finished tag sits in a 3D-printed holder and six spring-loaded
 pogo pins press on the test pads on its underside.
 
 <figure markdown>
@@ -48,8 +49,8 @@ flowchart TB
 
 ## What is distinctive
 
-**Four independently gated supply paths.** This is the most elaborate of the
-four bases in how it controls power to the tag, and the only one where the
+**Four independently gated supply paths.** This was the most elaborate of the
+bases in how it controls power to the tag, and the only one where the
 gating is electronic rather than mechanical throughout. `TAG_3V3_EN`,
 `TAG_VBAT_EN` and `ADC_EN` are firmware-controlled, so a measurement sequence
 can be scripted rather than set by hand.

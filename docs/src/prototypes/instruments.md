@@ -20,8 +20,9 @@ The requirement this imposes is the one described in the
 [base board overview](../bases/index.md#handing-the-supply-to-a-joulescope):
 **when the instrument is connected, the board's own supply to the tag must be
 out of the circuit.** Two sources on one rail would measure the wrong thing. How
-that is done follows the battery chemistry — a physical changeover for LiPo, a
-low-leakage analog switch for coin cells.
+that is done follows the battery chemistry — a physical changeover for LiPo, an
+electronic switch for coin cells: a low-leakage analog switch on the older bases,
+reverse-blocking load switches on `tagbase-v8`.
 
 The bases also carry a current mirror, `TAG_MIRROR` on the tag bases and
 `PWR_IN_MIRROR` on the breakout bases, for observing the supply without

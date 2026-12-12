@@ -296,6 +296,7 @@ add_subdirectory(Tags/UIUCTag)
 
 # Base boards -- top view only
 add_subdirectory(Bases/tagbase-v7)
+add_subdirectory(Bases/tagbase-v8)
 add_subdirectory(Bases/tagbase-lipo-v1)
 add_subdirectory(Bases/tag-breakout-u375-smps-v1)
 add_subdirectory(Bases/tag-breakout-l432v2)

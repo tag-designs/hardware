@@ -17,7 +17,7 @@ flowchart TB
     direction LR
     MCU["Programming processor<br/>ST-LINK emulation"]
     REG["Regulator"]
-    USB["USB Mini-B (J104)"]
+    USB["USB Mini-B (J104)<br/>or USB-C (J3)"]
     SWD["SWD header<br/>FTSH-105 (J102)"]
     AUX["4-pin JST-XH (J1)"]
   end
@@ -35,22 +35,25 @@ flowchart TB
   PWR --- TGT
 ```
 
-**The external interface is literally the same hardware.** All four boards carry
-an FTSH-105-01-F-D-K SWD header as `J102`, a USB Mini-B as `J104` and a 4-pin
-JST-XH as `J1`, alongside a processor whose firmware emulates the ST-LINK
-protocol so that openocd, st-util and the rest work against a tag unmodified.
-That section is documented here once rather than on four pages.
+**The external interface is nearly the same hardware.** Every board carries
+an FTSH-105-01-F-D-K SWD header as `J102` and a 4-pin JST-XH as `J1`, alongside
+a processor whose firmware emulates the ST-LINK protocol so that openocd,
+st-util and the rest work against a tag unmodified. The USB connector is a
+Mini-B as `J104` on all but the newest board; [tagbase-v8](tagbase-v8.md)
+moves to USB-C as `J3`. That section is documented here once rather than on
+every page.
 
 **Every base has a charger**, but the word covers two quite different circuits.
 For a LiPo cell it is a real charger IC. For the MS621 and similar coin cells it
 is simply a 3.3 V supply through a fixed resistor — so the "charger" is a
 selectable array of resistors and a DIP switch. On `tagbase-v7` that is
-four 620 Ω resistors against a 4-way switch.
+four 620 Ω resistors against a 4-way switch; `tagbase-v8` offers 620 Ω,
+1.5 kΩ and 2 kΩ, one per cell size, on a 6-way switch.
 
 Some boards additionally carry **battery models**: resistors chosen to match the
 internal resistance of real cells, so a tag can be exercised against a realistic
-source impedance without a battery present. `tagbase-v7` has a 33 Ω and a
-100 Ω resistor for this.
+source impedance without a battery present. `tagbase-v7` and `tagbase-v8`
+have a 33 Ω and a 100 Ω resistor for this.
 
 **The target interface is where the two kinds of base diverge**, and it is the
 only section that differs.
@@ -59,7 +62,7 @@ only section that differs.
 
 | | Holds | Target interface | Boards |
 | --- | --- | --- | --- |
-| **Tag bases** | A finished tag | 6-pin pogo connector pressing on the tag's test pads | [tagbase-v7](tagbase-v7.md), [tagbase-lipo-v1](tagbase-lipo-v1.md) |
+| **Tag bases** | A finished tag | 6-pin pogo connector pressing on the tag's test pads | [tagbase-v7](tagbase-v7.md), [tagbase-v8](tagbase-v8.md), [tagbase-lipo-v1](tagbase-lipo-v1.md) |
 | **Breakout bases** | A prototype board | Tag-side processor, RTC and regulator, plus a pair of 1×17 headers | [tag-breakout-l432v2](tag-breakout-l432v2.md), [tag-breakout-u375-smps-v1](tag-breakout-u375-smps-v1.md) |
 
 A **tag base** is a test fixture: a finished tag drops into a 3D-printed holder
@@ -95,6 +98,7 @@ How the disconnect is made depends on what the tag runs from.
 | --- | --- | --- |
 | **LiPo** | A physical changeover — SPDT slide switches | `tagbase-lipo-v1`, `tag-breakout-u375-smps-v1` |
 | **Coin cell** | A low-leakage analog switch, TS5A3159 | `tagbase-v7`, `tag-breakout-l432v2` |
+| **Coin cell** | Reverse-blocking load switches, SiP32431 and SiP32432 | `tagbase-v8` |
 
 The reason is what each supply looks like. A coin cell on these boards is not a
 cell at all: it is 3.3 V through a selected resistor, so the path can be broken
@@ -108,14 +112,27 @@ with four TS5A3159 parts gating `TAG_3V3_EN`, `TAG_VBAT_EN` and `ADC_EN` under
 firmware control, so a measurement sequence can be scripted rather than set by
 hand. `tag-breakout-l432v2` does the same job with one.
 
-The external supply arrives on the 4-pin JST-XH at `J1`, on the net named
-`EXT_PWR` on the older boards and `PWR_IN` on the newer ones.
+`tagbase-v8` keeps the firmware control but replaces the analog switches with
+load switches. The analog switches had a weakness that only shows when the
+base is unpowered: their signal pins clamp to their own supply, so a Joulescope
+connected before USB, or a tag running on its own cell, fed current back into
+the base. A load switch blocks reverse current while it is off. v8 pairs one
+that turns on with a high enable and one that turns on with a low enable on a
+single wire. That makes the two sources mutually exclusive, and leaves the
+Joulescope side on and the base side off whenever the base is dead. See
+[tagbase-v8](tagbase-v8.md#what-is-distinctive).
 
-## The four boards
+The external supply arrives on the 4-pin JST-XH at `J1`, on the net named
+`EXT_PWR` on the older boards and `PWR_IN` on the newer ones. On `tagbase-v8`
+the Joulescope's supply is `TAG_3V3_IN` on `J1` pin 2, and `EXT_PWR` on pin 3
+only tells the processor that the instrument is attached.
+
+## The boards
 
 | Board | Kind | Programming processor | Charger | Render |
 | --- | --- | --- | --- | --- |
 | [tagbase-v7](tagbase-v7.md) | Tag base | STM32F042G6 | Resistor array, 4×620 Ω | top |
+| [tagbase-v8](tagbase-v8.md) | Tag base | STM32L432KB | Resistor array, 620 Ω / 1.5 kΩ / 2 kΩ | top |
 | [tagbase-lipo-v1](tagbase-lipo-v1.md) | Tag base | STM32L432KB | XC6808 LiPo charger | top |
 | [tag-breakout-l432v2](tag-breakout-l432v2.md) ⚠ | Breakout base | STM32F042K6 | Resistor array | top |
 | [tag-breakout-u375-smps-v1](tag-breakout-u375-smps-v1.md) | Breakout base | STM32L432 | Resistor array | top |
