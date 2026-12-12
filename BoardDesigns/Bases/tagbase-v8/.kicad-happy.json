@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "project": {
+    "name": "tagbase-v8",
+    "description": "USB-C base station that programs a coin-cell tag over SWD and supplies it, either from the base's +3V3 or from a Joulescope on J1, through the 6-pin tagpoint connector J101 (and the JST J2 for cabled prototypes). Successor to tagbase-v7.",
+    "board": "4 layer, 50.80 x 69.85 mm, 1.6 mm. In1.Cu = +3V3 plane, In2.Cu = GND plane, F.Cu/B.Cu GND pours. Vias 0.6604/0.3048 mm.",
+    "status": "Not fabricated as of 2026-12-12. Fab package committed (a4b5ac9, SW1 rotation a38d59c), tags review/tagbase-v8-2026-12-12 and -12b. Fab house: JLCPCB (jlcpcb/ - KiCad JLCPCB plugin, state in jlcpcb/project.db)."
+  },
+  "analysis": {
+    "track_in_git": true,
+    "note": "Does not inherit from BoardDesigns/.kicad-happy.json; must be set here. No analysis/ folder yet. When one is created, leave a comments-only analysis/.gitignore in place - analyze_pcb.py recreates that file unconditionally."
+  },
+  "design_intent": {
+    "changes_from_v7": [
+      "MCU STM32F042 -> STM32L432KBU6 (UFQFPN-32). USB Mini/Micro -> USB-C receptacle J3 (HCTL HC-TYPE-C-16P-01A) with 5.1k CC pull-downs R1/R4 (sink) and a USBLC6-2P6 array U7 on D+/D-.",
+      "The four TS5A3159 analog switches are gone: two SiP32431 and one SiP32432 load switches plus a 100 ohm resistor replace them (see tag_supply and swd_over_spi).",
+      "UART to the host removed: the host link is a USB CDC virtual COM port.",
+      "D1 and D3 (B5819W) removed: the base runs from USB VBUS only. EXT_PWR no longer powers the base; it is a sense line only."
+    ],
+    "power": [
+      "+3V3 comes from U1 XC6206P332MR fed directly from VUSB (no input diode). XC6206 is rated 6.0 V operating, 7.0 V absolute maximum; VBUS is 5 V. C1 1 uF on VUSB and the USBLC6 VBUS clamp cover hot-plug spikes.",
+      "D105 + R107 is a VUSB power-present LED, independent of the MCU."
+    ],
+    "tag_supply": [
+      "THE TWO POWER SWITCHES ARE DIFFERENT PARTS ON ONE ENABLE, BY DESIGN. U4 is SiP32432 (ON active LOW), IN = TAG_3V3_IN from J1.2 (Joulescope). U5 is SiP32431 (ON active HIGH), IN = +3V3. Both enables are TAG_3V3_EN (PB0) with R110 1M to GND. Opposite enable polarity on one wire means they can never both be on, with no inverter.",
+      "THE ASSIGNMENT IS NOT SYMMETRIC - DO NOT SWAP THE PARTS. With the base unpowered or the MCU in reset, R110 holds the enable low: U4 (Joulescope) is ON and U5 (+3V3) is OFF. SiP3243x only reverse-blocks when DISABLED, so the switch on the base's own rail must be the one that is off when the base is dead. Swapped, U5 would be enabled with IN = 0 V and back-feed the dead +3V3 rail from the Joulescope or from a tag's battery through SW1.",
+      "The Joulescope-before-USB attachment order is a transient, not an operating mode; the requirement is only that it is safe. It is: the tag runs from the Joulescope, U5 blocks (reverse leakage ~1-2 nA at 3.0-3.3 V, datasheet Fig. 10), and tag lines into the unpowered L432 sit on FT/TT pins where positive injection does not occur below VIN max (4.0 V with VDD = 0).",
+      "U4 and U5 outputs join as TAG_PWR, which feeds BOTH the TAG_3V3 options (SW1 1-3: direct, R5 33 ohm, R6 100 ohm -> TAG_3V3) and the coin-cell charge network (SW1 4-6: R108 620, R2 1.5k, R3 2k -> TAG_VBAT). This replaced v7's separate TAG_VBAT_EN switch: the network must hang off the switched node, NOT raw +3V3, or a dead base would sink a tag's coin cell through SW1 and 620 ohm-2 kohm.",
+      "SiP3243x: 0.01 nA quiescent from IN, ~0.2 nA off leakage, ~0.18 ohm on (SC-70-6 at 3 V). Turn-off 4 us typ / 10 us max; turn-on 20 us delay + 140 us slew-controlled ramp, so a TAG_3V3_EN edge is inherently break-before-make. No output discharge.",
+      "Capacitors: C4 1 uF on TAG_3V3_IN (datasheet CIN); C5, C6 0.1 uF on TAG_PWR (datasheet COUT, one per switch); C7 0.1 uF on VBAT_ADC. C5/C6 sit in the Joulescope-measured path; X7R 0.1 uF leakage is below 1 nA each even at the worst-case insulation-resistance spec."
+    ],
+    "vbat_adc": [
+      "U3 SiP32431: IN = TAG_VBAT, OUT = VBAT_ADC (PA1, ADC1_IN6, C7 0.1 uF), ON = ADC_EN (PA2, R111 1M pull-down). Off by default, so the base does not load the tag battery when idle or unpowered (~0.2 nA).",
+      "Minimum VIN 1.5 V: below that U3 may not turn on, so a fully flat cell cannot be read. Accepted.",
+      "VBAT_ADC read against the selected R108/R2/R3 resistor gives tag current as (TAG_PWR - TAG_VBAT)/R."
+    ],
+    "swd_over_spi": [
+      "SWD to the tag is driven by SPI1 on AF5: PB3 = SPI1_SCK -> TAG_SCK, PB4 = SPI1_MISO, PB5 = SPI1_MOSI. R106 (100 ohm) ties MOSI to the MISO node so the full-duplex peripheral drives the half-duplex SWDIO line; R109 (100 ohm) connects that node to TAG_SWDIO. Same scheme as tag-breakout-u375-smps-v1.",
+      "There is NO level shifter and NO SWDIO switch. v7's TS5A3159 on SWDIO was removed; isolation is firmware's job (PB4/PB5 as inputs when idle). R109 limits contention between MOSI and the tag to ~16 mA through 200 ohm total and damps ringing; it is not what protects PB4 - the FT pin structure does.",
+      "J102 (Samtec FTSH-105) is the SWD header for programming THIS board's L432 (PA13/PA14/NRST), not the tag."
+    ],
+    "tag_reset": [
+      "TAG_RESET is driven from PA0 through R104 2.2 kohm, with no transistor. Polarity is therefore NOT the same as boards with a reset transistor (tag-breakout-u375-smps-v1): drive PA0 low to assert reset."
+    ],
+    "j1_joulescope_connector": [
+      "J1 (JST XH 4-pin): 1 = TAG_MIRROR -> PA3, 2 = TAG_3V3_IN -> U4 IN, 3 = EXT_PWR -> R112 10k -> PA7 (sense only), 4 = GND.",
+      "R112 bounds current into PA7 when EXT_PWR is driven while the base is unpowered (no longer possible to power the base from it since D3 was removed). PA7 is FT_fa; leakage with VIN > VDD is 650 nA max.",
+      "TAG_MIRROR stays on PA3, a TT_a pin (3.6 V max, 4.0 V abs max). At 3.3 V with the base dead it is within ratings; leakage up to 2 uA max. Accepted; PA6 (FT_a, ADC1_IN11) is free if lower leakage is ever wanted."
+    ],
+    "leds": [
+      "D101 red (PA15) and D102 green (PB1) are active low: anodes on +3V3, cathodes through 620 ohm to the pins. D105 green is the VUSB power LED.",
+      "Green LEDs are Hubei KENTO KT-0603G (C12624) because the Everlight 19-217/GHC is not stocked at JLCPCB. Red is KT-0603R."
+    ]
+  },
+  "firmware_contract": [
+    {
+      "signal": "TAG_3V3_EN (PB0)",
+      "rule": "Drive HIGH to supply the tag from the base (+3V3 via U5). LOW or high-impedance selects TAG_3V3_IN (Joulescope via U4). Allow ~200 us after an edge before measuring.",
+      "reason": "OPPOSITE to v7, where the TS5A3159 selected TAG_3V3_IN on HIGH. R110 makes the reset state Joulescope-selected."
+    },
+    {
+      "signal": "ADC_EN (PA2)",
+      "rule": "Drive high only while sampling VBAT_ADC; wait ~200 us after enabling before the first conversion; low otherwise.",
+      "reason": "U3 turn-on is 20 us delay + 140 us ramp. Off keeps the tag battery unloaded."
+    },
+    {
+      "signal": "SWD to the tag (PB3/PB4/PB5)",
+      "rule": "SPI1 on AF5. Keep PB5 (MOSI) as an input except while driving SWDIO. Do not drive TAG_SCK or SWDIO until the tag is powered.",
+      "reason": "No SWDIO switch any more: the tag sees MOSI through 200 ohm whenever PB5 drives. AF6 would select SPI3."
+    },
+    {
+      "signal": "TAG_RESET (PA0 via R104)",
+      "rule": "Drive low to assert; release as a high-impedance input.",
+      "reason": "No reset transistor on this base, so polarity is direct."
+    },
+    {
+      "signal": "EXT_PWR_SENSE (PA7)",
+      "rule": "Configure as a digital input with the internal pull-down.",
+      "reason": "Floats when J1 is unplugged. Reads high when a Joulescope supplies EXT_PWR."
+    },
+    {
+      "signal": "LEDs (PA15 red, PB1 green)",
+      "rule": "Active low.",
+      "reason": "Anodes on +3V3."
+    },
+    {
+      "signal": "unused GPIO",
+      "rule": "Set PC14, PC15, PA4, PA5, PA6, PA8, PA9, PA10, PB6, PB7 to analog mode, no pull.",
+      "reason": "Lowest leakage. PA4/PA5 were freed when the Joulescope sense and TAG_3V3_EN moved to FT pins PA7/PB0; PA6 and PB7 were freed when the TS5A3159s were removed."
+    }
+  ],
+  "mating_design": {
+    "name": "tagbase-v8 programming base",
+    "host_mcu": "STM32L432KBU6 (UFQFPN-32)",
+    "source": "Netlist export 2026-12-12 (commit a38d59c). AF numbers from kicad-helpers/af_tables/stm32l432.json (ST open pin data); I/O types from DS11451 Rev 4.",
+    "notes": [
+      "Single SPI peripheral, single device: SPI1 on PB3/PB4/PB5 talks only to the tag. No shared-bus deselect contract.",
+      "BOOT0 is PH3 with a 10k pull-down and a push button to +3V3: low at reset, no option-byte workaround needed.",
+      "PB3 gives up JTDO/SWO and PB4 gives up NJTRST; irrelevant, this MCU is programmed over SWD on PA13/PA14.",
+      "Unused: PC14, PC15, PA4, PA5, PA6, PA8, PA9, PA10, PB6, PB7."
+    ],
+    "host_pin_map": [
+      {
+        "pin": "4",
+        "port": "NRST",
+        "net": "/NRST",
+        "connected": "C101.1, J102.10",
+        "function": "reset from the Samtec SWD header (J102) for programming this MCU",
+        "af": ""
+      },
+      {
+        "pin": "6",
+        "port": "PA0",
+        "net": "Net-(U6-PA0)",
+        "connected": "R104 2.2K -> TAG_RESET (J101.1, J2.3)",
+        "function": "tag reset, driven directly through R104 (no transistor)",
+        "af": "GPIO"
+      },
+      {
+        "pin": "7",
+        "port": "PA1",
+        "net": "VBAT_ADC",
+        "connected": "U3.1 OUT, C7",
+        "function": "tag battery voltage via U3 SiP32431",
+        "af": "ADC1_IN6 additional function"
+      },
+      {
+        "pin": "8",
+        "port": "PA2",
+        "net": "ADC_EN",
+        "connected": "U3.3 ON, R111 1M pull-down",
+        "function": "high connects TAG_VBAT to the ADC",
+        "af": "GPIO"
+      },
+      {
+        "pin": "9",
+        "port": "PA3",
+        "net": "TAG_MIRROR",
+        "connected": "J1.1",
+        "function": "current-mirror input from J1 (TT_a pin, 3.6 V max)",
+        "af": "ADC1_IN8 additional function available"
+      },
+      {
+        "pin": "13",
+        "port": "PA7",
+        "net": "/EXT_PWR_SENSE",
+        "connected": "R112 10K -> EXT_PWR (J1.3)",
+        "function": "Joulescope-present sense; FT_fa pin",
+        "af": "GPIO input, internal pull-down"
+      },
+      {
+        "pin": "14",
+        "port": "PB0",
+        "net": "TAG_3V3_EN",
+        "connected": "U4.3 ~ON, U5.3 ON, R110 1M pull-down",
+        "function": "tag supply select: high = +3V3 (U5), low/hi-Z = TAG_3V3_IN (U4)",
+        "af": "GPIO"
+      },
+      {
+        "pin": "15",
+        "port": "PB1",
+        "net": "/LED_GREEN",
+        "connected": "R102 620 -> D102 cathode",
+        "function": "green LED, active low",
+        "af": "GPIO"
+      },
+      {
+        "pin": "21",
+        "port": "PA11",
+        "net": "/USB_DM",
+        "connected": "U7.3 -> J3 D-",
+        "function": "USB FS device (virtual COM port)",
+        "af": "AF10 USB_DM"
+      },
+      {
+        "pin": "22",
+        "port": "PA12",
+        "net": "/USB_DP",
+        "connected": "U7.1 -> J3 D+",
+        "function": "USB FS device (virtual COM port)",
+        "af": "AF10 USB_DP"
+      },
+      {
+        "pin": "23",
+        "port": "PA13",
+        "net": "/SWDIO",
+        "connected": "J102.2",
+        "function": "SWD for programming this MCU",
+        "af": "AF0 SYS_JTMS-SWDIO"
+      },
+      {
+        "pin": "24",
+        "port": "PA14",
+        "net": "/SCLK",
+        "connected": "J102.4",
+        "function": "SWD for programming this MCU",
+        "af": "AF0 SYS_JTCK-SWCLK"
+      },
+      {
+        "pin": "25",
+        "port": "PA15",
+        "net": "/LED_RED",
+        "connected": "R101 620 -> D101 cathode",
+        "function": "red LED, active low; default pull-up keeps it off at reset",
+        "af": "GPIO (gives up JTDI)"
+      },
+      {
+        "pin": "26",
+        "port": "PB3",
+        "net": "TAG_SCK",
+        "connected": "J101.4, J2.4",
+        "function": "SWCLK to the tag",
+        "af": "AF5 SPI1_SCK (gives up JTDO/SWO)"
+      },
+      {
+        "pin": "27",
+        "port": "PB4",
+        "net": "/SWD_MISO",
+        "connected": "R109 100 -> TAG_SWDIO (J101.3, J2.2); R106.2",
+        "function": "SWDIO from the tag",
+        "af": "AF5 SPI1_MISO (gives up NJTRST; reset-state pull-up on)"
+      },
+      {
+        "pin": "28",
+        "port": "PB5",
+        "net": "Net-(U6-PB5)",
+        "connected": "R106 100 -> /SWD_MISO",
+        "function": "SWDIO drive into the MISO node",
+        "af": "AF5 SPI1_MOSI"
+      },
+      {
+        "pin": "31",
+        "port": "PH3",
+        "net": "/boot0",
+        "connected": "R105 10K pull-down, U105 button to +3V3",
+        "function": "BOOT0 strap, low at reset; button enters the bootloader",
+        "af": "BOOT0"
+      }
+    ]
+  },
+  "suppressions": [
+    {
+      "rule_ids": [
+        "lib_footprint_issues",
+        "footprint_link_issues"
+      ],
+      "refs": [
+        "J1",
+        "J2"
+      ],
+      "reason": "Stale library links (J1's JST_XH_B04B-XH-AM is no longer in stock Connector_JST; J2's tagbase:JST_B6B-ZR link is likewise stale). Footprints are embedded in the board; fabrication is unaffected. Pre-existing from v7."
+    },
+    {
+      "rule_ids": [
+        "power_pin_not_driven"
+      ],
+      "refs": [
+        "U1"
+      ],
+      "reason": "ERC: GND has no power-output pin or PWR_FLAG (it enters through J3's passive GND pins). Pre-existing from v7; a PWR_FLAG on GND would silence it."
+    },
+    {
+      "rule_ids": [
+        "*"
+      ],
+      "topic": "hand-fitted connectors",
+      "reason": "J1, J2, J101 and J102 are not in the JLCPCB BOM/CPL by design: through-hole or tagpoint parts fitted by hand, as on v7."
+    },
+    {
+      "rule_ids": [
+        "*"
+      ],
+      "topic": "SiP pin types",
+      "reason": "IN and OUT on the SiP32431DR3/SiP32432DR3 symbols in tag_library are passive, deliberately (changed 2026-12-12): the switches conduct either way, and U4/U5 OUT tied together on TAG_PWR is intended. Do not restore power_out/power_in. tag-breakout-l432-u375-lipo-v1 still embeds the old SiP32432 symbol and may report a library mismatch."
+    }
+  ],
+  "reviewer_notes": {
+    "last_review": "2026-12-12 working session (no separate report file): redesign from v7, fab-package checks, commits a4b5ac9 and a38d59c, tags review/tagbase-v8-2026-12-12 and -12b.",
+    "open_findings": [
+      "docs/src/bases/ still describes the TS5A3159 analog-switch approach for coin-cell bases and lists tagbase-v7 only; tagbase-v8 needs a page."
+    ],
+    "closed_findings": [
+      "R5 SHORTED (2026-12-12): an off-grid wire cleanup had merged R5.2 onto the switched supply node (R5.1's net), shorting R5; re-routed so R5.2 -> SW1.2 only.",
+      "GREEN LED (2026-12-12): 19-217/GHC-YR1S2/3T not stocked at JLCPCB -> KT-0603G C12624, schematic and PCB.",
+      "BOM NITS (2026-12-12): SW1 Value SW_DIP_x06, R104 MPN 0603WAF2201T5E, U105 MPN TS-1187A-C-C-B - all corrected by the designer.",
+      "VIN LABEL (2026-12-12): leftover VIN label after D1 removal gave multiple_net_names; removed. Board net was already VUSB.",
+      "ANALOG SWITCH BACK-FEED (2026-12-12): TS5A3159 signal pins clamp to V+, so a powered tag or Joulescope back-fed an unpowered base. Fixed by the SiP3243x redesign."
+    ],
+    "verified_clean": [
+      "2026-12-12, in place, KiCad 10.0.2: DRC --schematic-parity --refill-zones with project rules: 0 unconnected, 0 parity, 2 lib_footprint_issues (J1, J2). ERC: power_pin_not_driven U1 GND, footprint_link_issues J1/J2.",
+      "2026-12-12: Gerbers - 100/100 sampled track starts match the board (aux origin 101.6, 50.8); GERBER zip byte-identical to jlcpcb/gerber/.",
+      "2026-12-12: drills reconcile - 84 PTH hits + 4 routed USB-C shell slots = 58 vias + 30 PTH pads; 17 NPTH.",
+      "2026-12-12: every CPL rotation confirmed by the designer in JLC's placement preview - all parts correctly aligned.",
+      "2026-12-12: pin assignment checked against ST open pin data - SPI1 all AF5, USB AF10, SWD AF0, VBAT_ADC on ADC1_IN6, moved pins PA7/PB0 are FT."
+    ]
+  },
+  "fabrication": {
+    "fab_house": "JLCPCB, via bouni kicad-jlcpcb-tools. State lives in jlcpcb/project.db (part_info and correction tables). jlcpcb/gerber/ is git-ignored; the committed GERBER zip is what is ordered (force-added past BoardDesigns/.gitignore *.zip).",
+    "order": "4 layers, 1.6 mm, 50.80 x 69.85 mm, JLCPCB assembly top side from jlcpcb/production_files.",
+    "rotation_corrections": {
+      "note": "jlcpcb/project.db has its OWN correction table: the community rules copied from the plugin's global corrections.db, plus the rules below. While that table exists the plugin ignores the global database. Reference rules (^REF$) win over footprint rules. All final rotations confirmed in JLC's preview on 2026-12-12.",
+      "rules": [
+        {
+          "regex": "^U1$",
+          "rotation": 180,
+          "part": "XC6206P332MR SOT-23-3 (C5446)",
+          "why": "community ^SOT-23 rule wrong for this part; same as tagbase-lipo-v1"
+        },
+        {
+          "regex": "^U7$",
+          "rotation": -90,
+          "part": "TECH PUBLIC USBLC6-2P6 SOT-666 (C2827693)",
+          "why": "no community rule; same as tagbase-lipo-v1. Model is per LCSC part - re-check if the source changes"
+        },
+        {
+          "regex": "^SW_DIP_SPSTx06_Slide_KingTek_DSHP06TS",
+          "rotation": -90,
+          "part": "KingTek DSHP06TSGER (C3293146)",
+          "why": "found in JLC's preview 2026-12-12"
+        },
+        {
+          "regex": "^SOT-363 (community rule)",
+          "rotation": 180,
+          "part": "SiP32431DR3 (C141606) U3/U5, SiP32432DR3 (C2149830) U4",
+          "why": "global rule, also used on the built tag-breakout-l432-u375-lipo-v1; confirmed 2026-12-12"
+        }
+      ],
+      "after_export": "Diff the CPL against the committed one; any part whose LCSC number changes needs its own preview check."
+    }
+  }
+}
