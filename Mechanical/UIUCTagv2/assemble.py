@@ -20,7 +20,7 @@ NAME = "UIUCTagv2"
 POGO = (5.15, 0.0)                 # pogo_center (J201)
 PINS = [(-5.0, -6.5), (-5.0, 6.5)]  # alignment_pin_offset, single-pair base
 J401_X = 152.8 - 148.75            # J401 origin, case x; the cell lies toward +x
-LID_BODY_WIDTH = 10 + 2 * 0.0015 * 25.4
+LID_BODY_WIDTH = 10 + 2 * 0.003 * 25.4
 LID_POGO_BLOCK_DROP = 1.95
 LID_NB_POGO_BLOCK_DROP = 2.6
 # The standard lid's pogo-end block is on the cell, x 6..8, not over J201.

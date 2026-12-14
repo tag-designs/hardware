@@ -56,7 +56,7 @@ class CaseError(ValueError):
 @dataclass(frozen=True)
 class CaseDesign:
     # board fit
-    edge_clearance: float = 0.0015 * 25.4      # per edge, routing tolerance
+    edge_clearance: float = 0.003 * 25.4      # per edge, routing tolerance
     base_margin: tuple = (8.0, 7.0)            # base block beyond the board bbox (x, y)
     base_above_board: float = 1.0              # base top over the board underside
     pocket_clearance: float = 0.2              # around the B.Cu courtyards

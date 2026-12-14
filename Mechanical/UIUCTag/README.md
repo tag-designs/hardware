@@ -88,7 +88,7 @@ run, 2026-10-15: **ALL CLEAR**.
 
 | | MS621 | MS920SE | no battery |
 |---|---|---|---|
-| base vs board and components | clear, 0.038 | clear, 0.038 | — |
+| base vs board and components | clear, 0.040 | clear, 0.040 | — |
 | base vs cell | clear, 0.185 | clear, 0.185 | — |
 | lid vs board and components | clear | clear | clear (pogo block seated, 0.000) |
 | lid far block to board top | 0.135 | 0.285 | 0.200 |
@@ -100,7 +100,7 @@ run, 2026-10-15: **ALL CLEAR**.
 U2 clears the base by 0.315, C7 the standard lid's far block by 0.445, C404 by
 1.295. The pogo plungers land on the J201 pad centres with 0.70 compression;
 the connector clears the pogo window by 0.10. The battery-end stop wall is
-0.038 from the board edge and reaches z 0.35, the board top in the KiCad model.
+0.076 from the board edge and reaches z 0.35, the board top in the KiCad model.
 
 ## Settled
 

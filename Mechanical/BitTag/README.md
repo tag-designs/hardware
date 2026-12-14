@@ -138,7 +138,7 @@ board, so the pogo end always seats first. The old lids' far block was
 
 ## Derived geometry
 
-- **Groove**: the union of all the outlines + 0.038 per edge. The far end
+- **Groove**: the union of all the outlines + 0.076 (3 mil) per edge. The far end
   (x −11.135) and the **body shoulders** (x 2.365) are identical on every board
   and are the stops; the tongue groove runs to BitTagNG's 6.115, so v7 and
   PresTag tongues have 0.25 of end play, by design.
@@ -184,11 +184,11 @@ board/base pairs, no overlaps.**
 
 | board | base | insulator to bottom parts | no-battery lid over 1.0-proud inserts | lid to dowel | shoulder stop |
 |---|---|---|---|---|---|
-| BitTagv7 | main / v6 | 0.66 / 0.81 | 0.99 | 0.59 / 0.74 | 0.038 |
-| BitTagNG | main / v6 | 1.89 / 1.92 | 0.79 | 0.45 / 0.59 | 0.038 |
-| PresTag v3 | main / v6 | 1.95 / 1.98 | 0.79 | 0.45 / 0.59 | 0.043 |
-| **PresTag v5** | main / v6 | **0.38** / 0.58 (D401) | 0.79 | 0.45 / 0.59 | 0.043 |
-| PresTag-v6 | v6 only | 0.335 (C4) | 0.79 | 0.59 | 0.043 |
+| BitTagv7 | main / v6 | 0.66 / 0.81 | 0.99 | 0.59 / 0.74 | 0.076 |
+| BitTagNG | main / v6 | 1.89 / 1.92 | 0.79 | 0.45 / 0.59 | 0.076 |
+| PresTag v3 | main / v6 | 1.95 / 1.98 | 0.79 | 0.45 / 0.59 | 0.081 |
+| **PresTag v5** | main / v6 | **0.38** / 0.58 (D401) | 0.79 | 0.45 / 0.59 | 0.081 |
+| PresTag-v6 | v6 only | 0.335 (C4) | 0.79 | 0.59 | 0.081 |
 
 On every board:
 - **No-battery lid:** underside 1.79 above the post tops (1.99 on v7). The

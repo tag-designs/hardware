@@ -37,7 +37,7 @@ board_nominal_width = 10;
 board_sweep_height = 4.0;          // vertical clearance swept by the PCB
 board_min_thickness = 0.4;         // fiberglass thickness, kept for reference
 
-board_edge_clearance = 0.0015 * 25.4; // routing/board-fab tolerance per edge
+board_edge_clearance = 0.003 * 25.4; // routing/board-fab tolerance per edge
 board_len = board_nominal_len + board_edge_clearance * 2;
 board_width = board_nominal_width + board_edge_clearance * 2;
 

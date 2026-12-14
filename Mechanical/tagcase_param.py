@@ -123,7 +123,7 @@ SECTIONS = [
     ("Board", [
         ("board_nominal_len", "18 mm", "PCB X"),
         ("board_nominal_width", "10 mm", "PCB Y"),
-        ("board_edge_clearance", "=0.0015 * 25.4 mm", "board-fab tolerance per edge"),
+        ("board_edge_clearance", "=0.003 * 25.4 mm", "board-fab tolerance per edge"),
         ("board_len", "=board_nominal_len + board_edge_clearance * 2", ""),
         ("board_width", "=board_nominal_width + board_edge_clearance * 2", ""),
         ("board_sweep_height", "4.0 mm", "vertical clearance swept by the PCB"),

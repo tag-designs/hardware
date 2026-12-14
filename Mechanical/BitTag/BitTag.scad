@@ -64,7 +64,7 @@ board_far_x = -11.135;
 board_shoulder_x = 2.365;          // body end; the tongue carries on to +x
 board_corner_radius = 1.0;
 board_sweep_height = 4.0;          // vertical clearance swept by the PCB
-board_edge_clearance = 0.0015 * 25.4; // routing/board-fab tolerance per edge
+board_edge_clearance = 0.003 * 25.4; // routing/board-fab tolerance per edge
 
 // [name, thickness, body y0, body y1, tongue y0, tongue y1, tongue end x,
 //  tongue corner radius, shoulder fillet radius, J401 x]

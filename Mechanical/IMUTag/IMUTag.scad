@@ -55,7 +55,7 @@ board_corner_radius = 1.0;
 board_thickness = 0.4;
 board_top_z = board_thickness;
 board_sweep_height = 5.0;          // vertical clearance swept by the board
-board_edge_clearance = 0.0015 * 25.4; // routing tolerance per edge
+board_edge_clearance = 0.003 * 25.4; // routing tolerance per edge
 
 // J301-J304, 1.1 mm harness holes.
 near_hole_x = 1.0;

@@ -62,7 +62,7 @@ For each case the build prints two blocks:
   **A line ending in `**` is a decision for you**, not an error. Example:
   `FEWER THAN TWO USABLE FEET`.
 - **The fit table**: one requirement per line, with the measured value, `ok` or
-  `FAIL`. Examples: base to board 0.038, each cell at nominal and ±5° skew,
+  `FAIL`. Examples: base to board 0.040, each cell at nominal and ±5° skew,
   each lid on each cell, the no-battery lid, pogo pins on their pads, the
   dowels, the end stop. It ends `ALL CLEAR` or `FAILED: n`.
 
@@ -149,7 +149,7 @@ To see what the library reads from a board without building anything:
 
 ## Rules (designer, 2026-10-15)
 
-- **Board groove**: the outline offset by 0.0015″ (0.038 mm) per edge, as in the
+- **Board groove**: the outline offset by 0.003″ (0.076 mm) per edge, as in the
   OpenSCAD cases. It follows the real outline, so on BitTag/PresTag the tab and
   shoulders locate the board.
 - **Board thickness**: every clearance uses the 0.4 mm minimum, whatever the

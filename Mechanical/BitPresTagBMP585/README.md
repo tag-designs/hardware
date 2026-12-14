@@ -92,7 +92,7 @@ It reports overlaps and gaps. Last run, 2026-10-15: **ALL CLEAR**.
 
 | | MS621 | MS920SE | no battery |
 |---|---|---|---|
-| base vs board and components | clear, 0.038 | clear, 0.038 | — |
+| base vs board and components | clear, 0.040 | clear, 0.040 | — |
 | base vs cell | clear, 0.185 | clear, 0.185 | — |
 | lid vs board and components | clear | clear | clear (pogo block seated, 0.000) |
 | lid far block to board top | 0.135 | 0.285 | 0.200 |

@@ -43,7 +43,7 @@ KiCad x − 159, case y = 107.25 − KiCad y, z = 0 at the board underside.
   compression the pins reach their rated working point even with the board
   0.3 high. The insulator top is at z −0.98, which clears C12 (0402 under the
   insulator corner) by 0.44.
-- **Groove**: the board outline (1 mm corners) + 0.038 per edge. Both board
+- **Groove**: the board outline (1 mm corners) + 0.076 (3 mil) per edge. Both board
   ends are walled to the base top (z 1.0).
 - **Under-board pocket**: the B.Cu envelope + 0.2, 1.5 deep. The deepest part
   is U6, 0.86. The pocket runs into both harness slots, so no free-standing
@@ -122,11 +122,11 @@ and `lipo.step` resting on L1: **ALL CLEAR.**
 
 | | gap |
 |---|---|
-| base vs board and parts | 0.038 (groove) |
+| base vs board and parts | 0.040 (groove floor; sides 0.076) |
 | base vs LiPo | 0.74 |
 | insulator vs bottom parts | 0.44 |
 | 855 model vs base | 0.10 |
-| end stops, board edge to wall | 0.038 both ends, walls to z 1.0 |
+| end stops, board edge to wall | 0.076 both ends, walls to z 1.0 |
 | lid feet vs nearest part | 0.315 |
 | battery lid on the pouch | the model pouch stands 0.09 proud (L1 1.63 tall, board 0.35 in KiCad's STEP): lid tilts 0.6° |
 | battery lid vs pouch sides and tab | 0.50 |

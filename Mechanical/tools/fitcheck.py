@@ -315,11 +315,16 @@ class Fit:
 
     def end_stop(self, label, base, tag, probe, max_gap=0.1, max_wall_top=None):
         """The base wall that stops a board edge: its gap to the board, and how
-        high it stands there (probe: a box at the edge)."""
+        high it stands there (probe: a box at the edge). The gap is measured
+        only from the board underside up, so the groove floor under the board
+        (0.04 below it) is not mistaken for the wall."""
         wall = base.common(probe)
         if not wall.Solids:
             return self.need("%s: wall present" % label, None)
-        self.need("%s: board edge to wall" % label, tag.pcb.distToShape(wall)[0], hi=max_gap)
+        b = probe.BoundBox
+        side = wall.common(box(((b.XMin, b.XMax), (b.YMin, b.YMax)), tag.pcb.BoundBox.ZMin, b.ZMax))
+        gap = tag.pcb.distToShape(side)[0] if side.Solids else None
+        self.need("%s: board edge to wall" % label, gap, hi=max_gap)
         if max_wall_top is None:
             self.info("%s: wall top z" % label, wall.BoundBox.ZMax)
         else:
