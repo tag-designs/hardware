@@ -86,7 +86,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "USB*"
+			(property "ki_fp_filters" "USB*Mini*B*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -372,7 +372,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "SH"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3915,7 +3915,7 @@
 		(pin "5"
 			(uuid "fc780523-55e6-4b02-a4b0-eea498791bae")
 		)
-		(pin "6"
+		(pin "SH"
 			(uuid "1a82121d-a11b-4699-bb6c-ee40943feabf")
 		)
 		(instances
@@ -3959,7 +3959,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MultiCharger:6pin_tagpoints_new_offset"
+		(property "Footprint" "MultiCharger:6pin_tagpoints_double_screws"
 			(at 172.72 148.59 0)
 			(hide yes)
 			(show_name no)

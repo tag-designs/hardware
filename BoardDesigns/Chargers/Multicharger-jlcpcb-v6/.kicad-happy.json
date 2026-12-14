@@ -41,7 +41,7 @@
     }
   },
   "mating_design": {
-    "name": "House 6-pin tag pogo array (J103, 6pin_tagpoints_new_offset)",
+    "name": "House 6-pin tag pogo array (J103, 6pin_tagpoints_double_screws, same footprint as tagbase-v8 and tagbase-lipo-v1)",
     "notes": [
       "Base-side numbering, same as tagbase-jlcpcb-v7 and TagPwrMonitor: 1 TAG_RESET (unconnected here), 2 GND, 3 SWDIO (unconnected), 4 SWCLK (unconnected), 5 TAG_3V3 -> tag VIN, 6 TAG_VBAT.",
       "Tag side (e.g. BitTagNG J201) numbers the same array mirrored: 1 VIN, 2 VBAT, ..., 6 GND."
@@ -54,8 +54,10 @@
     "Green-LED margin: the R103/R104 divider (~31 uA) drops through the charge resistor; on the 2.2k position a full cell settles ~3.23 V vs a 3.113-3.289 V green threshold. Accepted for v6; raise the divider 10x if it is a problem in use.",
     "JLC rotations come from kicad-jlcpcb-tools (Bouni) using a board-local corrections table in jlcpcb/project.db: the 64 global entries plus ^SW_DIP_SPSTx04_Slide_6.7x11.72mm... = 270 and ^AP2210N-3.3 = 180. Verified in the JLC preview on 2026-12-09: SW101 and U106 export at 0 deg. Do not switch the plugin back to global corrections, which drops this table. The JlcRotOffset field on U106 is read by neither installed plugin.",
     "min_copper_edge_clearance is 0.508 mm (was 0.075, the KiCad 6 default). KiCad 7 and later fill zones to this rule rather than to the zone clearance, so at 0.075 the GND pour reached 0.08 mm from the routed edge. 0.508 reproduces the V5.1 fill at the edge.",
-    "Zone pour now stops 0.25 mm (min_hole_clearance) from the 14 NPTH holes (MK101-104, J103 x8, J104 x2), where V5.1/KiCad 6 used 0.508. Accepted: DRC-clean, within JLC capability, under solder mask. This is the only copper difference from the V5.1 Gerbers: pads, tracks, drills, paste and outline are identical.",
-    "kicad-jlcpcb-tools omits front-mask openings on the 10 NPTH holes that KiCad's own plot includes. Harmless (no copper there, drilled through)."
+    "Zone pour stops 0.25 mm (min_hole_clearance) from the 16 NPTH holes (MK101-104, J103 x10, J104 x2), where V5.1/KiCad 6 used 0.508. Accepted: DRC-clean, within JLC capability, under solder mask.",
+    "kicad-jlcpcb-tools omits front-mask openings on the 10 NPTH holes that KiCad's own plot includes. Harmless (no copper there, drilled through).",
+    "2026-12-14: J103 moved to 6pin_tagpoints_double_screws, hole-for-hole identical to tagbase-v8's pogo footprint, so the same tag cases fit both. It adds two 1.5875 mm NPTH at local (+-10, 8.5) and shrinks the (+-10, 5) holes from 2.44 to 2.16 mm; no part within 6 mm of the new holes.",
+    "2026-12-14: footprints refreshed to the KiCad 10 library: roundrect pads (D104, J104, SW101, U101), 0402 pads 0.56x0.62 at +-0.48 (was 0.59x0.64 at +-0.485), SOT-23-6 pads 1.325x0.6 at +-1.1375; J104 shield pads renamed 6 -> SH to match the schematic symbol. Positions and footprint names unchanged, so BOM, CPL and JLC rotation corrections are unchanged. Pads therefore no longer match V5.1 exactly. DRC 0, ERC 3 LED lib_symbol_mismatch warnings, pin/pad nets 65/65, Gerbers verified against the board (all tracks, sampled zone fill)."
   ],
   "suppressions": [
     {
