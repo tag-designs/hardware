@@ -49,6 +49,8 @@ is simply a 3.3 V supply through a fixed resistor — so the "charger" is a
 selectable array of resistors and a DIP switch. On `tagbase-v7` that is
 four 620 Ω resistors against a 4-way switch; `tagbase-v8` offers 620 Ω,
 1.5 kΩ and 2 kΩ, one per cell size, on a 6-way switch.
+The standalone [Multicharger](../chargers/multicharger.md) does the same job
+without a programmer, and adds a full-charge indicator.
 
 Some boards additionally carry **battery models**: resistors chosen to match the
 internal resistance of real cells, so a tag can be exercised against a realistic

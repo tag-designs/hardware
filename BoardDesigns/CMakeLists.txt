@@ -305,3 +305,6 @@ add_subdirectory(Bases/tag-breakout-l432v2)
 add_subdirectory(Prototypes/IMUTagNandBMP581-breakout)
 add_subdirectory(Prototypes/UIUCBreakout)
 add_subdirectory(Prototypes/steval-daughter-v2)
+
+# Chargers -- top view only
+add_subdirectory(Chargers/Multicharger-jlcpcb-v6)
