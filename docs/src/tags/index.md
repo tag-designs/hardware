@@ -46,7 +46,7 @@ self-discharge and derating, so treat them as upper bounds.
 ## How to read the block diagrams
 
 Every diagram on these pages follows the generic structure set out in the
-project's [Hardware Architecture](https://tag-designs.github.io/architecture/hardware/)
+project's [System Architecture](https://tag-designs.github.io/design/architecture/#inside-a-tag)
 page. A tag is divided into three regions:
 
 **Always on** holds the processor, the RTC, and any sensor or memory whose
@@ -75,7 +75,7 @@ that was already there and then removing it.
 
 All six boards are programmed and read through an ARM serial wire debug (SWD)
 interface, reached by spring-loaded pogo pins contacting test pads on the board.
-They connect to a [base board](https://tag-designs.github.io/architecture/hardware/),
+They connect to a [base board](../bases/index.md),
 which emulates the ST-LINK protocol so that standard open-source tools work
 against them unmodified.
 

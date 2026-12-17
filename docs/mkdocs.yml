@@ -62,9 +62,15 @@ extra_css:
 
 nav:
   - Hardware Home: index.md
-  # The umbrella site at the organization root carries the project overview,
-  # the tag families and the cross-cutting field guides.
-  - Project Home: https://tag-designs.github.io/
+  # Shared across the project's three sites: the project site's sections,
+  # then the other two sites. Keep the same in all three mkdocs.yml files.
+  - Tag Designs:
+      - Project Home: https://tag-designs.github.io/
+      - Learn: https://tag-designs.github.io/learn/
+      - Use: https://tag-designs.github.io/use/
+      - Design: https://tag-designs.github.io/design/
+      - Software User Guide: https://tag-designs.github.io/software/user/
+      - Software Developer Docs: https://tag-designs.github.io/software/developer/
   - Board Designs: boards/index.md
   - Tag Designs:
     - Overview: tags/index.md

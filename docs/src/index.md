@@ -1,5 +1,11 @@
 # Hardware
 
+!!! info ""
+    You are in the **hardware** part of [Tag Designs](https://tag-designs.github.io/),
+    for people designing and making tags. To find out what the tags do, or to
+    use them in a study, start at the [project home](https://tag-designs.github.io/).
+
+
 This site documents the physical side of the tag project: the circuit boards,
 the printed and machined parts they sit in, and the bench work that turns a
 fabricated board into a tag ready for a bird.

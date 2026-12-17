@@ -48,4 +48,4 @@ Please see the licence for applicable conditions.
 The `STM32_open_pin_data` submodule is ST's and carries its own license. The
 software that runs on these boards lives in a separate repository under the MIT
 License; see the
-[project licensing summary](https://tag-designs.github.io/license/).
+[project licensing summary](https://tag-designs.github.io/about/license/).
