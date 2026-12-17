@@ -10,6 +10,13 @@ documented at <https://tag-designs.github.io/>.
 | `docs/` | The hardware documentation site, published at <https://tag-designs.github.io/hardware/> |
 | `STM32_open_pin_data` | ST's pin-data submodule, used by the design-rule helpers |
 
+The project site, <https://tag-designs.github.io/>, says what the tags are
+and how to build and deploy them; this repository's site covers how the
+boards and parts are designed and made. A page has one home, and the other
+sites link to it. The
+[ownership table](https://github.com/tag-designs/tag-designs.github.io#which-site-a-page-belongs-on)
+in the project site's README says which site each kind of page belongs on.
+
 Board designs reach the shared symbol and footprint libraries through
 `${KIPRJMOD}/../../`, so a board is tied to its depth in the directory tree.
 Moving one between directories is more than a move.
