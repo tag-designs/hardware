@@ -1,3 +1,9 @@
+---
+type: design
+status: current
+summary: General principles every tag case must meet, covering the printed adapter and lid, alignment with the base pogo-pin array, pin and screw holes, tag groove and underside cutout, battery stop, harness slots and engraved text.
+---
+
 * Every tag needs a corresponding mechanical case or "adapter" which is used to attach it to one of the tag bases.    This adapter and its corresponding lid are 3d printed in plastic.
 
 * Each  tag base has a "pogopin" array of six pins that must align with the tag on its adapter at the correct height. Adapters all have rectangular cutouts to accomodate this array. In addition, there are small "pin" holes used to align the adapter with the tag base and screw holes used to attach the adapter to the tag base and do support the adapter's lid (more on the lid below).

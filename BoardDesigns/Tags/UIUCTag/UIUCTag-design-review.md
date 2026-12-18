@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-10-14) of UIUCTag, the 19 x 10 mm BitPresTagBMP585 variant with an ADXL362 for activity detection, finding it electrically ready to fabricate with nothing open, a verified fab package and its STM32L432 pin map.
+---
+
 # UIUCTag Design Review
 
 **Project:** UIUCTag (KiCad 10, single sheet, 4-layer 0.4 mm PCB, 19.0 × 10.0 mm)

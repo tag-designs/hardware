@@ -1,3 +1,9 @@
+---
+type: design
+status: current
+summary: Pin-assignment notes for the IMUTag on STM32L432 and STM32U375, giving the SPI pins for the flash, LSM6DSV IMU, AK09940A magnetometer and LPS22DV, and the PB7 BOOT0 option-byte caveat; identical to Tags/imutag/Notes.md.
+---
+
 # Important note 
 
 PB7 is shared with boot0 on stm32u375 -- to use as an I/O requires a change to the option bytes.

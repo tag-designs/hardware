@@ -1,3 +1,10 @@
+---
+description: >-
+  The UIUCBreakout prototype board, the sensor and memory half of the UIUC
+  tag: block diagram, major components, and how it differs from the
+  production tag.
+---
+
 # UIUCBreakout
 
 The sensor and memory half of the

@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: The UIUCTagv2 case (base, lid and no-battery lid) for the 19.5 x 9.5 mm tabbed board, with build and check commands, how it shifts relative to the UIUCTag case, derived geometry and checks.
+---
+
 # UIUCTagv2 tag case
 
 A base (adapter), a standard lid and a no-battery lid for

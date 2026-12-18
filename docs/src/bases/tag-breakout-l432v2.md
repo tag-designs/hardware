@@ -1,3 +1,10 @@
+---
+description: >-
+  The tag-breakout-l432v2 breakout base for STM32L432 prototypes: its block
+  diagram, components and design files, and the known swap of the RTC's SDA
+  and SCL lines.
+---
+
 # tag-breakout-l432v2
 
 A breakout base for the STM32L432 tag line. It carries the half of a tag that is

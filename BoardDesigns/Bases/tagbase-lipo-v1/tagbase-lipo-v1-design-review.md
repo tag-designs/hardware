@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review of tagbase-lipo-v1, the USB-powered base that programs a tag over SWD and charges its LiPo, updated 2026-10-12 for added test pads and the U2 change to XC6808ANC28R-G; every finding is closed and the board is ready to order.
+---
+
 # tagbase-lipo-v1 — design review
 
 **Date:** 2026-09-07 — **updated 2026-10-12** for five added test pads, the U2 change to `XC6808ANC28R-G` (R2 not fitted), and the regenerated JLCPCB package

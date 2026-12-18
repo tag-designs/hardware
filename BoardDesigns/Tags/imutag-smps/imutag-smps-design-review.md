@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Two design reviews of imutag-smps (2026-08-26 and 2026-09-02 to 09-03), finding the geometry fab-ready but the TPS62840YBGR unable to force PWM, with magnetometer noise, the STM32U375 pin map and a before-fab checklist.
+---
+
 # imutag-smps Design Review
 
 ## Review 2 — 2026-09-02, updated 2026-09-03: switching converter, magnetics, load-switch removal

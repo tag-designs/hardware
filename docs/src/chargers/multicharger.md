@@ -1,3 +1,10 @@
+---
+description: >-
+  The Multicharger bench charger for tags on Seiko MS coin cells: how it
+  charges a cell, what its Go and No Go indicator means, its revisions and
+  fabrication.
+---
+
 # Multicharger
 
 A USB-powered bench charger for tags that run from Seiko MS-series

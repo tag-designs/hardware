@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-06-09, kicad-happy analyzers) of the four-layer tag-breakout-l432-u375-lipo-v1, finding DRC and Gerbers clean with open items on J104 edge placement, connector-area return paths and sparse test points.
+---
+
 # tag-breakout-l432-u375-lipo-v1 Design Review
 
 **Date:** 2026-06-09  

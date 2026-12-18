@@ -1,3 +1,9 @@
+---
+type: design
+status: current
+summary: Design notes for a 1.8 V step-down supply from a LiPo using the TI TPS62840 buck regulator at 30 mA peak, with an 0402 and 0201 bill of materials, block diagram, VSET resistor rules and layout considerations.
+---
+
 # Ultra-Miniature 1.8V Step-Down Power Supply Design
 
 This document details the optimized component selection and layout design for stepping down a Lithium-Polymer (LiPo) battery voltage down to **1.8V** using the Texas Instruments **TPS62840** high-efficiency buck regulator. 

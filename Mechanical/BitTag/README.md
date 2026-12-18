@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: The BitTag-family tag case, saying which base and lid STLs to print for BitTagv7, BitTagNG, BitTagv8 and PresTag v3, v5 and v6, with the two defects it fixes, derived geometry and checks.
+---
+
 # BitTag-family tag case
 
 ## What to print

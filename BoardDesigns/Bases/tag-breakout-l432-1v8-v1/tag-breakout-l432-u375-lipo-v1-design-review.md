@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review of tag-breakout-l432-u375-lipo-v1 (2026-06-09), copied into this board's directory and not a review of tag-breakout-l432-1v8-v1; it finds DRC and Gerbers clean with open items on J104 edge placement, connector-area return paths and sparse test points.
+---
+
 # tag-breakout-l432-u375-lipo-v1 Design Review
 
 **Date:** 2026-06-09  

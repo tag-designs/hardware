@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-12-02) of UIUCTagv2, a layout-only shrink of UIUCTag to 19.5 x 9.5 mm, finding it ready to fabricate but needing a new case and a fab package carrying v1's JLCPCB rotation fixes.
+---
+
 # UIUCTagv2 Design Review
 
 **Project:** UIUCTagv2 (KiCad 10, single sheet, 4-layer 0.4 mm PCB, 19.5 × 9.5 mm overall)

@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: The IMUTag case for imutag-smps on the lipo tag base, listing the parts to print, what was wrong with the legacy August case, derived geometry and checks; the LDO imutag is not covered.
+---
+
 # IMUTag case (imutag-smps)
 
 ## What to print

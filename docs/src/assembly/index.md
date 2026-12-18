@@ -1,3 +1,10 @@
+---
+description: >-
+  The bench procedure for turning a fabricated BitTag board into a
+  deployable tag: dressing, programming, labelling, attaching the battery,
+  conformal coating and the final check.
+---
+
 # Board Assembly
 
 Turning a fabricated BitTag board into a tag ready for deployment: dressing the

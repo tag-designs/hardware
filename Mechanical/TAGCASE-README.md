@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Describes tagcase_param.py, the FreeCAD model that builds pogo-pin tag cases from JSON variant files for BitPresTag and CompassTag, the topology changes CompassTag needed, and how to add and verify a board.
+---
+
 # tagcase_param.py — one core model for the pogo-pin tag cases
 
 `Mechanical/tagcase_param.py` builds the base + lid case for a board from a

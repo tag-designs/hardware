@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Copy of the BitPresTagBMP585 design review (2026-09-04), not a separate review of BitPresTagBMP585-alternate; it finds the 18 x 10 mm four-layer tag electrically clean and fabrication-ready with every finding closed.
+---
+
 # BitPresTagBMP585 — Design Review
 
 > Formerly `BitPresTagBMP581`. Renamed 2026-09-04 to match the part actually fitted.

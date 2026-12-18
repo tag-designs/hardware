@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Overview of the board design tree, listing the tools needed, how boards are grouped into Tags, Bases, Prototypes, Chargers and Development, the CMake targets that generate schematic PDFs and renders, and adding a board.
+---
+
 This directory contains the design files for the various PCBs and mechanical components.
 
 Tools needed to build the boards

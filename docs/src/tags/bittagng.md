@@ -1,3 +1,10 @@
+---
+description: >-
+  The BitTagNG board, a BitTag with 4 MB of external flash that has been
+  built and tested but may be a dead end: block diagram, components, what it
+  records and power.
+---
+
 # BitTagNG
 
 BitTagNG is a BitTag with external memory. The schematic's own title block calls

@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Describes the board-agnostic kicad-happy review helper scripts (padnet_crosscheck, stm32_pinmap, model_resolution and others), how to run them from a board directory, and the question each answers.
+---
+
 # kicad-happy review helpers
 
 Small, board-agnostic probes over `kicad` skill analyzer JSON. Each answers one

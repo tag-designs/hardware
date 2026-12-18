@@ -1,3 +1,10 @@
+---
+description: >-
+  The CompassTag board, which adds a magnetometer on its own 1.8 V rail to
+  record heading: block diagram, major components, what it records, power
+  and design files.
+---
+
 # CompassTag
 
 CompassTag adds a magnetometer, which makes heading a recoverable quantity

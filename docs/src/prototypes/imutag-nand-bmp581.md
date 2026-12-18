@@ -1,3 +1,10 @@
+---
+description: >-
+  The IMUTagNandBMP581-breakout prototype board, the sensor and NAND memory
+  half of what became IMUTag: block diagram, major components and what is
+  distinctive.
+---
+
 # IMUTagNandBMP581-breakout
 
 The sensor and memory half of what became

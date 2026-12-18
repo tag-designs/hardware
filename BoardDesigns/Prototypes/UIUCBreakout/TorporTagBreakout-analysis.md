@@ -1,3 +1,9 @@
+---
+type: review
+status: historical
+summary: KiCad analyzer report (2026-05-11) on TorporTagBreakout, the ancestor design whose files remain in the UIUCBreakout directory, finding ERC and DRC clean with fiducials, J3 and J4 edge spacing and firmware pull-up settings open before fab.
+---
+
 # TorporTagBreakout KiCad Analysis
 
 Analysis date: 2026-05-11

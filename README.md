@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Top-level guide to the hardware repository, listing BoardDesigns, Mechanical, docs and the STM32 pin-data submodule, how to regenerate the board figures, and the CERN-OHL-P licence.
+---
+
 # Tag Designs: Hardware
 
 Board and mechanical designs for the ultralight archival data loggers (tags)

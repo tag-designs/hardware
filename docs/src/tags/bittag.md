@@ -1,3 +1,10 @@
+---
+description: >-
+  The BitTagv7 board, the smallest tag in the family, which records when the
+  bird was active: block diagram, major components, what it records, power
+  and design files.
+---
+
 # BitTag
 
 BitTag is the smallest tag in the family and the one the whole architecture is

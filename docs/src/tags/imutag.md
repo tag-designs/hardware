@@ -1,3 +1,10 @@
+---
+description: >-
+  The imutag-smps board, the high-rate IMUTag with inertial, magnetic and
+  pressure sensors, NAND flash and a LiPo cell: block diagram, components,
+  what it records and power.
+---
+
 # IMUTag
 
 IMUTag is the high-rate end of the family. Where a BitTag spends one bit per

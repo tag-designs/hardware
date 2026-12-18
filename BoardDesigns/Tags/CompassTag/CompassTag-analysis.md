@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: KiCad analyzer report (2026-05-11) on CompassTag, finding ERC, DRC and the Gerber package clean, with fiducials, advanced-process geometry and U302 thermal vias left as pre-order items, plus firmware GPIO-state notes.
+---
+
 # CompassTag KiCad Analysis
 
 Analysis date: 2026-05-11

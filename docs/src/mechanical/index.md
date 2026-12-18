@@ -1,3 +1,10 @@
+---
+description: >-
+  The printed and cut parts that hold tags on the bird and on the bench, and
+  the parametric FreeCAD model that builds each tag case from a JSON variant
+  file.
+---
+
 # Mechanical Designs
 
 A bare board is not a tag. `Mechanical/` holds the printed and cut parts that

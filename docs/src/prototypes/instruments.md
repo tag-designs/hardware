@@ -1,3 +1,10 @@
+---
+description: >-
+  How a Joulescope measures the current of any tag through its base, why a
+  Saleae logic analyzer reaches only a prototype board, and how to use them
+  together.
+---
+
 # Measuring and Debugging
 
 Two questions dominate tag development, and they need different instruments.

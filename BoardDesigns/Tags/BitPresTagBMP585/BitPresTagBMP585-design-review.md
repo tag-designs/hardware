@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-09-04) of BitPresTagBMP585, the 18 x 10 mm four-layer STM32L432 tag with BMP585 and ADXL367, finding it electrically clean and fabrication-ready after the C8 and R2 fixes, with its pin map and firmware contracts.
+---
+
 # BitPresTagBMP585 — Design Review
 
 > Formerly `BitPresTagBMP581`. Renamed 2026-09-04 to match the part actually fitted.

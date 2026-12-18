@@ -1,3 +1,10 @@
+---
+description: >-
+  The hardware documentation for the tag project: board designs, mechanical
+  designs and board assembly, and how to get the designs from the hardware
+  repository.
+---
+
 # Hardware
 
 !!! info ""

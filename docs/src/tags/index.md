@@ -1,3 +1,10 @@
+---
+description: >-
+  The six fabricated tag boards compared by sensors, processor, memory and
+  cell, with their measured power, how to read the block diagrams, and
+  shared conventions.
+---
+
 # Tag Boards
 
 Six fabricated tag boards, each documented with its major components, a block

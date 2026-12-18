@@ -1,7 +1,7 @@
 ---
 type: worklist
 status: current
-summary: Open work on the hardware documentation and board designs: design reviews that name the wrong board, boards with no review, retired KiBot files, and a directory-name collision.
+summary: Open work on the hardware documentation and board designs, including design reviews that name the wrong board, boards with no review, retired KiBot files, and a directory-name collision.
 ---
 
 # Hardware Worklist

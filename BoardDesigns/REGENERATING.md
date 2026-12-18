@@ -1,5 +1,5 @@
 ---
-type: guide
+type: procedure
 status: current
 summary: How to regenerate the board renders and schematic PDFs the documentation uses, what guards them, and what to do when one complains.
 ---

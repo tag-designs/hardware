@@ -1,3 +1,10 @@
+---
+description: >-
+  How the KiCad board designs are organized by role, the tools used, how
+  fabrication outputs are generated with KiBot, and the shared
+  infrastructure and design reviews.
+---
+
 # Board Designs
 
 All boards are KiCad designs under `BoardDesigns/`, grouped by the role the

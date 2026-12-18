@@ -1,3 +1,10 @@
+---
+description: >-
+  The steval-daughter-v2 prototype board, a carrier for ST's STEVAL
+  evaluation cards with its own serial flash, for evaluating a sensor before
+  designing a board around it.
+---
+
 # steval-daughter-v2
 
 A generic carrier. Where the other prototype boards commit to a fixed sensor

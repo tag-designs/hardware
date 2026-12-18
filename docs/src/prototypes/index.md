@@ -1,3 +1,10 @@
+---
+description: >-
+  What prototype boards are, the two 1x17 headers by which each plugs into a
+  breakout base, and which base and production tag each prototype pairs
+  with.
+---
+
 # Prototype Boards
 
 A prototype board is the half of a tag that is being designed. It carries the

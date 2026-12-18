@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review and JLCPCB sourcing check (2026-12-09) of Multicharger-jlcpcb, the V5.1 charger boards in use, finding the design sound but U106, D102, D103 and U101 unavailable or poor, with the replacements made in Multicharger-jlcpcb-v6.
+---
+
 # Multicharger-jlcpcb — design review and JLCPCB sourcing check
 
 Date: 2026-12-09. Reviewed with KiCad 10.0.2 against KiCad 6 source files

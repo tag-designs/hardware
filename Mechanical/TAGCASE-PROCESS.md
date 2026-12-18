@@ -1,3 +1,9 @@
+---
+type: procedure
+status: current
+summary: Step-by-step process for making a base and lid for a new tag, starting from the UIUCTag case, covering board geometry, mating to the base, sizing, the coin-cell stop, lid, text, verification and recording.
+---
+
 # Making a tag case — process
 
 How to make a base (adapter) and lid for a new tag. This is the process used

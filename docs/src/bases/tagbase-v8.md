@@ -1,3 +1,10 @@
+---
+description: >-
+  The tagbase-v8 base for coin-cell tags, not yet built, which adds USB-C,
+  an STM32L432 and reverse-blocking load switches to v7's design: block
+  diagram, components, firmware notes.
+---
+
 # tagbase-v8
 
 The successor to [tagbase-v7](tagbase-v7.md) for coin-cell tags. It keeps

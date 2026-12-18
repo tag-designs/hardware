@@ -1,3 +1,10 @@
+---
+description: >-
+  The tag-breakout-u375-smps-v1 breakout base for the STM32U375 line that
+  became IMUTag: its block diagram, major components, what is distinctive,
+  and design files.
+---
+
 # tag-breakout-u375-smps-v1
 
 The breakout base for the STM32U375 tag line — the line that became

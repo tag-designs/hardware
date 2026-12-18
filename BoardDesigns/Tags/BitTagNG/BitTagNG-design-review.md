@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-08-31) of BitTagNG, the 17.25 x 9 mm two-layer BitTag with external memory, finding no blockers once the designer explained the I2C pull-ups and Q501 base resistor, with robustness and cleanup items left.
+---
+
 # BitTagNG — Design Review
 
 **Board:** BitTagNG "BitTag with External Memory" (IUCS, Geoffrey Brown)

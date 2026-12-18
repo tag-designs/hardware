@@ -72,6 +72,19 @@ jobs:
         run: python -m mkdocs build --strict --site-dir ../public
         working-directory: docs
 
+      # Every document carries front matter with a one-line summary, and
+      # docs-index.md is current. The checker is the software repository's
+      # docs/tools/docs.py, which reads this repository's docs-config.json.
+      - name: Fetch the document checker
+        uses: actions/checkout@v6
+        with:
+          repository: tag-designs/software
+          path: .software
+          sparse-checkout: docs/tools
+
+      - name: Check documents and their index
+        run: python3 .software/docs/tools/docs.py --root . check
+
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6

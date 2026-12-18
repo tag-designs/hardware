@@ -1,3 +1,10 @@
+---
+description: >-
+  The PresTag-v6 board, which records barometric pressure to track the
+  bird's altitude: block diagram, major components, what it records, power
+  and design files.
+---
+
 # PresTag
 
 PresTag trades the accelerometer for a barometric pressure sensor. Where a

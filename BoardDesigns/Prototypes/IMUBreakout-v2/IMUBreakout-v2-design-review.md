@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-06-15) of IMUBreakout-v2, a four-layer 1.8 V breakout with SPI flash, AK09940A magnetometer, LSM6DSV16X IMU and LPS22HH, finding DRC clean with two ERC wire stubs and minor stitching-via and metadata items left.
+---
+
 # IMUBreakout-v2 Design Review
 
 **Project:** IMUBreakout-v2, KiCad 10.0 project, single-sheet schematic, 4-layer PCB  

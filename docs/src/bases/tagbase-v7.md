@@ -1,3 +1,10 @@
+---
+description: >-
+  The tagbase-v7 base for coin-cell tags, on which most current measurements
+  were made: block diagram, major components, what is distinctive, and
+  design files.
+---
+
 # tagbase-v7
 
 The original tag base, and the one most of the project's current measurements

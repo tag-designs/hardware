@@ -1,3 +1,10 @@
+---
+description: >-
+  What a base board does for a tag that has no connector, the three sections
+  every base shares, the two kinds of base, and how they measure what a tag
+  draws.
+---
+
 # Base Boards
 
 A tag has no connector, no USB and no programming interface. Everything needed

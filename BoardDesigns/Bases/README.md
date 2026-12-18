@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Guide to the tag bases and tag breakouts in this directory, recording how look-alike boards differ (for example tag-breakout-u375-v2 swaps the RTC I2C pins of l432-u375-lipo-v1) and which boards are not yet compared.
+---
+
 # Base boards
 
 This directory holds the tag bases (`tagbase-*`) and the tag breakouts (`tag-breakout-*`).

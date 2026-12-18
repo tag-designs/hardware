@@ -1,3 +1,9 @@
+---
+type: review
+status: current
+summary: Design review (2026-09-05) of UIUCBreakout, the daughtercard for tag-breakout-l432v2 used to develop BitPresTagBMP585 firmware, confirming all 17 header signals reach the same STM32L432 pins as on the tag; all findings are closed and it is ready to order.
+---
+
 # UIUCBreakout — design review
 
 **Date:** 2026-09-05 (findings raised) / 2026-09-05 (designer responses recorded)

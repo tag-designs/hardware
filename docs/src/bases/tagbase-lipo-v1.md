@@ -1,3 +1,10 @@
+---
+description: >-
+  The tagbase-lipo-v1 base for LiPo-powered tags such as IMUTag, with a real
+  LiPo charger and a switched supply for an external instrument: block
+  diagram, components and design files.
+---
+
 # tagbase-lipo-v1
 
 A tag base for LiPo-powered tags. Where the coin-cell bases fake a charger with

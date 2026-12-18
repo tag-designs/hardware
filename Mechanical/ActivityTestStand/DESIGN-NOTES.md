@@ -1,3 +1,9 @@
+---
+type: design
+status: current
+summary: Design of the servo-driven stand that tilts a tagbase-v7 and cased tag to exercise ADXL362 and ADXL367 activity detectors, covering tilt-to-threshold geometry, fasteners, parts list, assembly, plate drawings and rebuild steps.
+---
+
 # Activity-detector tilt stand
 
 A servo-driven stand that tilts a **tagbase-v7**, with a tag in its case, through

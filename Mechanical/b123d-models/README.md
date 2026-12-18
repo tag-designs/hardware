@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Experimental build123d library that derives tag cases from each board's kicad_pcb, with setup, build, add-a-case and print steps, house rules and status; not yet used for a printed case, the OpenSCAD cases remain the reference.
+---
+
 # b123d-models — tag cases in build123d (experimental)
 
 One library derives a tag case (base, lid, no-battery lid) from the board's

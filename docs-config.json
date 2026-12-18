@@ -1,0 +1,40 @@
+{
+  "index": "docs-index.md",
+  "index_title": "Hardware Document Index",
+  "index_summary": "Every document in the hardware repository, with its one-line summary, grouped by where it lives. Generated; do not edit.",
+  "index_intro": [
+    "Every document in this repository: the published pages under `docs/src/`,",
+    "and the files beside the designs that are not published (READMEs, design",
+    "notes, design reviews, the worklist). The whole project is mapped in",
+    "`../tag-designs.github.io/hub/AGENTS.md`; the other repositories have their",
+    "own indexes, `software/docs/index.md` and `tag-designs.github.io/docs-index.md`.",
+    "",
+    "Regenerate with `../software/docs/tools/docs.py --root . index`; CI checks",
+    "that it is current. A published page's summary is its `description`.",
+    "A type or status in italics follows any entry that is not a current README,",
+    "design document or page. Retired boards under `Archive/` and `Obsolete/`",
+    "are not listed."
+  ],
+  "exclude_prefixes": [".software/", ".agents/", "STM32_open_pin_data/", "docs/site/", "build-boards/"],
+  "exclude_names": ["AGENTS.md", "CLAUDE.md", "GEMINI-REVIEW-NOTES.md"],
+  "link_only_names": ["AGENTS.md"],
+  "archive_dirs": ["archive", "Archive", "Obsolete"],
+  "name_rule": false,
+  "extra_types": {
+    "page": "A page of the published site",
+    "review": "A design review of one board, with its findings"
+  },
+  "defaults": [["docs/src/", {"type": "page", "status": "current"}]],
+  "groups": [
+    ["Repository", "README.md"],
+    ["Repository", "TODO.md"],
+    ["Published pages", "docs/src/"],
+    ["Board designs", "BoardDesigns/"],
+    ["Mechanical designs", "Mechanical/"]
+  ],
+  "section_titles": {
+    "tags": "Tags", "bases": "Bases", "boards": "Boards", "chargers": "Chargers",
+    "prototypes": "Prototypes", "mechanical": "Mechanical", "assembly": "Assembly",
+    "kicad-helpers": "KiCad helpers"
+  }
+}

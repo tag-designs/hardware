@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: The UIUCTag case (base, lid and no-battery lid) for the 19 x 10 mm board on the single-pin-pair tag base, with build and check commands, changes from the BitPresTagBMP585 case, derived geometry and checks.
+---
+
 # UIUCTag tag case
 
 Base (adapter), standard lid and no-battery lid for `BoardDesigns/Tags/UIUCTag`

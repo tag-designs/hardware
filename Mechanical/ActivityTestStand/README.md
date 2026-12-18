@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: Lists the activity test stand's mechanical files (geometry script, FreeCAD assembly, acrylic plates, renders) and says where its procedure, results, tools and raw runs moved in the software and data repositories.
+---
+
 # Activity test stand: mechanical design
 
 This directory holds the stand as a physical object: its geometry and checks

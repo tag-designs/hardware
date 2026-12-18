@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: A 3D-printed knob for the SS-10-23NP-LE rotary switch on js320-faceplate, giving its dimensions, the OpenSCAD build command and how to tune it after a test print.
+---
+
 # JS320 knob
 
 3D-printed knob for SW1, the Nidec **SS-10-23NP-LE** rotary switch on

@@ -1,3 +1,9 @@
+---
+type: readme
+status: current
+summary: The BitPresTagBMP585 tag case (base, lid and no-battery lid, also fitting BitPresTagBMP585-alternate), with build and check commands, changes from the BitPresTag case, derived geometry and the FreeCAD fit check.
+---
+
 # BitPresTagBMP585 tag case
 
 Base (adapter), standard lid and no-battery lid for
