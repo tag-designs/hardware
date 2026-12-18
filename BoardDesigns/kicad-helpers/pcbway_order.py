@@ -11,8 +11,8 @@ one [[order]] entry per board product (W...):
     gerbers' ProjectId (as jlcpcb_order.py finds it); "" when there is none;
   - ordered is the order date and shipped the logistics shipping time;
   - quantity counts single boards, also when panelised; the assembly product
-    (T-...) makes it assembled, and assembled_quantity is given when PCBWay
-    assembled fewer boards than it made;
+    (T-...) makes it assembled, and assembled_quantity gives the boards PCBWay
+    assembled, often fewer than it made;
   - solder mask and silkscreen colour come from the board's View link, which
     pcbway-harvest.js appends to details.txt;
   - board_text is left empty: read it from gerber_silk.py's pictures.
@@ -73,7 +73,7 @@ def entry(order_dir: Path, text: str, num: str, block: str, assembly: str | None
         lines.append(f"shipped = {shipped.group(1)}")
     lines.append(f"quantity = {qty}")
     lines.append(f"assembled = {'true' if assembly else 'false'}")
-    if assembly and assembled_qty < qty:
+    if assembly:
         lines.append(f"assembled_quantity = {assembled_qty}")
     lines.append(f'spec = {{ layers = {layers}, thickness_mm = {thickness}, '
                  f'finish = "{FINISH.get(finish, finish)}", mask = "{mask}", silk = "{silk}" }}')

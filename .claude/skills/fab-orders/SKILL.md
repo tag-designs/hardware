@@ -20,6 +20,10 @@ as well.
 - **Use read access only.** Never place, change or raise an issue on an order,
   approve a part, or edit a fab's board settings. CircuitHub's MCP server
   offers tools that do; do not call them.
+- **Two counts: boards made and boards assembled.** `quantity` is the bare
+  boards (PCBs) the fab made; `assembled_quantity`, on every assembled order,
+  is how many it assembled. JLCPCB and PCBWay often make more than they
+  assemble; CircuitHub assembles what it makes, so the two are equal.
 - **Record what was ordered, not what the design says.** The thickness is the
   one the fab was given; when it differs from the layout's, say why in
   `thickness_note`. Ask the user when the fab no longer shows it.
@@ -155,8 +159,8 @@ to be missing is in `data/orders/jlcpcb/README.md`.
    <data>/orders/jlcpcb/<batch>` drafts one per PCB item: `fab_order` is the
    PCB item's number, with the batch and assembly item in `note`; `ordered`
    and `shipped` the batch's dates; `quantity` in single boards, also when
-   panelised; `assembled_quantity` when JLCPCB assembled fewer boards than it
-   made, as it often does (an assembly of panels counts each panel's boards);
+   panelised; `assembled_quantity` the boards JLCPCB assembled, often fewer
+   than it made (an assembly of panels counts each panel's boards);
    the design from the gerbers' `ProjectId`. It leaves `board_text` empty:
    render the silkscreen with `kicad-helpers/gerber_silk.py <zip> <prefix>`,
    look at both sides and copy the board's name exactly. An item whose design

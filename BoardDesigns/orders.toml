@@ -30,9 +30,12 @@
 #                be (kicad-helpers/match_orders.py found the retroactive ones)
 #   board_text   the name and revision printed on the board's silkscreen
 #   ordered, shipped, received   dates; leave out one that is not known
-#   quantity     boards ordered; received_quantity when it differs
-#   assembled    true when the fab placed the parts; assembled_quantity when
-#                it assembled fewer boards than it made (JLCPCB often does)
+#   quantity     bare boards made (PCBs), counted singly when panelised;
+#                received_quantity when fewer arrived
+#   assembled    true when the fab placed the parts
+#   assembled_quantity  on every assembled order: the boards the fab
+#                assembled. JLCPCB and PCBWay often assemble fewer than they
+#                make; CircuitHub makes what it assembles
 #   spec         layers, thickness_mm, finish, mask, silk
 #   thickness_note  required when spec.thickness_mm differs from the layout's
 #   note         anything else an entry needs to be read correctly
@@ -68,6 +71,7 @@ ordered = 2020-12-15
 shipped = 2021-01-12
 quantity = 120
 assembled = true
+assembled_quantity = 120
 spec = { layers = 4, thickness_mm = 0.6, finish = "ENIG", mask = "black", silk = "white" }
 note = "Thickness from the owner: BitTagv7 was ordered at 0.6 mm until the 2024 order."
 
@@ -94,6 +98,7 @@ ordered = 2023-02-02
 shipped = 2023-02-27
 quantity = 160
 assembled = true
+assembled_quantity = 160
 spec = { layers = 4, thickness_mm = 0.6, finish = "ENIG", mask = "black", silk = "white" }
 note = "Thickness from the owner: BitTagv7 was ordered at 0.6 mm until the 2024 order."
 
@@ -128,6 +133,7 @@ ordered = 2024-07-02
 shipped = 2024-07-17
 quantity = 160
 assembled = true
+assembled_quantity = 160
 spec = { layers = 4, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
 thickness_note = "Ordered at 0.4 mm; the layout still says 0.6 mm. CircuitHub's board settings were changed on 2024-06-24, before this order."
 
@@ -162,6 +168,7 @@ ordered = 2023-06-29
 shipped = 2023-07-20
 quantity = 120
 assembled = true
+assembled_quantity = 120
 spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
 note = "One board, three names: the files are PresTag-v3, the silkscreen says v4, and the CircuitHub project prestagv5."
 
@@ -188,6 +195,7 @@ ordered = 2024-08-23
 shipped = 2024-09-09
 quantity = 160
 assembled = true
+assembled_quantity = 160
 spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
 
 [[order.substitution]]
@@ -232,6 +240,7 @@ ordered = 2020-11-12
 shipped = 2020-11-18
 quantity = 25
 assembled = true
+assembled_quantity = 25
 spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
 note = "Batch W2020111301461035. Assembly SMT020111299604."
 
@@ -285,6 +294,7 @@ ordered = 2023-06-03
 shipped = 2023-06-11
 quantity = 25
 assembled = true
+assembled_quantity = 25
 spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
 note = "Batch W202306090251947. Assembly SMT02306031264011."
 
@@ -302,6 +312,7 @@ ordered = 2023-06-13
 shipped = 2023-06-18
 quantity = 30
 assembled = true
+assembled_quantity = 30
 spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
 note = "Batch W202306150115836. Assembly SMT02306131278056."
 
@@ -319,6 +330,7 @@ ordered = 2023-07-12
 shipped = 2023-07-16
 quantity = 30
 assembled = true
+assembled_quantity = 30
 spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
 note = "Batch W202307140254858. Assembly SMT02307121314275. The same design as Y20 with its silkscreen revised to V5.1 (680 and 2.2K charge resistors)."
 
@@ -553,6 +565,7 @@ ordered = 2026-07-28
 shipped = 2026-08-02
 quantity = 5
 assembled = true
+assembled_quantity = 5
 spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
 note = "Batch W2026072903256152. Assembly SMT026072862707."
 
@@ -607,6 +620,7 @@ ordered = 2026-08-21
 shipped = 2026-08-29
 quantity = 5
 assembled = true
+assembled_quantity = 5
 spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
 note = "Batch W2026082201383199. Assembly SMT026082063246."
 
@@ -679,6 +693,7 @@ board_text = "BitTag Base V8"
 ordered = 2026-12-14
 quantity = 10
 assembled = true
+assembled_quantity = 10
 spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
 note = "Batch W2026121504292728. Assembly SMT026121263066."
 
@@ -725,6 +740,7 @@ ordered = 2021-08-25
 shipped = 2021-09-06
 quantity = 30
 assembled = true
+assembled_quantity = 30
 spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
 note = "Board W342455ASB8, assembly T-B9W342455A. Delivered as 5 panels of 6."
 
@@ -871,5 +887,6 @@ ordered = 2026-09-29
 shipped = 2026-11-07
 quantity = 20
 assembled = true
+assembled_quantity = 20
 spec = { layers = 4, thickness_mm = 0.4, finish = "immersion silver", mask = "black", silk = "white" }
 note = "Board W342455ASZ34, assembly T-Z35W342455A. Delivered as 5 panels of 4."

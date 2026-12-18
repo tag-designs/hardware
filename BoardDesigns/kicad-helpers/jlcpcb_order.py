@@ -10,9 +10,9 @@ details page as details.txt and each item's files under <item>/. Prints one
     gerbers' ProjectId, preferring one outside Obsolete/; "" when there is none;
   - ordered and shipped are the batch's submitted and shipped dates;
   - quantity counts single boards, also when panelised; an assembly item that
-    follows the PCB makes it assembled, and assembled_quantity is given when
-    JLCPCB assembled fewer boards than it made (an assembly of panels counts
-    each panel's boards);
+    follows the PCB makes it assembled, and assembled_quantity gives the
+    boards JLCPCB assembled, often fewer than it made (an assembly of panels
+    counts each panel's boards);
   - board_text is left empty: read it from gerber_silk.py's pictures.
 
   python3 jlcpcb_order.py <data>/orders/jlcpcb/<batch> [...]
@@ -115,7 +115,7 @@ def entry(batch: Path, text: str, pcb: dict, smts: list) -> str:
         lines.append(f"shipped = {shipped}")
     lines.append(f"quantity = {quantity}")
     lines.append(f"assembled = {'true' if smt else 'false'}")
-    if smt and smt["qty"] * per_panel < quantity:
+    if smt:
         lines.append(f"assembled_quantity = {smt['qty'] * per_panel}")
     th = re.match(r"[\d.]+", field(b, "PCB Thickness")).group()
     finish = FINISH.get(field(b, "Surface Finish"), field(b, "Surface Finish"))

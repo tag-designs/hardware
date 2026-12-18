@@ -10,7 +10,12 @@ description: >-
 
 {% set n = orders_count() %}
 Every board order placed with a fab, {{ n.first }}–{{ n.last }}:
-{{ n.orders }} orders of {{ n.designs }} designs, {{ n.boards }} boards in all.
+{{ n.orders }} orders of {{ n.designs }} designs: {{ n.assembled }} boards
+assembled, from {{ n.boards }} bare boards made. JLCPCB and PCBWay usually
+make more boards than they assemble, so the two counts differ; CircuitHub
+assembles what it makes. **Assembled** is what was received ready to use;
+**bare boards** is what the fab made, including the spares left
+unassembled.
 Each row is one run at one fab; a reorder is a new row. The **board text** is
 what is printed on the board's silkscreen, which is how a board in hand is
 matched to its order. The **release** is the version of the design the fab

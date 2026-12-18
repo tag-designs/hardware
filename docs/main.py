@@ -79,14 +79,9 @@ def _design_link(o):
     return f"[{o['design'].split('/', 1)[1]}]({o['design_url']})"
 
 
-def _boards(o):
-    """Boards made, and how many were assembled when that differs."""
-    text = str(o["quantity"])
-    if o.get("assembled") and o.get("assembled_quantity"):
-        text += f" ({o['assembled_quantity']} assembled)"
-    elif o.get("assembled"):
-        text += " (assembled)"
-    return text
+def _assembled(o):
+    """Boards the fab assembled: 0 for a bare-board order."""
+    return o.get("assembled_quantity", 0) if o.get("assembled") else 0
 
 
 def _group_order(group):
@@ -117,6 +112,7 @@ def define_env(env):
         return {
             "orders": len(orders),
             "boards": sum(o["quantity"] for o in orders),
+            "assembled": sum(_assembled(o) for o in orders),
             "designs": len({o["design"] for o in orders}),
             "first": min(o["ordered"] for o in orders)[:4],
             "last": max(o["ordered"] for o in orders)[:4],
@@ -134,18 +130,18 @@ def define_env(env):
 
     @env.macro
     def orders_summary():
-        """One row per design: its orders, boards made, fabs and dates."""
+        """One row per design: its orders, bare and assembled boards, fabs and dates."""
         by_design = {}
         for o in _orders():
             by_design.setdefault(o["design"], []).append(o)
-        rows = ["| Design | Kind | Orders | Boards | Fabs | First | Last |",
-                "| --- | --- | --- | --- | --- | --- | --- |"]
+        rows = ["| Design | Kind | Orders | Assembled | Bare boards made | Fabs | First | Last |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for design, orders in sorted(by_design.items(),
                                      key=lambda kv: (_group_order(kv[1][0]["group"]), kv[0].lower())):
             fabs = ", ".join(sorted({o["fab"] for o in orders}))
             rows.append(
                 f"| {_design_link(orders[0])} | {orders[0]['group']} | {len(orders)} "
-                f"| {sum(o['quantity'] for o in orders)} | {fabs} "
+                f"| {sum(_assembled(o) for o in orders)} | {sum(o['quantity'] for o in orders)} | {fabs} "
                 f"| {orders[0]['ordered']} | {orders[-1]['ordered']} |")
         return "\n".join(rows)
 
@@ -155,8 +151,8 @@ def define_env(env):
         orders = [o for o in _orders() if o["group"] == group]
         if not orders:
             raise ValueError(f"no orders of {group!r}; groups are {sorted({o['group'] for o in _orders()})}")
-        rows = ["| Ordered | Design | Release | Board text | Fab | Order | Boards | Layers, thickness, finish |",
-                "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        rows = ["| Ordered | Design | Release | Board text | Fab | Order | Assembled | Bare boards | Layers, thickness, finish |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for o in orders:
             s = o["spec"]
             spec = f"{s['layers']}, {_mm(s['thickness_mm'])} mm, {_cell(s['finish'])}"
@@ -166,7 +162,7 @@ def define_env(env):
                 spec += " §"
             rows.append(
                 f"| {o['ordered']} | {_design_link(o)} | {_release(o)} | {_cell(o['board_text'])} | {o['fab']} "
-                f"| {_cell(o['fab_order'])} | {_boards(o)} | {spec} |")
+                f"| {_cell(o['fab_order'])} | {_assembled(o) or '–'} | {o['quantity']} | {spec} |")
         return "\n".join(rows)
 
     @env.macro
