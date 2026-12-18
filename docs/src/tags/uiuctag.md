@@ -149,20 +149,33 @@ with the same ADXL362 configuration: about **1.3 µC per bout** at an 8-sample
 inactivity count (UIUCTag's default since 2026-12-06), and about 3.2 µC at 1 sample, when a bout
 breaks into several wakes. One minute record costs as much as about 13 bouts.
 
-**What a deployment gets.** Estimates from those figures, for a still tag and
-for the test stand's workload that is active about 20% of the time (0.09 bouts
-a second, about +0.12 µA):
+**What a deployment gets.** For the firmware as built, one record a minute.
+The still row divides the cell's nominal capacity by the 0.82 µA of the
+release qualification (2026-12-06); the activity rows are the endurance
+model's, as Tag Monitor's **Run Time** estimate and the
+[project site](https://tag-designs.github.io/learn/tags/uiuctag/) give them,
+with activity charged at the test stand's bout rate scaled to each level.
 
-| Pressure every | Current, still / 20% active | 5.5 mAh cell | 11 mAh cell | Memory |
+<!-- Activity rows from embedded/tags/UIUCTag/endurance.toml in the software
+     repository (its generated data/endurance-tables.json). Update them when
+     that file changes. -->
+
+| Bird active | Current while logging | 5.5 mAh cell | 11 mAh cell | Memory |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 min (as built) | 0.81 / 0.93 µA | 280 / 245 days | 560 / 490 days | **364 days** |
-| 2 min | 0.67 / 0.79 µA | 340 / 290 days | 680 / 580 days | 364 days |
-| 5 min | 0.59 / 0.70 µA | 390 / 325 days | 780 / 650 days | 364 days |
+| Still | 0.82 µA | 280 days | 560 days | **364 days** |
+| 10% | 0.87–0.88 µA | 260 days | 520–530 days | 364 days |
+| 15% | 0.89–0.91 µA | 250–260 days | 500–510 days | 364 days |
+| 20% | 0.92–0.94 µA | 240–250 days | 490–500 days | 364 days |
 
-On the 11 mAh cell the flash, not the battery, ends a deployment: records are
-written once a minute for the activity buckets, so storage fills in a year
-whatever the pressure rate. A slower pressure rate only extends a deployment
-on the 5.5 mAh cell, or if records are also written less often.
+Battery figures use the cell's nominal capacity, so they are an upper bound.
+On the 11 mAh cell the flash, not the battery, ends a deployment: a record is
+written every minute for the activity buckets, so storage fills in a year.
+
+Reading pressure less often is a design option the firmware does not offer.
+From the figures above, pressure every 2 minutes would cut the still current
+to about 0.67 µA and every 5 minutes to about 0.59 µA. That extends a
+deployment only on the 5.5 mAh cell, or if records are also written less
+often, since the flash still fills in a year.
 
 Full log: [UIUCTag power results](https://github.com/tag-designs/software/blob/main/embedded/tags/UIUCTag/design/power-results.md).
 
