@@ -1,0 +1,85 @@
+# The fabricated tag boards and their cells: the facts about each board that
+# cannot be read from its KiCad files.
+#
+# kicad-helpers/board_facts.py adds what can be read from the layout (outline
+# size, thickness, copper layers) and the paths of the published renders and
+# schematic, and writes the result to docs/src/data/boards.json, which the
+# hardware site and the project site read. After editing this file or a
+# board's layout, regenerate it:
+#
+#   python3 BoardDesigns/kicad-helpers/board_facts.py
+#
+# CI fails when boards.json is not current.
+#
+# Fields of a board:
+#   name    the board's name, as on its page
+#   family  the tag family it belongs to, or "experimental"
+#   pcb     its layout, relative to BoardDesigns/
+#   page    its page on the hardware site, relative to docs/src/
+#   cells   the cells it can carry, keys of [cells.*] below
+#   mass_g     optional: the finished tag's measured mass without harness, in
+#              grams; leave it out until it has been weighed
+#   mass_note  with mass_g: what was weighed (which cell, coated or not)
+#
+# Fields of a cell:
+#   name          as printed on the cell, or a description
+#   capacity_mah  nominal capacity
+#   mass_mg       optional: mass in milligrams
+#   note          optional
+
+[boards.BitTagv7]
+name = "BitTagv7"
+family = "BitTag"
+pcb = "Tags/BitTagv7/BitTagv7.kicad_pcb"
+page = "tags/bittag.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
+[boards.BitTagNG]
+name = "BitTagNG"
+family = "experimental"
+pcb = "Tags/BitTagNG/BitTagNG.kicad_pcb"
+page = "tags/bittagng.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
+[boards.PresTag-v6]
+name = "PresTag-v6"
+family = "PresTag"
+pcb = "Tags/PresTag-v6/PresTag-v6.kicad_pcb"
+page = "tags/prestag.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
+[boards.CompassTag]
+name = "CompassTag"
+family = "experimental"
+pcb = "Tags/CompassTag/CompassTag.kicad_pcb"
+page = "tags/compasstag.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
+[boards.UIUCTag]
+name = "UIUCTag"
+family = "UIUC Tag"
+pcb = "Tags/UIUCTag/UIUCTag.kicad_pcb"
+page = "tags/uiuctag.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
+[boards.imutag-smps]
+name = "imutag-smps"
+family = "IMUTag"
+pcb = "Tags/imutag-smps/imutag-smps.kicad_pcb"
+page = "tags/imutag.md"
+cells = ["LiPo-12mAh"]
+
+[cells.MS621FE-FL11E]
+name = "Seiko MS621FE-FL11E"
+capacity_mah = 5.5
+mass_mg = 230
+
+[cells.MS920SE-FL27E]
+name = "Seiko MS920SE-FL27E"
+capacity_mah = 11
+mass_mg = 450
+
+[cells.LiPo-12mAh]
+name = "12 mAh LiPo"
+capacity_mah = 12
+note = "Specific cell not yet settled"

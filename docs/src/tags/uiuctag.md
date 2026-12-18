@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   The UIUC Tag (BitPresTag) board, which combines an ADXL362 activity
   accelerometer with a BMP585 pressure sensor: block diagram, components,
@@ -10,7 +11,7 @@ description: >-
 The UIUC tag combines the two simplest sensing strategies in the family on one
 board: a BitTag's activity accelerometer and a PresTag's pressure sensor. The
 board documented here is **UIUCTag**: a Bosch BMP585 for pressure and an ADXL362
-for activity, on a 19 × 10 mm, 0.4 mm four-layer board.
+for activity, on a {{ board("UIUCTag").size }}, {{ board("UIUCTag").thickness }} {{ board("UIUCTag").layers }} board.
 
 ## The board
 

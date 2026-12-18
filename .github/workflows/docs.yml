@@ -66,6 +66,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r docs/requirements.txt
 
+      # The pages read board sizes from docs/src/data/boards.json, which is
+      # generated from the layouts; a layout changed without regenerating it
+      # would publish the old size.
+      - name: Check board facts are current
+        run: python3 BoardDesigns/kicad-helpers/board_facts.py --check
+
       # --strict turns a bad internal link or a page missing from nav into a
       # failure rather than a warning nobody reads.
       - name: Build

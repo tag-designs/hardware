@@ -20,6 +20,18 @@ the site installs Python and MkDocs only, and has no KiCad to draw with. That
 is also why the guards below exist — a committed figure can fall behind the
 design it came from, and nothing about a PNG says which layout drew it.
 
+Board facts are generated too, but need no KiCad. `kicad-helpers/board_facts.py`
+reads each fabricated tag board's `.kicad_pcb` (outline size, thickness, copper
+layers) and the hand-kept `boards.toml` (family, cells, page, measured mass),
+and writes `docs/src/data/boards.json`. The hardware site's pages and the
+project site read board sizes from it, so they are never typed in. Rerun it
+after changing a board's outline or `boards.toml`; the documentation workflow
+fails while it is out of date:
+
+```sh
+python3 BoardDesigns/kicad-helpers/board_facts.py
+```
+
 ## Regenerating
 
 You need KiCad (for `kicad-cli`) and Pillow. From the repository root:

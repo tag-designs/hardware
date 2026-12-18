@@ -39,6 +39,15 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
 
+plugins:
+  - search
+  # Renders board facts (size, thickness, copper layers) from
+  # src/data/boards.json, which BoardDesigns/kicad-helpers/board_facts.py
+  # generates from the layouts; see main.py. Opt-in per page
+  # (render_macros: true) so {{ in ordinary content is never a template.
+  - macros:
+      render_by_default: false
+
 markdown_extensions:
   - admonition
   - attr_list

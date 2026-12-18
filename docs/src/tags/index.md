@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   The six fabricated tag boards compared by sensors, processor, memory and
   cell, with their measured power, how to read the block diagrams, and
@@ -10,14 +11,14 @@ description: >-
 Six fabricated tag boards, each documented with its major components, a block
 diagram, what it records, and a link to its design files.
 
-| | Senses | Processor | Memory | Switched rail | Cell |
-| --- | --- | --- | --- | --- | --- |
-| [BitTagv7](bittag.md) | Movement | STM32L432KC | Internal only | — | Coin |
-| [BitTagNG](bittagng.md) | Movement | STM32L432KC | 4 MB serial | — | Coin |
-| [PresTag-v6](prestag.md) | Pressure | STM32L431KC | 4 MB serial | Pressure sensor | Coin |
-| [CompassTag](compasstag.md) | Movement, magnetic field | STM32L432KC | 4 MB serial | Magnetometer (+1V8) | Coin |
-| [UIUC Tag](uiuctag.md) | Movement, pressure | STM32L432KC | 4 MB serial | Pressure sensor | Coin |
-| [IMUTag](imutag.md) | Movement, rotation, magnetic field, pressure | STM32U375KG | NAND | — | 12 mAh LiPo |
+| | Board | Senses | Processor | Memory | Switched rail | Cell |
+| --- | --- | --- | --- | --- | --- | --- |
+| [BitTagv7](bittag.md) | {{ board("BitTagv7").size }}, {{ board("BitTagv7").thickness }} | Movement | STM32L432KC | Internal only | — | Coin |
+| [BitTagNG](bittagng.md) | {{ board("BitTagNG").size }}, {{ board("BitTagNG").thickness }} | Movement | STM32L432KC | 4 MB serial | — | Coin |
+| [PresTag-v6](prestag.md) | {{ board("PresTag-v6").size }}, {{ board("PresTag-v6").thickness }} | Pressure | STM32L431KC | 4 MB serial | Pressure sensor | Coin |
+| [CompassTag](compasstag.md) | {{ board("CompassTag").size }}, {{ board("CompassTag").thickness }} | Movement, magnetic field | STM32L432KC | 4 MB serial | Magnetometer (+1V8) | Coin |
+| [UIUC Tag](uiuctag.md) | {{ board("UIUCTag").size }}, {{ board("UIUCTag").thickness }} | Movement, pressure | STM32L432KC | 4 MB serial | Pressure sensor | Coin |
+| [IMUTag](imutag.md) | {{ board("imutag-smps").size }}, {{ board("imutag-smps").thickness }} | Movement, rotation, magnetic field, pressure | STM32U375KG | NAND | — | 12 mAh LiPo |
 
 The [project home](https://tag-designs.github.io/) describes the tag families
 from a user's point of view — what each one is for and which questions it
