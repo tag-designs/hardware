@@ -16,8 +16,8 @@
     "are not listed."
   ],
   "exclude_prefixes": [".software/", ".agents/", "STM32_open_pin_data/", "docs/site/", "build-boards/"],
-  "exclude_names": ["AGENTS.md", "CLAUDE.md", "GEMINI-REVIEW-NOTES.md"],
-  "link_only_names": ["AGENTS.md"],
+  "exclude_names": ["AGENTS.md", "CLAUDE.md", "SKILL.md", "GEMINI-REVIEW-NOTES.md"],
+  "link_only_names": ["AGENTS.md", "SKILL.md"],
   "archive_dirs": ["archive", "Archive", "Obsolete"],
   "name_rule": false,
   "extra_types": {
