@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   The PresTag-v6 board, which records barometric pressure to track the
   bird's altitude: block diagram, major components, what it records, power
@@ -143,6 +144,14 @@ on data the flash cannot hold.** At the 60 s default: about 625 days on
 5.5 mAh, 728 on 11 mAh — the latter capped by flash rather than by the cell.
 
 Full log: [PresTag power results](https://github.com/tag-designs/software/blob/main/embedded/tags/families/PresTag/design/power-results.md).
+
+**Deployment estimates.** The measurements above are a design record, taken
+on the firmware they name. What a deployment gets with the current firmware is
+the endurance model's table below, the one Tag Monitor's **Run Time** estimate
+and the [project site](https://tag-designs.github.io/learn/tags/prestag/) give,
+read from the software repository's published run-time data.
+
+{{ endurance_table("PresTag") }}
 
 ## Design files
 

@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   The imutag-smps board, the high-rate IMUTag with inertial, magnetic and
   pressure sensors, NAND flash and a LiPo cell: block diagram, components,
@@ -147,6 +148,14 @@ IMUTag draws three orders of magnitude more than the coin-cell tags and alone
 decides whether a deployment makes its battery life.
 
 Full log: [IMUTag power and runtime](https://github.com/tag-designs/software/blob/main/embedded/tags/families/IMUTag/design/power.md).
+
+**Deployment estimates.** The measurements above are a design record, taken
+on the firmware they name. What a deployment gets with the current firmware is
+the endurance model's table below, the one Tag Monitor's **Run Time** estimate
+and the [project site](https://tag-designs.github.io/learn/tags/imutag/) give,
+read from the software repository's published run-time data.
+
+{{ endurance_table("IMUTagNandBmp581") }}
 
 ## Design files
 

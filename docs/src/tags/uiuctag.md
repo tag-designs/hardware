@@ -158,24 +158,16 @@ inactivity count (UIUCTag's default since 2026-12-06), and about 3.2 µC at 1 sa
 breaks into several wakes. One minute record costs as much as about 13 bouts.
 
 **What a deployment gets.** For the firmware as built, one record a minute.
-The still row divides the cell's nominal capacity by the 0.82 µA of the
-release qualification (2026-12-06); the activity rows are the endurance
-model's, as Tag Monitor's **Run Time** estimate and the
-[project site](https://tag-designs.github.io/learn/tags/uiuctag/) give them,
-with activity charged at the test stand's bout rate scaled to each level.
+On a still bird the tag draws the 0.82 µA of the release qualification
+(2026-12-06), which on the cell's nominal capacity is about 280 days on a
+5.5 mAh cell and 560 days on 11 mAh. With activity, the endurance model gives
+the figures below, charging activity at the test stand's bout rate scaled to
+each level. They are the table Tag Monitor's **Run Time** estimate and the
+[project site](https://tag-designs.github.io/learn/tags/uiuctag/) give,
+read from the software repository's published run-time data.
 
-<!-- Activity rows from embedded/tags/UIUCTag/endurance.toml in the software
-     repository (its generated data/endurance-tables.json). Update them when
-     that file changes. -->
+{{ endurance_table("UIUCTag") }}
 
-| Bird active | Current while logging | 5.5 mAh cell | 11 mAh cell | Memory |
-| ---: | ---: | ---: | ---: | ---: |
-| Still | 0.82 µA | 280 days | 560 days | **364 days** |
-| 10% | 0.87–0.88 µA | 260 days | 520–530 days | 364 days |
-| 15% | 0.89–0.91 µA | 250–260 days | 500–510 days | 364 days |
-| 20% | 0.92–0.94 µA | 240–250 days | 490–500 days | 364 days |
-
-Battery figures use the cell's nominal capacity, so they are an upper bound.
 On the 11 mAh cell the flash, not the battery, ends a deployment: a record is
 written every minute for the activity buckets, so storage fills in a year.
 

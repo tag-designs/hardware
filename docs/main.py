@@ -5,14 +5,27 @@ from BoardDesigns/boards.toml and each board's .kicad_pcb, so a board's size
 is read from its layout rather than typed into a page. The project site reads
 the same file once this site publishes it, at /hardware/data/boards.json.
 
+The deployment run-time tables come from the software repository, which
+generates them from embedded/tags/*/endurance.toml and publishes them with its
+user guide as data/endurance-tables.json. The project site and Tag Monitor show
+the same tables. Set ENDURANCE_TABLES to a local path, such as the software
+checkout's host/docs/src/data/endurance-tables.json, to build against an
+unpublished copy.
+
 Macros only run on pages that set `render_macros: true` in front matter.
 """
 
 import functools
 import json
+import os
+import urllib.request
 from pathlib import Path
 
 BOARDS = Path(__file__).parent / "src/data/boards.json"
+ENDURANCE_TABLES = os.environ.get(
+    "ENDURANCE_TABLES",
+    "https://tag-designs.github.io/software/user/data/endurance-tables.json",
+)
 
 
 @functools.cache
@@ -21,6 +34,25 @@ def _data():
     if data.get("schema") != 1:
         raise RuntimeError(f"{BOARDS}: unknown schema {data.get('schema')!r}")
     return data
+
+
+@functools.cache
+def _endurance_tables():
+    source = ENDURANCE_TABLES
+    try:
+        if source.startswith(("https://", "http://")):
+            with urllib.request.urlopen(source, timeout=30) as response:
+                data = json.load(response)
+        else:
+            with open(source, encoding="utf-8") as f:
+                data = json.load(f)
+    except (OSError, ValueError) as e:
+        raise RuntimeError(
+            f"cannot read {source}: {e}. Set ENDURANCE_TABLES to a local copy to build without it."
+        ) from e
+    if data.get("schema") != 1:
+        raise RuntimeError(f"{source}: unknown schema {data.get('schema')!r}")
+    return data["tables"]
 
 
 def _mm(value):
@@ -43,3 +75,20 @@ def define_env(env):
         words = {2: "two", 4: "four", 6: "six"}
         b["layers"] = f"{words.get(b['copper_layers'], b['copper_layers'])}-layer"
         return b
+
+    @env.macro
+    def endurance_table(target, drop=()):
+        """A tag's deployment run-time table, as Tag Monitor and the project
+        site give it, less any columns named in `drop`, with its note."""
+        tables = _endurance_tables()
+        if target not in tables:
+            raise ValueError(f"no run-time table for {target!r}; there are {sorted(tables)}")
+        lines = tables[target].split("\n")
+        rows = [line.strip().strip("|").split(" | ") for line in lines if line.startswith("|")]
+        headings = [h.strip() for h in rows[0]]
+        if missing := [d for d in drop if d not in headings]:
+            raise ValueError(f"{target} table has no column {missing}; columns are {headings}")
+        keep = [i for i, h in enumerate(headings) if h not in drop]
+        table = ["| " + " | ".join(row[i].strip() for i in keep) + " |" for row in rows]
+        note = [line for line in lines if line.strip() and not line.startswith("|")]
+        return "\n".join(table + [""] + note)

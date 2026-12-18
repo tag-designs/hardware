@@ -1,4 +1,5 @@
 ---
+render_macros: true
 description: >-
   The BitTagv7 board, the smallest tag in the family, which records when the
   bird was active: block diagram, major components, what it records, power
@@ -126,6 +127,14 @@ MS621FE-FL11E and **930 days** on an 11 mAh MS920SE-FL27E.
 often a bit is stored. Do not estimate battery life from the record rate.
 
 Full log: [BitTag power results](https://github.com/tag-designs/software/blob/main/embedded/tags/BitTag/design/power-results.md).
+
+**Deployment estimates.** The measurements above are a design record, taken
+on the firmware they name. What a deployment gets with the current firmware is
+the endurance model's table below, the one Tag Monitor's **Run Time** estimate
+and the [project site](https://tag-designs.github.io/learn/tags/bittag/) give,
+read from the software repository's published run-time data.
+
+{{ endurance_table("BitTag") }}
 
 ## Design files
 
