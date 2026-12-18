@@ -75,6 +75,11 @@ jobs:
       - name: Check board contracts are current
         run: python3 BoardDesigns/kicad-helpers/board_contract.py --check
 
+      # The order database names designs, references and thicknesses that a
+      # layout or schematic change can invalidate.
+      - name: Check the order database
+        run: python3 BoardDesigns/kicad-helpers/check_orders.py
+
       # --strict turns a bad internal link or a page missing from nav into a
       # failure rather than a warning nobody reads.
       - name: Build

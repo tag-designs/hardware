@@ -1,0 +1,170 @@
+# Every fabrication order: which board, how many, from whom, when, and how it
+# was made. One entry per order; a reorder is a new entry. This file is the
+# only home of these facts (tag-designs.github.io/decisions/0014). The
+# fab-orders skill adds entries; kicad-helpers/check_orders.py checks them in
+# CI.
+#
+# Prices, invoices, addresses and tracking stay out: this repository is
+# public. The fabs' own downloads, kept as fetched, go to the private data
+# repository under orders/<fab>/<fab_order>/.
+#
+# Fields:
+#   id           <fab>-<fab_order>, lower case
+#   fab          JLCPCB, PCBWay or CircuitHub
+#   fab_order    the fab's order number
+#   fab_project  the fab's name for the design, and its revision there
+#   design       the design's directory, relative to BoardDesigns/
+#   release      the design's release, r<N>; "" until releases are made
+#   board_text   the name and revision printed on the board's silkscreen
+#   ordered, shipped, received   dates; leave out one that is not known
+#   quantity     boards ordered; received_quantity when it differs
+#   assembled    true when the fab placed the parts
+#   spec         layers, thickness_mm, finish, mask, silk
+#   thickness_note  required when spec.thickness_mm differs from the layout's
+#   note         anything else an entry needs to be read correctly
+#
+#   [[order.substitution]]  a part fitted, or approved to be fitted, in place
+#   of the one the design names:
+#     refs        the references it applies to
+#     design_mpn  the MPN the design names for them
+#     fitted      the MPN or MPNs the fab could fit
+#     chosen_by   "fab" or "us"
+#     certain     true when the order is known to have used it; false when it
+#                 was only approved, and the fab chose among the parts listed
+#     note        the evidence
+
+# CircuitHub -----------------------------------------------------------------
+#
+# From CircuitHub's MCP server (list_orders, get_board, get_bom). Its board
+# settings and BOM approvals are as they stand now, not as each order had
+# them; its quotes for these orders are no longer kept.
+
+[[order]]
+id = "circuithub-000c80a0"
+fab = "CircuitHub"
+fab_order = "000c80a0"
+fab_project = "BitTagv7 r2"
+design = "Tags/BitTagv7"
+release = ""
+board_text = "BTRTC V7"
+ordered = 2020-12-15
+shipped = 2021-01-12
+quantity = 120
+assembled = true
+spec = { layers = 4, thickness_mm = 0.6, finish = "ENIG", mask = "black", silk = "white" }
+note = "Thickness from the owner: BitTagv7 was ordered at 0.6 mm until the 2024 order."
+
+[[order.substitution]]
+refs = ["Q501"]
+design_mpn = "BC847AMB,315"
+fitted = ["BC847AMB,315", "BC847AM,315"]
+chosen_by = "us"
+certain = false
+note = "BC847AM,315 approved as an alternative when the project was set up in 2020."
+
+[[order]]
+id = "circuithub-0010be37"
+fab = "CircuitHub"
+fab_order = "0010be37"
+fab_project = "BitTagv7 r2"
+design = "Tags/BitTagv7"
+release = ""
+board_text = "BTRTC V7"
+ordered = 2023-02-02
+shipped = 2023-02-27
+quantity = 160
+assembled = true
+spec = { layers = 4, thickness_mm = 0.6, finish = "ENIG", mask = "black", silk = "white" }
+note = "Thickness from the owner: BitTagv7 was ordered at 0.6 mm until the 2024 order."
+
+[[order.substitution]]
+refs = ["Q501"]
+design_mpn = "BC847AMB,315"
+fitted = ["BC847AMB,315", "BC847AM,315"]
+chosen_by = "us"
+certain = false
+note = "BC847AM,315 approved as an alternative when the project was set up in 2020."
+
+[[order.substitution]]
+refs = ["R1"]
+design_mpn = "ERA-2AED103X"
+fitted = ["ERA-2AED103X", "RC0402JR-0710KL"]
+chosen_by = "us"
+certain = false
+note = "RC0402JR-0710KL (5 %) approved as an alternative between the 2020 and the June 2023 imports, judging by CircuitHub's approval ids; whether before this order is not recorded."
+
+[[order]]
+id = "circuithub-0013c04c"
+fab = "CircuitHub"
+fab_order = "0013c04c"
+fab_project = "BitTagv7 r2"
+design = "Tags/BitTagv7"
+release = ""
+board_text = "BTRTC V7"
+ordered = 2024-07-02
+shipped = 2024-07-17
+quantity = 160
+assembled = true
+spec = { layers = 4, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+thickness_note = "Ordered at 0.4 mm; the layout still says 0.6 mm. CircuitHub's board settings were changed on 2024-06-24, before this order."
+
+[[order.substitution]]
+refs = ["Q501"]
+design_mpn = "BC847AMB,315"
+fitted = ["BC847AMB,315", "BC847AM,315"]
+chosen_by = "us"
+certain = false
+note = "BC847AM,315 approved as an alternative when the project was set up in 2020."
+
+[[order.substitution]]
+refs = ["R1"]
+design_mpn = "ERA-2AED103X"
+fitted = ["ERA-2AED103X", "RC0402JR-0710KL"]
+chosen_by = "us"
+certain = false
+note = "RC0402JR-0710KL (5 %) approved as an alternative before June 2023."
+
+[[order]]
+id = "circuithub-00119827"
+fab = "CircuitHub"
+fab_order = "00119827"
+fab_project = "prestagv5 r1"
+design = "Tags/PresTag"
+release = ""
+board_text = "PresTag v4"
+ordered = 2023-06-29
+shipped = 2023-07-20
+quantity = 120
+assembled = true
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+note = "One board, three names: the files are PresTag-v3, the silkscreen says v4, and the CircuitHub project prestagv5."
+
+[[order.substitution]]
+refs = ["C1", "C2", "C501", "C502", "C503"]
+design_mpn = "GRM033C81E104KE14D"
+fitted = ["GRM033R61A104KE15D"]
+chosen_by = "fab"
+certain = true
+note = "CircuitHub's only approved part for the line, chosen when the design was imported (2023-06-06): 10 V X5R in place of 25 V X7R."
+
+[[order]]
+id = "circuithub-00141de3"
+fab = "CircuitHub"
+fab_order = "00141de3"
+fab_project = "prestagv5 r1"
+design = "Tags/PresTag"
+release = ""
+board_text = "PresTag v4"
+ordered = 2024-08-23
+shipped = 2024-09-09
+quantity = 160
+assembled = true
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+
+[[order.substitution]]
+refs = ["C1", "C2", "C501", "C502", "C503"]
+design_mpn = "GRM033C81E104KE14D"
+fitted = ["GRM033R61A104KE15D"]
+chosen_by = "fab"
+certain = true
+note = "CircuitHub's only approved part for the line, chosen when the design was imported (2023-06-06): 10 V X5R in place of 25 V X7R."
