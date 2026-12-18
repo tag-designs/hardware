@@ -1,4 +1,4 @@
-site_name: "Ultralight Tags: Hardware"
+site_name: "Tag Designs: Hardware"
 site_description: Board designs, mechanical designs and tag assembly for the ultralight tag project.
 site_author: Indiana University
 # Served as a project site under the organization site at the domain root.
@@ -12,12 +12,13 @@ use_directory_urls: false
 
 theme:
   name: material
-  icon:
-    logo: material/chip
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   features:
     # navigation.sections is deliberately absent: it renders each top-level
     # group as a flat header, so sub-pages get no indentation and the side
     # index reads as one long list. Without it, sections nest and indent.
+    - navigation.tabs
     - navigation.top
     - search.highlight
     - search.suggest
@@ -61,18 +62,12 @@ extra_css:
   - stylesheets/extra.css?v=2
 
 nav:
+  # The first tab leads back to the project site. Keep it first, and the same,
+  # in all three sites built from the hardware and software repositories.
+  - Project Home: https://tag-designs.github.io/
   - Hardware Home: index.md
-  # Shared across the project's three sites: the project site's sections,
-  # then the other two sites. Keep the same in all three mkdocs.yml files.
-  - Tag Designs:
-      - Project Home: https://tag-designs.github.io/
-      - Learn: https://tag-designs.github.io/learn/
-      - Use: https://tag-designs.github.io/use/
-      - Design: https://tag-designs.github.io/design/
-      - Software User Guide: https://tag-designs.github.io/software/user/
-      - Software Developer Docs: https://tag-designs.github.io/software/developer/
   - Board Designs: boards/index.md
-  - Tag Designs:
+  - Tag Boards:
     - Overview: tags/index.md
     - BitTagv7: tags/bittag.md
     - BitTagNG: tags/bittagng.md
@@ -97,3 +92,7 @@ nav:
     - Multicharger: chargers/multicharger.md
   - Mechanical Designs: mechanical/index.md
   - Board Assembly: assembly/index.md
+
+extra:
+  # The header logo leads to the project site, as on the project site itself.
+  homepage: https://tag-designs.github.io/

@@ -1,4 +1,4 @@
-# Tag Designs
+# Tag Boards
 
 Six fabricated tag boards, each documented with its major components, a block
 diagram, what it records, and a link to its design files.
