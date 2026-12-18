@@ -27,6 +27,7 @@ are not listed.
 
 ## Published pages
 
+- [Fabrication Orders](docs/src/orders.md) *(page)* — Every fabrication order of the boards, from JLCPCB, PCBWay and CircuitHub: which design, the text printed on the board, when, how many, and how each was made, with thickness changes and part substitutions, and a CSV export.
 - [Hardware](docs/src/index.md) *(page)* — The hardware documentation for the tag project: board designs, mechanical designs and board assembly, and how to get the designs from the hardware repository.
 
 ### Assembly

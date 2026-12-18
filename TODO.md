@@ -32,6 +32,11 @@ Delete an item when it is done.
 
 ## Board designs
 
+- **imutag-smps's bottom text prints backwards.** Its B.SilkS text
+  "IMUTag v1" is not set to mirror in the layout, so it reads reversed on the
+  boards (found reading the order gerbers, 2026-12-18). Mirror it at the next
+  revision.
+
 - **The container and the workstation disagree about how to draw a board.**
   A trial regeneration in a `kicad/kicad` container reproduced all thirteen
   schematic PDFs word for word but none of the nineteen renders. Two causes,
@@ -64,6 +69,19 @@ Delete an item when it is done.
   and review files named for a sibling turned up repeatedly while the thirteen
   documented boards were being normalized. Only the documented boards were
   swept; the rest of `BoardDesigns/` has not been.
+
+## Cases and orders
+
+- **Case release codes and STEP files** (decision 0015 on the project site,
+  proposed). Its plan, as separate work: the code alphabet, `Mechanical/cases.toml`
+  and its check; stamping the identity into build123d's STEP export; porting
+  each case to build123d, starting with UIUCTag, with a `release_code`
+  engraving placed per part; print orders in `orders.toml` and the
+  `fab-orders` skill, then the past plastic orders from JLCPCB and PCBWay;
+  the first case release.
+- **Match each order to its design commit** (decision 0014, plan item 4). The
+  gerbers' `CreationDate` and `ProjectId` narrow it; the user confirms each
+  design's retroactive releases before any `hw/` tag is made.
 
 ## Documentation
 

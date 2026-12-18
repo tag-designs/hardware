@@ -22,6 +22,9 @@ import urllib.request
 from pathlib import Path
 
 BOARDS = Path(__file__).parent / "src/data/boards.json"
+# Generated from BoardDesigns/orders.toml by kicad-helpers/order_data.py.
+ORDERS = Path(__file__).parent / "src/data/orders.json"
+GROUPS = ["Tags", "Bases", "Prototypes", "Chargers", "Development", "Obsolete"]
 ENDURANCE_TABLES = os.environ.get(
     "ENDURANCE_TABLES",
     "https://tag-designs.github.io/software/user/data/endurance-tables.json",
@@ -59,6 +62,37 @@ def _mm(value):
     return f"{value:g}"
 
 
+@functools.cache
+def _orders():
+    data = json.loads(ORDERS.read_text(encoding="utf-8"))
+    if data.get("schema") != 1:
+        raise RuntimeError(f"{ORDERS}: unknown schema {data.get('schema')!r}")
+    return data["orders"]
+
+
+def _cell(text):
+    """Text safe inside a Markdown table cell."""
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def _design_link(o):
+    return f"[{o['design'].split('/', 1)[1]}]({o['design_url']})"
+
+
+def _boards(o):
+    """Boards made, and how many were assembled when that differs."""
+    text = str(o["quantity"])
+    if o.get("assembled") and o.get("assembled_quantity"):
+        text += f" ({o['assembled_quantity']} assembled)"
+    elif o.get("assembled"):
+        text += " (assembled)"
+    return text
+
+
+def _group_order(group):
+    return GROUPS.index(group) if group in GROUPS else len(GROUPS)
+
+
 def define_env(env):
     @env.macro
     def board(key):
@@ -75,6 +109,73 @@ def define_env(env):
         words = {2: "two", 4: "four", 6: "six"}
         b["layers"] = f"{words.get(b['copper_layers'], b['copper_layers'])}-layer"
         return b
+
+    @env.macro
+    def orders_count():
+        """How many orders, boards and designs the database holds."""
+        orders = _orders()
+        return {
+            "orders": len(orders),
+            "boards": sum(o["quantity"] for o in orders),
+            "designs": len({o["design"] for o in orders}),
+            "first": min(o["ordered"] for o in orders)[:4],
+            "last": max(o["ordered"] for o in orders)[:4],
+        }
+
+    @env.macro
+    def orders_summary():
+        """One row per design: its orders, boards made, fabs and dates."""
+        by_design = {}
+        for o in _orders():
+            by_design.setdefault(o["design"], []).append(o)
+        rows = ["| Design | Kind | Orders | Boards | Fabs | First | Last |",
+                "| --- | --- | --- | --- | --- | --- | --- |"]
+        for design, orders in sorted(by_design.items(),
+                                     key=lambda kv: (_group_order(kv[1][0]["group"]), kv[0].lower())):
+            fabs = ", ".join(sorted({o["fab"] for o in orders}))
+            rows.append(
+                f"| {_design_link(orders[0])} | {orders[0]['group']} | {len(orders)} "
+                f"| {sum(o['quantity'] for o in orders)} | {fabs} "
+                f"| {orders[0]['ordered']} | {orders[-1]['ordered']} |")
+        return "\n".join(rows)
+
+    @env.macro
+    def orders_table(group):
+        """Every order of one kind of board (Tags, Bases, ...), oldest first."""
+        orders = [o for o in _orders() if o["group"] == group]
+        if not orders:
+            raise ValueError(f"no orders of {group!r}; groups are {sorted({o['group'] for o in _orders()})}")
+        rows = ["| Ordered | Design | Board text | Fab | Order | Boards | Layers, thickness, finish |",
+                "| --- | --- | --- | --- | --- | --- | --- |"]
+        for o in orders:
+            s = o["spec"]
+            spec = f"{s['layers']}, {_mm(s['thickness_mm'])} mm, {_cell(s['finish'])}"
+            if o.get("thickness_note"):
+                spec += " ‡"
+            if o["substitutions"]:
+                spec += " §"
+            rows.append(
+                f"| {o['ordered']} | {_design_link(o)} | {_cell(o['board_text'])} | {o['fab']} "
+                f"| {_cell(o['fab_order'])} | {_boards(o)} | {spec} |")
+        return "\n".join(rows)
+
+    @env.macro
+    def orders_notes():
+        """The thickness notes (‡) and substitutions (§), order by order."""
+        lines = []
+        for o in _orders():
+            if not (o.get("thickness_note") or o["substitutions"]):
+                continue
+            lines.append(f"- **{o['ordered']}, {_design_link(o)}, {o['fab']} {_cell(o['fab_order'])}**")
+            if o.get("thickness_note"):
+                lines.append(f"    - ‡ {_cell(o['thickness_note'])}")
+            for sub in o["substitutions"]:
+                fitted = " or ".join(f"`{m}`" for m in sub["fitted"])
+                who = "the fab chose" if sub["chosen_by"] == "fab" else "we approved"
+                sure = "fitted" if sub["certain"] else "which was fitted is not recorded"
+                lines.append(f"    - § {', '.join(sub['refs'])}: `{sub['design_mpn']}` → {fitted}; "
+                             f"{who}; {sure}.")
+        return "\n".join(lines)
 
     @env.macro
     def endurance_table(target, drop=()):

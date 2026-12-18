@@ -80,6 +80,12 @@ jobs:
       - name: Check the order database
         run: python3 BoardDesigns/kicad-helpers/check_orders.py
 
+      # The Orders page and the published orders.json and orders.csv are
+      # generated from orders.toml; an entry added without regenerating them
+      # would not appear.
+      - name: Check the published orders are current
+        run: python3 BoardDesigns/kicad-helpers/order_data.py --check
+
       # --strict turns a bad internal link or a page missing from nav into a
       # failure rather than a warning nobody reads.
       - name: Build

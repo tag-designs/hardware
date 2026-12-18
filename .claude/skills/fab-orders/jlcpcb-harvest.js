@@ -6,7 +6,7 @@
 // file the order was given (the uploaded gerber zip, and each assembly's BOM
 // and CPL) and saves each as jlc__<batch>__<item>__<file name>, where <item>
 // is the order number shown above the link (Y..., P..., SMT..., SO...). The
-// files land in Chrome's download folder; jlcpcb-file.sh moves them.
+// files land in Chrome's download folder; fab-file.sh jlcpcb <batch> <n> moves them.
 //
 // Read only: it follows the page's own download links and nothing else.
 // Returns 'NOT LOADED' and saves nothing when the items have not loaded

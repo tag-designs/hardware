@@ -33,10 +33,12 @@ as well.
   drift (`prestagv5` is `Tags/PresTag`, whose files say v3 and silkscreen v4).
 - Leave `release` empty until the design has releases (plan item 4 of the
   decision).
-- Run the check before committing:
+- Run the check, then regenerate the published data that the site's Orders
+  page and CSV export read, before committing:
 
   ```sh
   python3 BoardDesigns/kicad-helpers/check_orders.py
+  python3 BoardDesigns/kicad-helpers/order_data.py
   ```
 
 ## CircuitHub
