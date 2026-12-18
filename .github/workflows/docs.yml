@@ -72,6 +72,9 @@ jobs:
       - name: Check board facts are current
         run: python3 BoardDesigns/kicad-helpers/board_facts.py --check
 
+      - name: Check board contracts are current
+        run: python3 BoardDesigns/kicad-helpers/board_contract.py --check
+
       # --strict turns a bad internal link or a page missing from nav into a
       # failure rather than a warning nobody reads.
       - name: Build

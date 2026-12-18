@@ -32,6 +32,20 @@ fails while it is out of date:
 python3 BoardDesigns/kicad-helpers/board_facts.py
 ```
 
+Board contracts tell the firmware what a board is. `kicad-helpers/board_contract.py`
+exports a board's netlist with `kicad-cli` and writes
+`docs/src/data/contracts/<board>.json`: each processor pin's net, what else is on
+that net, and its alternate functions, and every part with its datasheets, found
+through `libraries/datasheets/index.toml`. The firmware's board directories check
+their pin files against it. Each contract records the hashes of its inputs, so
+the documentation workflow can tell, without KiCad, when a schematic, AF table
+or the datasheet index has changed since the contract was written. Rerun it for
+the board when it does:
+
+```sh
+python3 BoardDesigns/kicad-helpers/board_contract.py UIUCTag
+```
+
 ## Regenerating
 
 You need KiCad (for `kicad-cli`) and Pillow. From the repository root:

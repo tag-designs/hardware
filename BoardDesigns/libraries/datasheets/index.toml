@@ -1,0 +1,68 @@
+# Which datasheet in this folder covers which part.
+#
+# Most schematic symbols leave their Datasheet field empty, so this index is
+# how a part's manufacturer part number (the MPN field) finds its datasheet.
+# kicad-helpers/board_contract.py reads it and puts the links into each
+# board's contract, which the firmware's board directories link to.
+#
+# Each key is a part-number prefix, matched case-insensitively against the
+# start of a part's MPN; the longest matching prefix wins, so a key can cover
+# a whole family ("STM32L432") or one ordering code. The value is the file,
+# or a list of files with the datasheet first and application notes or
+# manuals after it. Add an entry when a new part's datasheet is added here.
+#
+# Passives and connectors are listed only where the datasheet matters to the
+# design.
+
+# Processors
+"STM32L432" = ["DS_stm32l432kc.pdf", "stm32l432kc.pdf"]
+"STM32U375" = "stm32u375ce.pdf"
+
+# Memory
+"AT25FF321A" = "REN_DS-AT25FF321A-181R_DST_20241219.pdf"
+"AT25XE321D" = "REN_DS-AT25XE321D-160P_DST_20241220.pdf"
+"MX25U12843G" = "MX25U12843G18V128Mbv11.pdf"
+"GD5F2GM7" = "DS_00819_GD5F2GM7RE_Rev1_3-3435814.pdf"
+
+# Sensors
+"ADXL362" = "adxl362.pdf"
+"ADXL367" = "adxl367.pdf"
+"LIS2DW12" = "lis2dw12.pdf"
+"LSM6DSV" = "lsm6dsv.pdf"
+"BMP581" = "bst-bmp581-ds004.pdf"
+"BMP585" = "bst-bmp585-ds003.pdf"
+"BMM350" = "bst-bmm350-ds001.pdf"
+"LPS27HHTW" = "lps27hhtw.pdf"
+"LPS27HHW" = "lps27hhw.pdf"
+"TMP119" = "tmp119.pdf"
+
+# Real-time clocks
+"RV-3028-C8" = ["RV-3028-C8.pdf", "RV-3028-C7_App-Manual.pdf"]
+"RV-3028-C7" = ["RV-3028-C7_App-Manual.pdf"]
+
+# Power
+"AP2112" = ["AP2112.pdf", "C22365428.pdf"]
+"TPS62840" = "tps62840.pdf"
+"TPS7A02" = "tps7a02.pdf"
+"TPS22916" = "tps22916.pdf"
+"SIP32431" = "sip32431.pdf"
+"XC6206" = "xc6206.pdf"
+"XC6808" = "C3682502.pdf"
+"1N5819WS" = "5399_1N5819WS SOD-323.pdf"
+"CDBQC0130L" = "QW-G1113 CDBQC0130L-HF RevE.pdf"
+
+# Interface and analog
+"SN74LVC1T45" = "sn74lvc1t45.pdf"
+"TLV9001" = "tlv9001.pdf"
+"USBLC6-2" = "C15999.pdf"
+
+# Transistors
+"BC847" = "BC847XMB_SER.pdf"
+"BCX70" = "BCX70H.pdf"
+"PMBT2222A" = "PMBT2222AMB.pdf"
+
+# Passives and connectors
+"CL05A105KA5NQNC" = "CL05A105KA5NQNC.pdf"
+"CL05A475MP5NRNC" = "CL05A475MP5NRNC_Spec.pdf"
+"CL05B104KA5NNNC" = "CL05B104KA5NNNC_Spec.pdf"
+"855-10-001" = "855-series datasheet.pdf"
