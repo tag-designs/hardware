@@ -4,6 +4,7 @@
 For each order:
   - the fields are present and well formed, ids are unique, dates in order;
   - the design directory exists and holds one layout;
+  - an assembled_quantity is below the quantity, on an assembled order;
   - the ordered copper layer count matches the layout's;
   - an ordered thickness that differs from the layout's carries a
     thickness_note saying why;
@@ -40,6 +41,7 @@ REQUIRED = {
 }
 OPTIONAL = {
     "shipped": datetime.date, "received": datetime.date, "received_quantity": int,
+    "assembled_quantity": int,
     "thickness_note": str, "note": str, "substitution": list,
 }
 SPEC = {"layers": int, "thickness_mm": float, "finish": str, "mask": str, "silk": str}
@@ -111,6 +113,11 @@ def check_order(order: dict, errors: list, notes: list, cache: dict) -> None:
     dates = [order.get(k) for k in ("ordered", "shipped", "received") if order.get(k)]
     if dates != sorted(dates):
         errors.append(f"{where}: dates are out of order")
+    if "assembled_quantity" in order:
+        if not order["assembled"]:
+            errors.append(f"{where}: assembled_quantity on an order that was not assembled")
+        elif order["assembled_quantity"] >= order["quantity"]:
+            errors.append(f"{where}: assembled_quantity should be given only when below quantity")
     spec = order["spec"]
     typed(f"{where} spec", spec, SPEC, {}, errors)
 

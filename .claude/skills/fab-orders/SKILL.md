@@ -73,8 +73,52 @@ It is not needed for an order.
 
 ## JLCPCB
 
-Not yet harvested. Through Claude in Chrome, signed in to the account. Write
-this section from what works when its history is harvested (plan item 3).
+Through Claude in Chrome, signed in to the account, with Chrome allowing
+automatic downloads for jlcpcb.com. Harvested to 2026-12-18; what is known
+to be missing is in `data/orders/jlcpcb/README.md`.
+
+1. **The order list** is <https://jlcpcb.com/user-center/orders/>, 15 orders
+   a page. Each row is a batch, JLCPCB's order number `W…`, with its date and
+   kind. Skip 3D and CNC orders, and those cancelled before production.
+2. **A batch's details page** is
+   `https://jlcpcb.com/user-center/orderDetails/?batchNum=<W…>`. It holds the
+   timeline (submitted, shipped) and one block per item, each under
+   "Order Number:": a PCB (`Y<n>-2695677A`, or `P<n>-` for small-batch
+   production), its assembly (`SMT…`), a stencil (`SO…`). A batch may hold
+   several boards. An assembly block follows the gerber name of its PCB.
+3. **Save the order** by running `jlcpcb-harvest.js` (beside this file) in
+   that page with the javascript tool, one batch per call. It saves the page
+   text and the uploaded gerber, BOM and CPL into the download folder, named
+   by batch and item, and reports each file's size. Then run
+   `jlcpcb-file.sh <batch> <files + 1>` to move them into
+   `data/orders/jlcpcb/<batch>/`. Wait for that before opening the next
+   batch: leaving the page cancels downloads still being written. Write the
+   dataset's manifest afterwards (`data/tools/manifest.py write
+   orders/jlcpcb`).
+4. **The entries**: `python3 BoardDesigns/kicad-helpers/jlcpcb_order.py
+   <data>/orders/jlcpcb/<batch>` drafts one per PCB item: `fab_order` is the
+   PCB item's number, with the batch and assembly item in `note`; `ordered`
+   and `shipped` the batch's dates; `quantity` in single boards, also when
+   panelised; `assembled_quantity` when JLCPCB assembled fewer boards than it
+   made, as it often does (an assembly of panels counts each panel's boards);
+   the design from the gerbers' `ProjectId`. It leaves `board_text` empty:
+   render the silkscreen with `kicad-helpers/gerber_silk.py <zip> <prefix>`,
+   look at both sides and copy the board's name exactly. An item whose design
+   has no layout left gets no entry, nor does bench equipment such as
+   Development/ adapters; list both in the JLCPCB section's header.
+
+A board thinner than JLCPCB offers is ordered at the nearest thickness it
+does offer: UIUCTag's and PresTag's 0.4 mm layouts were ordered at 0.6 mm,
+the thinnest JLCPCB offered them (Y57, Y14). Say so in `thickness_note`.
+
+What JLCPCB does not give:
+- **Files from 2020 are gone**: they download as empty files (the filing
+  script drops them). The details page remains.
+- **Substitutions are not shown on the details page**: the BOM sent names
+  the LCSC parts, and JLCPCB places those or asks first. "Production file"
+  is JLCPCB's processed gerber; it is not kept.
+- The page sometimes loads with "No Data"; the script then returns
+  `NOT LOADED`: reload and run it again.
 
 ## PCBWay
 

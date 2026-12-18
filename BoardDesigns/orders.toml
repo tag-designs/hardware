@@ -18,7 +18,8 @@
 #   board_text   the name and revision printed on the board's silkscreen
 #   ordered, shipped, received   dates; leave out one that is not known
 #   quantity     boards ordered; received_quantity when it differs
-#   assembled    true when the fab placed the parts
+#   assembled    true when the fab placed the parts; assembled_quantity when
+#                it assembled fewer boards than it made (JLCPCB often does)
 #   spec         layers, thickness_mm, finish, mask, silk
 #   thickness_note  required when spec.thickness_mm differs from the layout's
 #   note         anything else an entry needs to be read correctly
@@ -168,3 +169,444 @@ fitted = ["GRM033R61A104KE15D"]
 chosen_by = "fab"
 certain = true
 note = "CircuitHub's only approved part for the line, chosen when the design was imported (2023-06-06): 10 V X5R in place of 25 V X7R."
+
+# JLCPCB ---------------------------------------------------------------------
+#
+# From the order details pages and the files each order was given, saved in
+# data/orders/jlcpcb/<batch>/ and drafted by kicad-helpers/jlcpcb_order.py;
+# board text read from the silkscreen gerbers (kicad-helpers/gerber_silk.py).
+# fab_order is the PCB item; its batch (W...) and assembly item (SMT...) are
+# in the note. JLCPCB often makes more boards than it assembles:
+# assembled_quantity counts those it assembled.
+#
+# Not recorded, because no layout of the design survives: Y1, Y2, Y3
+# (2020 tag bases and a BitTag v6 breakout; JLCPCB no longer has their
+# gerbers), Y5 (tagbase-jlcpcb-v2, "BitTag Base V5D"), Y6 and Y11
+# (tag-breakout-steval-daughter, "STEVAL Daughter"; tag-breakout-lps-opt,
+# "LPS_OPT_AT25"), Y8 (tag-breakout-jlcpcb-32, "BitTag Breakout V1"), and Y16
+# (a conformal-coating fixture). Y7 was cancelled. Bench equipment, not a tag
+# or a base, is left out: Y41 (Development/TagPwrMonitor, "Tag Power Monitor
+# V1") and Y44 (Development/js320-faceplate, "Tag Current Measurement V1", a
+# Joulescope adapter).
+
+[[order]]
+id = "jlcpcb-y9-2695677a"
+fab = "JLCPCB"
+fab_order = "Y9-2695677A"
+fab_project = "gerbers"
+design = "Obsolete/tagbase-jlcpcb-v3"
+release = ""
+board_text = "BitTag Base V6"
+ordered = 2020-11-12
+shipped = 2020-11-18
+quantity = 25
+assembled = true
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2020111301461035. Assembly SMT020111299604."
+
+[[order]]
+id = "jlcpcb-y12-2695677a"
+fab = "JLCPCB"
+fab_order = "Y12-2695677A"
+fab_project = "gerbers"
+design = "Bases/tag-breakout-v2"
+release = ""
+board_text = "BitTag Breakout V2"
+ordered = 2020-12-27
+shipped = 2021-01-03
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W202012272206671. Assembly SMT0201227119104."
+
+[[order]]
+id = "jlcpcb-y14-2695677a"
+fab = "JLCPCB"
+fab_order = "Y14-2695677A"
+fab_project = "gerbers"
+design = "Tags/PresTag"
+release = ""
+board_text = "PresTag v4"
+ordered = 2023-03-16
+quantity = 320
+assembled = false
+spec = { layers = 2, thickness_mm = 0.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+thickness_note = "Ordered at 0.6 mm because it was the thinnest JLCPCB offered for this board; the layout says 0.4 mm, as do the CircuitHub orders of this design (owner, 2026-12-18)."
+note = "Batch W202303170727575. Delivered as 10 panels of 32. Bare boards. JLCPCB shows it shipped 2026-04-23, three years after production finished on 2023-03-18; the date is left out."
+
+[[order]]
+id = "jlcpcb-y18-2695677a"
+fab = "JLCPCB"
+fab_order = "Y18-2695677A"
+fab_project = "gerber"
+design = "Bases/tagbase-v7"
+release = ""
+board_text = "BitTag Base V7"
+ordered = 2023-06-03
+shipped = 2023-06-11
+quantity = 25
+assembled = true
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W202306090251947. Assembly SMT02306031264011."
+
+[[order]]
+id = "jlcpcb-y20-2695677a"
+fab = "JLCPCB"
+fab_order = "Y20-2695677A"
+fab_project = "gerber"
+design = "Chargers/Multicharger-jlcpcb"
+release = ""
+board_text = "BitTag Charger V5"
+ordered = 2023-06-13
+shipped = 2023-06-18
+quantity = 30
+assembled = true
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W202306150115836. Assembly SMT02306131278056."
+
+[[order]]
+id = "jlcpcb-y21-2695677a"
+fab = "JLCPCB"
+fab_order = "Y21-2695677A"
+fab_project = "gerber"
+design = "Chargers/Multicharger-jlcpcb"
+release = ""
+board_text = "BitTag Charger V5.1"
+ordered = 2023-07-12
+shipped = 2023-07-16
+quantity = 30
+assembled = true
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W202307140254858. Assembly SMT02307121314275. The same design as Y20 with its silkscreen revised to V5.1 (680 and 2.2K charge resistors)."
+
+[[order]]
+id = "jlcpcb-y23-2695677a"
+fab = "JLCPCB"
+fab_order = "Y23-2695677A"
+fab_project = "gerber"
+design = "Prototypes/CompassTagBreakout"
+release = ""
+board_text = "CompassTag Breakout"
+ordered = 2025-06-05
+shipped = 2025-06-09
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W202506052218897. Assembly SMT025060561568."
+
+[[order]]
+id = "jlcpcb-y24-2695677a"
+fab = "JLCPCB"
+fab_order = "Y24-2695677A"
+fab_project = "gerber"
+design = "Prototypes/BitPresTagBreakout"
+release = ""
+board_text = "BitPresTag Breakout"
+ordered = 2025-06-09
+shipped = 2025-06-13
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W202506100301868. Assembly SMT025060662202."
+
+[[order]]
+id = "jlcpcb-y25-2695677a"
+fab = "JLCPCB"
+fab_order = "Y25-2695677A"
+fab_project = "gerbers"
+design = "Bases/tag-breakout-l432v1"
+release = ""
+board_text = "BitTag Breakout L432 V1"
+ordered = 2025-06-10
+shipped = 2025-06-14
+quantity = 10
+assembled = true
+assembled_quantity = 8
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W202506102019430. Assembly SMT025060962022."
+
+[[order]]
+id = "jlcpcb-y28-2695677a"
+fab = "JLCPCB"
+fab_order = "Y28-2695677A"
+fab_project = "nucleoshield-c071-base-test_Y28(replacefile)"
+design = "Bases/nucleoshield-c071-base-test"
+release = ""
+board_text = "STM32C072 Tagbase Prototype"
+ordered = 2026-03-02
+shipped = 2026-03-06
+quantity = 5
+assembled = false
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026030305242481."
+
+[[order]]
+id = "jlcpcb-y29-2695677a"
+fab = "JLCPCB"
+fab_order = "Y29-2695677A"
+fab_project = "GERBER-tag-breakout-template"
+design = "Bases/tag-breakout-template"
+release = ""
+board_text = "ImuTag Breakout"
+ordered = 2026-03-17
+shipped = 2026-03-22
+quantity = 5
+assembled = true
+assembled_quantity = 4
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W2026031803037171. Assembly SMT026031762886. The gerbers are tag-breakout-template's, but the silkscreen reads ImuTag Breakout."
+
+[[order]]
+id = "jlcpcb-y31-2695677a"
+fab = "JLCPCB"
+fab_order = "Y31-2695677A"
+fab_project = "GERBER-IMUTagBreakout"
+design = "Prototypes/IMUTagBreakout"
+release = ""
+board_text = "ImuTag Breakout V2"
+ordered = 2026-03-31
+shipped = 2026-04-05
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W2026040102346104. Assembly SMT026033162607."
+
+[[order]]
+id = "jlcpcb-y32-2695677a"
+fab = "JLCPCB"
+fab_order = "Y32-2695677A"
+fab_project = "Archive"
+design = "Prototypes/steval-nandflashv1"
+release = ""
+board_text = "STEVAL Daughter -- Nand Flash V1"
+ordered = 2026-04-07
+shipped = 2026-04-10
+quantity = 5
+assembled = false
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "red", silk = "white" }
+note = "Batch W2026040804058863."
+
+[[order]]
+id = "jlcpcb-y39-2695677a"
+fab = "JLCPCB"
+fab_order = "Y39-2695677A"
+fab_project = "GERBER-tag-breakout-l432-u375-lipo-v1"
+design = "Bases/tag-breakout-l432-u375-lipo-v1"
+release = ""
+board_text = "BitTag Breakout L432/U375 1.8V V1"
+ordered = 2026-06-16
+shipped = 2026-06-21
+quantity = 10
+assembled = true
+assembled_quantity = 6
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W2026061621309291. Assembly SMT026061562547."
+
+[[order]]
+id = "jlcpcb-y38-2695677a"
+fab = "JLCPCB"
+fab_order = "Y38-2695677A"
+fab_project = "GERBER-IMUBreakout-v2"
+design = "Prototypes/IMUBreakout-v2"
+release = ""
+board_text = "ImuTag Breakout V3 1V8"
+ordered = 2026-06-16
+shipped = 2026-06-21
+quantity = 5
+assembled = true
+assembled_quantity = 3
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026061621309291. Assembly SMT026061562525."
+
+[[order]]
+id = "jlcpcb-y42-2695677a"
+fab = "JLCPCB"
+fab_order = "Y42-2695677A"
+fab_project = "GERBER-tag-breakout-l432-1v8-v1"
+design = "Bases/tag-breakout-l432-1v8-v1"
+release = ""
+board_text = "BitTag Breakout L432 1.8V V1"
+ordered = 2026-07-08
+shipped = 2026-07-16
+quantity = 10
+assembled = true
+assembled_quantity = 6
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W2026070903577720. Assembly SMT026070863002."
+
+[[order]]
+id = "jlcpcb-y43-2695677a"
+fab = "JLCPCB"
+fab_order = "Y43-2695677A"
+fab_project = "GERBER-IMUTagNandBreakout"
+design = "Prototypes/IMUTagNandBreakout"
+release = ""
+board_text = "ImuTag Breakout NAND BM350 V1"
+ordered = 2026-07-15
+shipped = 2026-07-19
+quantity = 5
+assembled = true
+assembled_quantity = 3
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026071602184317. Assembly SMT026071463565."
+
+[[order]]
+id = "jlcpcb-y45-2695677a"
+fab = "JLCPCB"
+fab_order = "Y45-2695677A"
+fab_project = "GERBER-tag-breakout-l432-1v8-v1"
+design = "Bases/tag-breakout-l432-1v8-v1"
+release = ""
+board_text = "BitTag Breakout L432 1.8V V1"
+ordered = 2026-07-21
+shipped = 2026-07-26
+quantity = 10
+assembled = true
+assembled_quantity = 6
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026072120327548. Assembly SMT026072161841."
+
+[[order]]
+id = "jlcpcb-y46-2695677a"
+fab = "JLCPCB"
+fab_order = "Y46-2695677A"
+fab_project = "GERBER-tag-breakout-u375-v2"
+design = "Bases/tag-breakout-u375-v2"
+release = ""
+board_text = "BitTag Breakout U375 1v8 V2"
+ordered = 2026-07-28
+shipped = 2026-08-02
+quantity = 5
+assembled = true
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026072903256152. Assembly SMT026072862707."
+
+[[order]]
+id = "jlcpcb-y50-2695677a"
+fab = "JLCPCB"
+fab_order = "Y50-2695677A"
+fab_project = "GERBER-IMUTagNandBMP581-breakout"
+design = "Prototypes/IMUTagNandBMP581-breakout"
+release = ""
+board_text = "ImuTag Breakout NAND BMP581 v3"
+ordered = 2026-08-17
+shipped = 2026-08-25
+quantity = 5
+assembled = true
+assembled_quantity = 3
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026081722296391. Assembly SMT026081661540."
+
+[[order]]
+id = "jlcpcb-y53-2695677a"
+fab = "JLCPCB"
+fab_order = "Y53-2695677A"
+fab_project = "UIUCBreakout"
+design = "Prototypes/UIUCBreakout"
+release = ""
+board_text = "UIUC Breakout V1"
+ordered = 2026-08-21
+shipped = 2026-08-29
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026082201383199. Assembly SMT026082063677."
+
+[[order]]
+id = "jlcpcb-y51-2695677a"
+fab = "JLCPCB"
+fab_order = "Y51-2695677A"
+fab_project = "tag-breakout-u375-smps-v1"
+design = "Bases/tag-breakout-u375-smps-v1"
+release = ""
+board_text = "BitTag Breakout U375 SMPS 1v8"
+ordered = 2026-08-21
+shipped = 2026-08-29
+quantity = 5
+assembled = true
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026082201383199. Assembly SMT026082063246."
+
+[[order]]
+id = "jlcpcb-y54-2695677a"
+fab = "JLCPCB"
+fab_order = "Y54-2695677A"
+fab_project = "GERBER-UIUCBreakout"
+design = "Prototypes/UIUCBreakout"
+release = ""
+board_text = "UIUC Breakout V2"
+ordered = 2026-09-08
+shipped = 2026-09-13
+quantity = 5
+assembled = true
+assembled_quantity = 2
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026090823317495. Assembly SMT026090763367. The same design as Y53, revised to V2."
+
+[[order]]
+id = "jlcpcb-y56-2695677a"
+fab = "JLCPCB"
+fab_order = "Y56-2695677A"
+fab_project = "GERBER-tagbase-lipo-v1"
+design = "Bases/tagbase-lipo-v1"
+release = ""
+board_text = "LiPo Base V1"
+ordered = 2026-10-12
+shipped = 2026-10-17
+quantity = 10
+assembled = true
+assembled_quantity = 8
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Batch W2026101221521398. Assembly SMT026101262800."
+
+[[order]]
+id = "jlcpcb-y57-2695677a"
+fab = "JLCPCB"
+fab_order = "Y57-2695677A"
+fab_project = "GERBER-UIUCTag"
+design = "Tags/UIUCTag"
+release = ""
+board_text = "UIUCv1"
+ordered = 2026-11-17
+shipped = 2026-11-24
+quantity = 40
+assembled = true
+assembled_quantity = 16
+spec = { layers = 4, thickness_mm = 0.6, finish = "ENIG", mask = "black", silk = "white" }
+thickness_note = "Ordered at 0.6 mm because JLCPCB did not offer 0.4 mm for this board; the layout says 0.4 mm. Prototypes, so the thicker board was accepted (owner, 2026-12-18)."
+note = "Batch W2026111803289437. Assembly SMT026111765298: 2 panels of 8. Delivered as 5 panels of 8. Assembled on both sides."
+
+[[order]]
+id = "jlcpcb-y58-2695677a"
+fab = "JLCPCB"
+fab_order = "Y58-2695677A"
+fab_project = "GERBER-tagbase-v8"
+design = "Bases/tagbase-v8"
+release = ""
+board_text = "BitTag Base V8"
+ordered = 2026-12-14
+quantity = 10
+assembled = true
+spec = { layers = 4, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "blue", silk = "white" }
+note = "Batch W2026121504292728. Assembly SMT026121263066."
+
+[[order]]
+id = "jlcpcb-p3-2695677a"
+fab = "JLCPCB"
+fab_order = "P3-2695677A"
+fab_project = "GERBER-Multicharger-jlcpcb-v6"
+design = "Chargers/Multicharger-jlcpcb-v6"
+release = ""
+board_text = "BitTag Charger V6.0"
+ordered = 2026-12-14
+quantity = 50
+assembled = true
+assembled_quantity = 40
+spec = { layers = 2, thickness_mm = 1.6, finish = "OSP", mask = "purple", silk = "white" }
+note = "Batch W2026121504292728. Assembly SMT026121465448."
+
