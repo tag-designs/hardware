@@ -93,7 +93,7 @@ KiCad DRC passes on both boards as of 2026-11-05: 0 violations and 0 unconnected
   house-standard slow bit-banged driver on internal pull-ups, so it works as is.
 - **On `u375-v2`, I2C1 (PB6/PB7, AF4) is available.** If firmware moves to it, the
   internal-pull-up rise time is only adequate at slow bit-bang rates (see the top-level
-  `CLAUDE.md`). Standard mode at 100 kHz or above needs external pull-ups, and the board
+  `AGENTS.md`). Standard mode at 100 kHz or above needs external pull-ups, and the board
   has none.
 - **The pin assignment differs between the boards.** If the software driver's SCL/SDA
   pins are hard-coded, one build will not talk to the RTC on the other board.
