@@ -84,6 +84,9 @@ jobs:
       - name: Check the order database
         run: python3 BoardDesigns/kicad-helpers/check_orders.py
 
+      - name: Check the board codes
+        run: python3 BoardDesigns/kicad-helpers/check_codes.py
+
       # The Orders page and the published orders.json and orders.csv are
       # generated from orders.toml; an entry added without regenerating them
       # would not appear.

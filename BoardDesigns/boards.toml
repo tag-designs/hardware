@@ -26,6 +26,13 @@
 #   capacity_mah  nominal capacity
 #   mass_mg       optional: mass in milligrams
 #   note          optional
+#
+# [codes] gives every design its board code (decision 0016 on the project
+# site): two letters, never I or O, printed on the silkscreen followed by the
+# release number (UT3 is UIUCTag r3). Keyed by design directory, relative to
+# BoardDesigns/, as orders.toml writes it. A code is never reused: when a
+# design moves, its key changes; when it is retired, its entry moves to
+# [retired_codes] and stays there. kicad-helpers/check_codes.py checks both.
 
 [boards.BitTagv7]
 name = "BitTagv7"
@@ -83,3 +90,59 @@ mass_mg = 450
 name = "12 mAh LiPo"
 capacity_mah = 12
 note = "Specific cell not yet settled"
+
+# Board codes. Tags take a letter of their family (B BitTag, P PresTag,
+# U UIUC, M IMU), then bases T, breakouts K, chargers M, prototypes X,
+# development D.
+[codes]
+"Tags/BitTagv7" = "BT"
+"Tags/BitTagv8" = "BU"
+"Tags/BitTagNG" = "BN"
+"Tags/BitPresTag" = "BP"
+"Tags/BitPresTagBMP585" = "BQ"
+"Tags/BitPresTagBMP585-alternate" = "BR"
+"Tags/CompassTag" = "CT"
+"Tags/PresTag" = "PT"
+"Tags/PresTag-v6" = "PU"
+"Tags/UIUCTag" = "UT"
+"Tags/UIUCTagv2" = "UV"
+"Tags/imutag" = "MT"
+"Tags/imutag-smps" = "MS"
+
+"Bases/tagbase-v7" = "TB"
+"Bases/tagbase-v8" = "TC"
+"Bases/tagbase-lipo-v1" = "TL"
+"Bases/nucleoshield-c071-base-test" = "NS"
+"Bases/tag-breakout-v2" = "KA"
+"Bases/tag-breakout-v3" = "KB"
+"Bases/tag-breakout-l432v1" = "KC"
+"Bases/tag-breakout-l432v2" = "KD"
+"Bases/tag-breakout-l432-1v8-v1" = "KE"
+"Bases/tag-breakout-l432-u375-lipo-v1" = "KF"
+"Bases/tag-breakout-u375-v2" = "KG"
+"Bases/tag-breakout-u375-smps-v1" = "KH"
+"Bases/tag-breakout-template" = "KT"
+
+"Chargers/MultiCharger" = "MC"
+"Chargers/Multicharger-jlcpcb" = "MD"
+"Chargers/Multicharger-jlcpcb-v6" = "ME"
+
+"Prototypes/BitPresTagBreakout" = "XA"
+"Prototypes/CompassTagBreakout" = "XB"
+"Prototypes/IMUBreakout-v2" = "XC"
+"Prototypes/IMUTagBreakout" = "XD"
+"Prototypes/IMUTagNandBMP581-breakout" = "XE"
+"Prototypes/IMUTagNandBreakcoutv2" = "XF"
+"Prototypes/IMUTagNandBreakout" = "XG"
+"Prototypes/TagMagAccelPresBreakout" = "XH"
+"Prototypes/TagMagAccelPresBreakoutv2" = "XJ"
+"Prototypes/UIUCBreakout" = "XK"
+"Prototypes/imutag-daughtercard" = "XM"
+"Prototypes/steval-daughter-v2" = "XN"
+"Prototypes/steval-nandflashv1" = "XP"
+
+"Development/TagPwrMonitor" = "DP"
+"Development/js320-faceplate" = "DJ"
+
+# Codes of designs that no longer exist, kept so that they are never reused.
+[retired_codes]
