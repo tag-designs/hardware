@@ -610,3 +610,157 @@ assembled_quantity = 40
 spec = { layers = 2, thickness_mm = 1.6, finish = "OSP", mask = "purple", silk = "white" }
 note = "Batch W2026121504292728. Assembly SMT026121465448."
 
+
+# PCBWay ---------------------------------------------------------------------
+#
+# From the order detail pages and the files each order was given, saved in
+# data/orders/pcbway/<order>/ and drafted by kicad-helpers/pcbway_order.py;
+# board text read from the silkscreen gerbers (kicad-helpers/gerber_silk.py).
+# fab_order is PCBWay's order number; the board's and the assembly's product
+# numbers are in the note. Every order was assembled; assembled_quantity
+# counts the boards PCBWay assembled when it made more. Two 3D-printing
+# orders of tag cases are left out.
+
+[[order]]
+id = "pcbway-g749460"
+fab = "PCBWay"
+fab_order = "G749460"
+fab_project = "MultiCharger-PCBWay"
+design = "Chargers/MultiCharger"
+release = ""
+board_text = "BitTag Charger V4"
+ordered = 2021-08-25
+shipped = 2021-09-06
+quantity = 30
+assembled = true
+spec = { layers = 2, thickness_mm = 1.6, finish = "HASL (leaded)", mask = "green", silk = "white" }
+note = "Board W342455ASB8, assembly T-B9W342455A. Delivered as 5 panels of 6."
+
+[[order]]
+id = "pcbway-g983441"
+fab = "PCBWay"
+fab_order = "G983441"
+fab_project = "PresTag-v3-PCBWay"
+design = "Tags/PresTag"
+release = ""
+board_text = "PresTag v3"
+ordered = 2023-01-19
+shipped = 2023-02-28
+quantity = 25
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+note = "Board W342455ASM10, assembly T-M11W342455A. Delivered as 5 panels of 5."
+
+[[order]]
+id = "pcbway-g1016620"
+fab = "PCBWay"
+fab_order = "G1016620"
+fab_project = "PresTag-v3-PCBWay"
+design = "Tags/PresTag"
+release = ""
+board_text = "PresTag v4"
+ordered = 2023-03-22
+shipped = 2023-04-06
+quantity = 30
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+note = "Board W342455ASM14, assembly T-M15W342455A. Delivered as 5 panels of 6. The same files as G983441 (PresTag-v3) with the silkscreen revised to v4."
+
+[[order]]
+id = "pcbway-g1046275"
+fab = "PCBWay"
+fab_order = "G1046275"
+fab_project = "PresTag-v5-PCBWay"
+design = "Obsolete/PresTagv5"
+release = ""
+board_text = "PrTag v5"
+ordered = 2023-05-16
+shipped = 2023-06-01
+quantity = 30
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "matte black", silk = "white" }
+note = "Board W342455ASH16, assembly T-H17W342455A. Delivered as 5 panels of 6."
+
+[[order]]
+id = "pcbway-g1118335"
+fab = "PCBWay"
+fab_order = "G1118335"
+fab_project = "BitTagNG-PCBWay"
+design = "Tags/BitTagNG"
+release = ""
+board_text = "BTNG V1"
+ordered = 2023-09-27
+shipped = 2023-10-18
+quantity = 30
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "green", silk = "white" }
+note = "Board W342455ASF22, assembly T-F23W342455A. Delivered as 5 panels of 6."
+
+[[order]]
+id = "pcbway-g1232315"
+fab = "PCBWay"
+fab_order = "G1232315"
+fab_project = "BitTagNG-PCBWay"
+design = "Tags/BitTagNG"
+release = ""
+board_text = "BTNG V2"
+ordered = 2024-04-03
+shipped = 2024-04-24
+quantity = 50
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.2, finish = "ENIG", mask = "black", silk = "white" }
+thickness_note = "A deliberate test of thinner material: the layout says 0.4 mm, as did V1 (G1118335). The boards worked, but 0.2 mm is too thin to be practical (owner, 2026-12-18)."
+note = "Board W342455ASE24, assembly T-E25W342455A. Delivered as 5 panels of 10. The same design as G1118335, revised to V2."
+
+[[order]]
+id = "pcbway-g1465478"
+fab = "PCBWay"
+fab_order = "G1465478"
+fab_project = "TagMagAccelPresBreakout-PCBWay"
+design = "Prototypes/TagMagAccelPresBreakout"
+release = ""
+board_text = "Tag Breakout with AK09940a, LIS2DU12, LPS27"
+ordered = 2025-03-28
+shipped = 2025-05-05
+quantity = 5
+assembled = true
+assembled_quantity = 3
+spec = { layers = 2, thickness_mm = 1.6, finish = "ENIG", mask = "green", silk = "white" }
+thickness_note = "1.6 mm is the standard board; the layout's stackup adds up to 1.59 mm."
+note = "Board W342455ASZ30, assembly T-Z31W342455A."
+
+[[order]]
+id = "pcbway-g1685312"
+fab = "PCBWay"
+fab_order = "G1685312"
+fab_project = "CompassTag-PCBWay"
+design = "Tags/CompassTag"
+release = ""
+board_text = "CTag V1"
+ordered = 2026-03-05
+shipped = 2026-04-02
+quantity = 20
+assembled = true
+assembled_quantity = 15
+spec = { layers = 2, thickness_mm = 0.4, finish = "ENIG", mask = "black", silk = "white" }
+note = "Board W342455ASZ32, assembly T-Z33W342455A. Delivered as 5 panels of 4."
+
+[[order]]
+id = "pcbway-yk1817995"
+fab = "PCBWay"
+fab_order = "YK1817995"
+fab_project = "imutag-smps.kicad_pcb"
+design = "Tags/imutag-smps"
+release = ""
+board_text = "IMUTag v1"
+ordered = 2026-09-29
+shipped = 2026-11-07
+quantity = 20
+assembled = true
+spec = { layers = 4, thickness_mm = 0.4, finish = "immersion silver", mask = "black", silk = "white" }
+note = "Board W342455ASZ34, assembly T-Z35W342455A. Delivered as 5 panels of 4."

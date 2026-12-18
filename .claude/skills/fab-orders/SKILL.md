@@ -90,7 +90,7 @@ to be missing is in `data/orders/jlcpcb/README.md`.
    that page with the javascript tool, one batch per call. It saves the page
    text and the uploaded gerber, BOM and CPL into the download folder, named
    by batch and item, and reports each file's size. Then run
-   `jlcpcb-file.sh <batch> <files + 1>` to move them into
+   `fab-file.sh jlcpcb <batch> <files + 1>` to move them into
    `data/orders/jlcpcb/<batch>/`. Wait for that before opening the next
    batch: leaving the page cancels downloads still being written. Write the
    dataset's manifest afterwards (`data/tools/manifest.py write
@@ -122,4 +122,36 @@ What JLCPCB does not give:
 
 ## PCBWay
 
-Not yet harvested. Through Claude in Chrome, as for JLCPCB.
+Through Claude in Chrome, signed in to the account, with Chrome allowing
+automatic downloads for member.pcbway.com. Harvested to 2026-12-18; see
+`data/orders/pcbway/README.md`.
+
+1. **The order list** is
+   <https://member.pcbway.com/Order/OrderList?type=3> (completed; `&page=N`,
+   3 orders a page). The other states are `type=1` (production) and `type=2`
+   (delivery). Each order shows its products: a board (`W342455AS…`) with
+   size, layers, thickness and finish, and its assembly (`T-…`) with the
+   number assembled. Skip 3D-printing orders.
+2. **An order's detail page** is
+   `https://member.pcbway.com/Order/GroupDetail?GroupId=<n>`, where `<n>` is
+   the order number without its letters (G1685312 is 1685312, YK1817995 is
+   1817995). It holds the order date, the shipping time, and the files. The
+   solder mask and silkscreen colours are only in each board's "View" link,
+   which opens a popup.
+3. **Save the order** by running `pcbway-harvest.js` in that page with the
+   javascript tool, one order per call. It saves the page text, with each
+   board's View details appended, and fetches every file from PCBWay's S3
+   storage (signed links, which the page may fetch). Then run
+   `fab-file.sh pcbway <order> <files + 1>`, and write the manifest
+   (`data/tools/manifest.py write orders/pcbway`).
+4. **The entries**: `python3 BoardDesigns/kicad-helpers/pcbway_order.py
+   <data>/orders/pcbway/<order>` drafts one per board, as `jlcpcb_order.py`
+   does: `fab_order` is the order number, with the product numbers in
+   `note`; the design from the gerbers' `ProjectId`; `assembled_quantity`
+   from the assembly's quantity. Read `board_text` from `gerber_silk.py`'s
+   pictures: the zips PCBWay received are gerbers, also when named
+   `*.kicad_pcb.zip`.
+
+What PCBWay does not give:
+- **Substitutions**: the "Quoted BOM" is PCBWay's quote, not what it fitted.
+- An assembly's BOM and centroid may be labelled `.xls` while being CSV.

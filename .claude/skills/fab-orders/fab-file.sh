@@ -1,29 +1,31 @@
 #!/bin/bash
-# File what jlcpcb-harvest.js saved: wait until <count> files for <batch> are
-# in ~/Downloads (details included), then move each
-#   jlc__<batch>__<item>__<name>  to  <data>/orders/jlcpcb/<batch>/<item>/<name>
-#   jlc__<batch>__details.txt     to  <data>/orders/jlcpcb/<batch>/details.txt
-# Empty files (JLCPCB no longer has them) are dropped.
+# File what jlcpcb-harvest.js or pcbway-harvest.js saved: wait until <count>
+# files for <order> are in ~/Downloads (details included), then move each
+#   <prefix>__<order>__<item>__<name>  to  <data>/orders/<fab>/<order>/<item>/<name>
+#   <prefix>__<order>__details.txt     to  <data>/orders/<fab>/<order>/details.txt
+# where <prefix> is jlc for jlcpcb and the fab's name otherwise. Empty files
+# (the fab no longer has them) are dropped.
 #
-# usage: jlcpcb-file.sh <batch> <count>
+# usage: fab-file.sh <fab> <order> <count>     fab: jlcpcb or pcbway
 # <data> is the private data repository, beside hardware/ by default.
 set -u
-batch=$1 count=$2
+fab=$1 batch=$2 count=$3
+pre=$fab; [ "$fab" = jlcpcb ] && pre=jlc
 here=$(cd "$(dirname "$0")" && pwd)
-dest=${TAG_DATA:-$here/../../../../data}/orders/jlcpcb
+dest=${TAG_DATA:-$here/../../../../data}/orders/$fab
 dl=${DOWNLOADS:-$HOME/Downloads}
 
 for _ in $(seq 60); do
-  n=$(ls "$dl" | grep "^jlc__${batch}__" | grep -vc crdownload)
+  n=$(ls "$dl" | grep "^${pre}__${batch}__" | grep -vc crdownload)
   [ "$n" -ge "$count" ] && break
   sleep 0.5
 done
 echo "$batch: $n of $count arrived"
 
-for f in "$dl"/jlc__"${batch}"__*; do
+for f in "$dl"/"${pre}__${batch}"__*; do
   [ -e "$f" ] || continue
   case "$f" in *.crdownload) continue ;; esac
-  rest=${f##*/jlc__${batch}__}
+  rest=${f##*/${pre}__${batch}__}
   if [[ "$rest" == *__* ]]; then d="$dest/$batch/${rest%%__*}"; name=${rest#*__}
   else d="$dest/$batch"; name=$rest; fi
   # Chrome renames a repeated download "name (1).ext"

@@ -63,6 +63,9 @@ def design_for(project: str) -> str:
                   if "Archive" not in p.relative_to(BOARDS).parts and "backups" not in str(p))
     if len(hits) > 1:  # a copy kept with an obsolete design does not count
         hits = [h for h in hits if "Obsolete" not in h.relative_to(BOARDS).parts] or hits
+    if len(hits) > 1:  # a copy nested inside the design's own directory does not count
+        depth = min(len(h.parts) for h in hits)
+        hits = [h for h in hits if len(h.parts) == depth]
     return str(hits[0].relative_to(BOARDS)) if len(hits) == 1 else ""
 
 
