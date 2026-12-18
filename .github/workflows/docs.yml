@@ -50,9 +50,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
         # The docs build reads only docs/; the STM32 pin-data submodule is not
-        # needed and is large.
+        # needed and is large. check_orders.py needs the commits and tags (each
+        # release's source commit and hw/ tag), not old file contents: the full
+        # history without blobs.
         with:
           submodules: false
+          fetch-depth: 0
+          filter: blob:none
 
       - name: Set up Python
         uses: actions/setup-python@v6

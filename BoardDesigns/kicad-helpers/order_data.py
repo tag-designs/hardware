@@ -36,7 +36,7 @@ DESIGN_URL = "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/"
 
 COLUMNS = [
     "id", "fab", "fab_order", "fab_project", "group", "design", "release",
-    "board_text", "ordered", "shipped", "received", "quantity", "assembled",
+    "source", "evidence", "uncertain", "board_text", "ordered", "shipped", "received", "quantity", "assembled",
     "assembled_quantity", "received_quantity", "layers", "thickness_mm",
     "finish", "mask", "silk", "thickness_note", "substitutions", "note",
 ]

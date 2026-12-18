@@ -79,9 +79,13 @@ Delete an item when it is done.
   engraving placed per part; print orders in `orders.toml` and the
   `fab-orders` skill, then the past plastic orders from JLCPCB and PCBWay;
   the first case release.
-- **Match each order to its design commit** (decision 0014, plan item 4). The
-  gerbers' `CreationDate` and `ProjectId` narrow it; the user confirms each
-  design's retroactive releases before any `hw/` tag is made.
+- **Tag the retroactive releases.** `orders.toml` now names every order's
+  release and source commit (decision 0014, plan item 4), the uncertain ones
+  marked. `hw_release.py tag --apply`, then push `refs/tags/hw/*`, once the
+  user has looked them over.
+- **Release tags and CI** (decision 0014, plan item 6): which checks block a
+  release; GitHub releases with their assets; putting the release on the
+  silkscreen (`${REVISION}` from the title block) so the board text names it.
 
 ## Documentation
 

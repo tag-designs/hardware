@@ -122,6 +122,16 @@ def define_env(env):
             "last": max(o["ordered"] for o in orders)[:4],
         }
 
+    def _release(o):
+        """The release, linked to the design at its source commit; ? if uncertain."""
+        if not o.get("release"):
+            return ""
+        mark = "?" if o.get("uncertain") else ""
+        if not o.get("source"):
+            return o["release"] + mark
+        return (f"[{o['release']}](https://github.com/tag-designs/hardware/commit/{o['source']} "
+                f"\"{o['source']}, {o.get('evidence', '')}\"){mark}")
+
     @env.macro
     def orders_summary():
         """One row per design: its orders, boards made, fabs and dates."""
@@ -145,8 +155,8 @@ def define_env(env):
         orders = [o for o in _orders() if o["group"] == group]
         if not orders:
             raise ValueError(f"no orders of {group!r}; groups are {sorted({o['group'] for o in _orders()})}")
-        rows = ["| Ordered | Design | Board text | Fab | Order | Boards | Layers, thickness, finish |",
-                "| --- | --- | --- | --- | --- | --- | --- |"]
+        rows = ["| Ordered | Design | Release | Board text | Fab | Order | Boards | Layers, thickness, finish |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- |"]
         for o in orders:
             s = o["spec"]
             spec = f"{s['layers']}, {_mm(s['thickness_mm'])} mm, {_cell(s['finish'])}"
@@ -155,7 +165,7 @@ def define_env(env):
             if o["substitutions"]:
                 spec += " §"
             rows.append(
-                f"| {o['ordered']} | {_design_link(o)} | {_cell(o['board_text'])} | {o['fab']} "
+                f"| {o['ordered']} | {_design_link(o)} | {_release(o)} | {_cell(o['board_text'])} | {o['fab']} "
                 f"| {_cell(o['fab_order'])} | {_boards(o)} | {spec} |")
         return "\n".join(rows)
 
@@ -164,9 +174,11 @@ def define_env(env):
         """The thickness notes (‡) and substitutions (§), order by order."""
         lines = []
         for o in _orders():
-            if not (o.get("thickness_note") or o["substitutions"]):
+            if not (o.get("thickness_note") or o["substitutions"] or o.get("uncertain")):
                 continue
             lines.append(f"- **{o['ordered']}, {_design_link(o)}, {o['fab']} {_cell(o['fab_order'])}**")
+            if o.get("uncertain"):
+                lines.append(f"    - ? {_release(o)}: {_cell(o['uncertain'])}")
             if o.get("thickness_note"):
                 lines.append(f"    - ‡ {_cell(o['thickness_note'])}")
             for sub in o["substitutions"]:

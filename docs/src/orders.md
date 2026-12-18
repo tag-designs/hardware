@@ -13,7 +13,11 @@ Every board order placed with a fab, {{ n.first }}–{{ n.last }}:
 {{ n.orders }} orders of {{ n.designs }} designs, {{ n.boards }} boards in all.
 Each row is one run at one fab; a reorder is a new row. The **board text** is
 what is printed on the board's silkscreen, which is how a board in hand is
-matched to its order.
+matched to its order. The **release** is the version of the design the fab
+was sent, `r1`, `r2` and so on per design; it links to the commit the files
+came from. Releases before December 2026 were worked out afterwards from the
+files each fab kept, and those marked **?** may be wrong: the notes at the
+end say why.
 
 The orders are kept in
 [`BoardDesigns/orders.toml`](https://github.com/tag-designs/hardware/blob/main/BoardDesigns/orders.toml),
@@ -47,9 +51,10 @@ spreadsheet) or [orders.json](data/orders.json).
 
 {{ orders_table("Obsolete") }}
 
-## Thickness changes and substitutions
+## Uncertain releases, thickness changes and substitutions
 
-‡ marks an order made at a thickness other than its layout's, and § one with a
-part fitted, or approved to be fitted, in place of the one the design names.
+? marks a release that may be wrong, ‡ an order made at a thickness other than
+its layout's, and § one with a part fitted, or approved to be fitted, in place
+of the one the design names.
 
 {{ orders_notes() }}

@@ -31,8 +31,9 @@ as well.
   line.
 - **Map each fab project to its design with the user** the first time. Names
   drift (`prestagv5` is `Tags/PresTag`, whose files say v3 and silkscreen v4).
-- Leave `release` empty until the design has releases (plan item 4 of the
-  decision).
+- **Every order names its release** (`release`, `source`, `evidence`), and
+  orders of one release share the source commit. See "Release before you
+  order" below.
 - Run the check, then regenerate the published data that the site's Orders
   page and CSV export read, before committing:
 
@@ -40,6 +41,59 @@ as well.
   python3 BoardDesigns/kicad-helpers/check_orders.py
   python3 BoardDesigns/kicad-helpers/order_data.py
   ```
+
+## Release before you order
+
+A release is the design exactly as a fab is sent it. From December 2026 every
+order is of a tagged release, so that a board in hand leads back to its files
+without guessing. `kicad-helpers/hw_release.py` does the bookkeeping:
+
+1. Finish the design, then plot the fab package with the fab's plugin into
+   the design directory (`jlcpcb/production_files/`, `pcbway_production/`).
+   For CircuitHub, the KiCad sources are the package.
+2. **Commit the design and the package together**, nothing left uncommitted in
+   the design directory.
+3. Check it, and name the release:
+
+   ```sh
+   python3 BoardDesigns/kicad-helpers/hw_release.py new <Group>/<design>
+   ```
+
+   It refuses a dirty directory, a missing package, or a layout or schematic
+   committed after the package. If nothing has changed since the last release,
+   it says so: the order is a reorder of that release, with no new tag.
+   Otherwise, with the user's agreement, tag it, giving the reason for the
+   release (e.g. "U2 → XC6808ANC28R-G, LCSC stock"):
+
+   ```sh
+   python3 BoardDesigns/kicad-helpers/hw_release.py new <Group>/<design> --apply -m "<what changed and why>"
+   git push origin hw/<category>/<design>/r<N>
+   ```
+
+   Pushing a tag publishes it; push only when the user has asked to.
+4. **Upload the committed package**, not a fresh plot: a re-plot differs in
+   its dates, and the order is then no longer byte for byte the release.
+5. Record the order with `release = "r<N>"`, `source` the tag's commit, and
+   `evidence = "committed"`. Once the fab's files are in `data/orders/`,
+   confirm them:
+
+   ```sh
+   python3 BoardDesigns/kicad-helpers/hw_release.py verify --data ../data/orders <Group>/<design>
+   ```
+
+   It should say `same bytes`. Anything else means the files sent were not the
+   committed package; find out why, and say it in `uncertain`.
+
+`hw_release.py status` lists each design's releases, their tags, and whether
+the design has changed since its last release. A KiCad format upgrade or a
+3D-model path fix shows as a change too; it is not a new release until it is
+sent to a fab.
+
+**Past orders** (before December 2026) were matched afterwards by
+`kicad-helpers/match_orders.py` (drill holes and plot dates) and by finding the
+files sent among the committed fab packages. Their `evidence` says how;
+`uncertain` says why one may be wrong. `hw_release.py tag` makes their tags
+from `orders.toml`, a dry run without `--apply`.
 
 ## CircuitHub
 

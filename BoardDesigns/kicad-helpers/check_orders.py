@@ -8,7 +8,11 @@ For each order:
   - the ordered copper layer count matches the layout's;
   - an ordered thickness that differs from the layout's carries a
     thickness_note saying why;
-  - each substitution's references are in the design's schematic.
+  - each substitution's references are in the design's schematic;
+  - each order names its release's source commit and how it is known; the
+    commit exists, the orders of one release agree on it, and the release's
+    hw/ tag, where it has been made, points at it (hw_release.py). The commit
+    checks need the history: in a shallow clone they are skipped, said so.
 
 A substitution whose design_mpn is no longer what the schematic says is
 reported, not failed: the design may have changed since the order.
@@ -23,6 +27,8 @@ Exit status: 0 the database is consistent, 1 it is not.
 from __future__ import annotations
 
 import datetime
+import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -43,7 +49,9 @@ OPTIONAL = {
     "shipped": datetime.date, "received": datetime.date, "received_quantity": int,
     "assembled_quantity": int,
     "thickness_note": str, "note": str, "substitution": list,
+    "source": str, "evidence": str, "uncertain": str,
 }
+EVIDENCE = {"committed", "plotted", "holes", "assumed"}
 SPEC = {"layers": int, "thickness_mm": float, "finish": str, "mask": str, "silk": str}
 SUBSTITUTION = {"refs": list, "design_mpn": str, "fitted": list, "chosen_by": str,
                 "certain": bool, "note": str}
@@ -108,8 +116,12 @@ def check_order(order: dict, errors: list, notes: list, cache: dict) -> None:
         errors.append(f"{where}: fab {order['fab']} is not one of {', '.join(sorted(FABS))}")
     if order["id"] != f"{order['fab']}-{order['fab_order']}".lower():
         errors.append(f"{where}: id should be {order['fab']}-{order['fab_order']}, lower case")
-    if order["release"] and not order["release"].startswith("r"):
+    if order["release"] and not re.fullmatch(r"r[1-9][0-9]*", order["release"]):
         errors.append(f"{where}: release should be r<N>")
+    if order["release"] and not order.get("source"):
+        errors.append(f"{where}: a release needs its source commit")
+    if order.get("source") and order.get("evidence") not in EVIDENCE:
+        errors.append(f"{where}: evidence should be one of {', '.join(sorted(EVIDENCE))}")
     dates = [order.get(k) for k in ("ordered", "shipped", "received") if order.get(k)]
     if dates != sorted(dates):
         errors.append(f"{where}: dates are out of order")
@@ -158,6 +170,38 @@ def check_order(order: dict, errors: list, notes: list, cache: dict) -> None:
                              f"not {sub.get('design_mpn')}")
 
 
+def check_releases(orders: list[dict], errors: list, notes: list) -> None:
+    """One source per release; the source is a commit; a tag, if made, points at it."""
+    from hw_release import git, resolve, tag_commit, tag_name
+    shallow = git("rev-parse", "--is-shallow-repository", check=False) == "true"
+    seen: dict[tuple, tuple] = {}
+    for o in orders:
+        if not o.get("release") or not o.get("source"):
+            continue
+        key = (o["design"], o["release"])
+        if key in seen and seen[key][1] != o["source"]:
+            errors.append(f"{o['id']}: {o['design']} {o['release']} has source {o['source']}, "
+                          f"but {seen[key][0]} says {seen[key][1]}")
+        seen.setdefault(key, (o["id"], o["source"]))
+    by_source: dict[tuple, str] = {}
+    for (design, release), (oid, source) in sorted(seen.items()):
+        other = by_source.setdefault((design, source), release)
+        if other != release:
+            errors.append(f"{oid}: {design} {release} and {other} have the same source {source}; "
+                          "a reorder is the same release")
+    if shallow:
+        notes.append("shallow clone: release commits and tags not checked")
+        return
+    for (design, release), (oid, source) in sorted(seen.items()):
+        sha = resolve(source)
+        if not sha:
+            errors.append(f"{oid}: source {source} is not a commit in this repository")
+            continue
+        at = tag_commit(tag_name(design, release))
+        if at and at != sha:
+            errors.append(f"{oid}: tag {tag_name(design, release)} is at {at[:10]}, not {source}")
+
+
 def main() -> int:
     try:
         data = tomllib.loads(ORDERS.read_text())
@@ -173,6 +217,7 @@ def main() -> int:
         errors.append(f"{dup}: listed more than once")
     for order in orders:
         check_order(order, errors, notes, cache)
+    check_releases(orders, errors, notes)
 
     for line in notes:
         print(f"note: {line}")
