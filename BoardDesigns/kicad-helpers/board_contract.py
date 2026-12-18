@@ -19,13 +19,13 @@ firmware's board directories (software/embedded/boards/<board>/hardware.json)
 name the contract they follow, and software's check_board_contract.py compares
 each board-customizations.json against it.
 
-  board_contract.py BOARD...    regenerate these boards' contracts (needs kicad-cli)
-  board_contract.py --all       regenerate every board in boards.toml with a schematic
-  board_contract.py --check     exit 1 if any written contract's stamp is stale
+  board_contract.py KEY...      regenerate these designs' contracts (needs kicad-cli)
+  board_contract.py --all       regenerate every contract
+  board_contract.py --check     exit 1 if a contract is stale or missing
                                 (CI runs this; it needs no KiCad)
 
-BOARD is a key of BoardDesigns/boards.toml; its schematic is the .kicad_sch
-beside its .kicad_pcb.
+KEY is a key of BoardDesigns/contracts.toml, which names each design's
+schematic and, where the design has two STM32s, which one the firmware runs on.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 BOARD_DESIGNS = REPO / "BoardDesigns"
-BOARDS = BOARD_DESIGNS / "boards.toml"
+BOARDS = BOARD_DESIGNS / "contracts.toml"
 AF_TABLES = Path(__file__).resolve().parent / "af_tables"
 DATASHEETS = BOARD_DESIGNS / "libraries/datasheets"
 DATASHEET_INDEX = DATASHEETS / "index.toml"
@@ -98,12 +98,18 @@ def sheets(root: ET.Element, schematic: Path) -> list[Path]:
     return sorted(files)
 
 
-def af_table(part: str) -> tuple[Path, dict]:
-    """The alternate-function table whose family prefix the part starts with."""
-    for path in sorted(AF_TABLES.glob("*.json")):
-        if part.lower().startswith(path.stem.lower()):
-            return path, json.loads(path.read_text(encoding="utf-8"))
-    sys.exit(f"no alternate-function table in {rel(AF_TABLES)} for {part}")
+def af_table(part: str, name: str | None) -> tuple[Path, dict]:
+    """The named alternate-function table, or the one whose name is the longest
+    prefix of the part number."""
+    if name:
+        path = AF_TABLES / f"{name}.json"
+    else:
+        matches = [p for p in AF_TABLES.glob("*.json") if part.lower().startswith(p.stem.lower())]
+        if not matches:
+            sys.exit(f"no alternate-function table in {rel(AF_TABLES)} for {part}; "
+                     "generate one with af_tables/generate.py")
+        path = max(matches, key=lambda p: len(p.stem))
+    return path, json.loads(path.read_text(encoding="utf-8"))
 
 
 def datasheet_index() -> dict[str, list[str]]:
@@ -137,8 +143,7 @@ def fields(comp: ET.Element) -> dict[str, str]:
 
 
 def build(key: str, board: dict) -> dict:
-    pcb = BOARD_DESIGNS / board["pcb"]
-    schematic = pcb.with_suffix(".kicad_sch")
+    schematic = BOARD_DESIGNS / board["schematic"]
     root = netlist(schematic)
 
     comps = {}
@@ -152,13 +157,23 @@ def build(key: str, board: dict) -> dict:
             "dnp": f.get("DNP") == "1" or f.get("Populate", "").lower() == "no",
         }
 
-    mcus = [r for r, c in comps.items() if c["mpn"].upper().startswith("STM32")]
-    if len(mcus) != 1:
-        sys.exit(f"{key}: expected one STM32 in the schematic, found {mcus}")
-    mcu_ref = mcus[0]
-    mcu_part = comps[mcu_ref]["mpn"]
-    af_path, af = af_table(mcu_part)
-    port_of_pin = {pin: port for port, pin in af["positions"].items()}
+    def part(c: dict) -> str:
+        return c["mpn"] if c["mpn"].upper().startswith("STM32") else c["value"]
+
+    mcus = sorted(r for r, c in comps.items() if part(c).upper().startswith("STM32"))
+    mcu_ref = board.get("mcu")
+    if mcu_ref is None:
+        if len(mcus) != 1:
+            sys.exit(f"{key}: the schematic has STM32s {mcus}; name the firmware's in contracts.toml")
+        mcu_ref = mcus[0]
+    elif mcu_ref not in mcus:
+        sys.exit(f"{key}: {mcu_ref} is not an STM32 in the schematic, which has {mcus}")
+    mcu_part = part(comps[mcu_ref])
+    af_path, af = af_table(mcu_part, board.get("af_table"))
+    # A package pin can carry two ports (the F042's PA9/PA11 remap): each gets the net.
+    ports_of_pin: dict[str, list[str]] = {}
+    for port, pin in af["positions"].items():
+        ports_of_pin.setdefault(pin, []).append(port)
 
     pins: dict[str, dict] = {
         port: {"pin": pin, "net": None, "connected": []}
@@ -166,11 +181,12 @@ def build(key: str, board: dict) -> dict:
     }
     for net in root.iter("net"):
         nodes = [(n.get("ref"), n.get("pin"), n.get("pinfunction") or "") for n in net.iter("node")]
-        mine = [n for n in nodes if n[0] == mcu_ref and n[1] in port_of_pin]
-        for _, pin, _ in mine:
-            entry = pins[port_of_pin[pin]]
+        mine = [n for n in nodes if n[0] == mcu_ref and n[1] in ports_of_pin]
+        for port in (port for _, pin, _ in mine for port in ports_of_pin[pin]):
+            entry = pins[port]
             name = net.get("name") or ""
-            entry["net"] = None if name.startswith(("Net-(", "unconnected-(")) else name.lstrip("/")
+            # A hierarchical net is named by its sheet path; the label is the last part.
+            entry["net"] = None if name.startswith(("Net-(", "unconnected-(")) else name.split("/")[-1]
             entry["connected"] = [
                 {"ref": r, "pin": p, "function": fn, "part": comps.get(r, {}).get("mpn") or comps.get(r, {}).get("value", "")}
                 for r, p, fn in nodes if r != mcu_ref
@@ -201,6 +217,7 @@ def build(key: str, board: dict) -> dict:
         "schematic": rel(schematic),
         "repository": REPO_URL,
         "mcu": {"ref": mcu_ref, "part": mcu_part, "af_table": rel(af_path)},
+        "mcu_others": [r for r in mcus if r != mcu_ref],
         "pins": pins,
         "devices": devices,
         "stamp": {rel(p): sha256(p) for p in inputs},
@@ -213,6 +230,11 @@ def dump(data: dict) -> str:
 
 def check() -> int:
     stale = 0
+    keys = tomllib.loads(BOARDS.read_text(encoding="utf-8"))
+    for key in keys:
+        if not (OUTPUT / f"{key}.json").is_file():
+            print(f"{rel(BOARDS)}: {key} has no contract in {rel(OUTPUT)}")
+            stale += 1
     for path in sorted(OUTPUT.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         for name, digest in data["stamp"].items():
@@ -235,7 +257,7 @@ def main() -> int:
     args = ap.parse_args()
     if args.check:
         return check()
-    boards = tomllib.loads(BOARDS.read_text(encoding="utf-8"))["boards"]
+    boards = tomllib.loads(BOARDS.read_text(encoding="utf-8"))
     keys = list(boards) if args.all else args.boards
     if not keys:
         ap.error("name a board, or give --all or --check")

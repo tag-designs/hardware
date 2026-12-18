@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "board": "UIUCTag",
- "name": "UIUCTag",
+ "name": "UIUC Tag",
  "schematic": "BoardDesigns/Tags/UIUCTag/UIUCTag.kicad_sch",
  "repository": "https://github.com/tag-designs/hardware/blob/main/",
  "mcu": {
@@ -9,6 +9,7 @@
   "part": "STM32L432KCU6TR",
   "af_table": "BoardDesigns/kicad-helpers/af_tables/stm32l432.json"
  },
+ "mcu_others": [],
  "pins": {
   "PA0": {
    "pin": "6",

@@ -39,12 +39,19 @@ that net, and its alternate functions, and every part with its datasheets, found
 through `libraries/datasheets/index.toml`. The firmware's board directories check
 their pin files against it. Each contract records the hashes of its inputs, so
 the documentation workflow can tell, without KiCad, when a schematic, AF table
-or the datasheet index has changed since the contract was written. Rerun it for
-the board when it does:
+or the datasheet index has changed since the contract was written. The designs
+with contracts are listed in `contracts.toml`, with the processor the firmware
+runs on where a base has two. Rerun the generator for the design when its
+schematic changes (`--all` for every design):
 
 ```sh
 python3 BoardDesigns/kicad-helpers/board_contract.py UIUCTag
 ```
+
+A processor needs an alternate-function table in `kicad-helpers/af_tables/`,
+generated from ST's pin data: `python3 af_tables/generate.py STM32L431KCUx`.
+Name the file for the package when a family's packages differ in pin positions
+(`--name stm32f042g6u`).
 
 ## Regenerating
 

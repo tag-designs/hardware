@@ -1,0 +1,970 @@
+{
+ "schema": 1,
+ "board": "tagbase-lipo-v1",
+ "name": "Tag base LiPo v1",
+ "schematic": "BoardDesigns/Bases/tagbase-lipo-v1/tagbase-lipo-v1.kicad_sch",
+ "repository": "https://github.com/tag-designs/hardware/blob/main/",
+ "mcu": {
+  "ref": "U5",
+  "part": "STM32L432KBU6",
+  "af_table": "BoardDesigns/kicad-helpers/af_tables/stm32l432.json"
+ },
+ "mcu_others": [],
+ "pins": {
+  "PA0": {
+   "pin": "6",
+   "net": "TAG_3V3_Valid",
+   "connected": [
+    {
+     "ref": "J2",
+     "pin": "1",
+     "function": "Pin_1_1",
+     "part": "Conn_01x01"
+    },
+    {
+     "ref": "R107",
+     "pin": "1",
+     "function": "",
+     "part": "0402WGF2201TCE"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH1",
+    "12": "COMP1_OUT",
+    "13": "SAI1_EXTCLK",
+    "14": "TIM2_ETR",
+    "15": "EVENTOUT",
+    "7": "USART2_CTS"
+   },
+   "additional": [
+    "ADC1_IN5",
+    "COMP1_INM",
+    "OPAMP1_VINP",
+    "RCC_CK_IN",
+    "RTC_TAMP2",
+    "SYS_WKUP1"
+   ]
+  },
+  "PA1": {
+   "pin": "7",
+   "net": "CSO",
+   "connected": [
+    {
+     "ref": "R3",
+     "pin": "2",
+     "function": "",
+     "part": "0402WGF1002TCE"
+    },
+    {
+     "ref": "U2",
+     "pin": "3",
+     "function": "CSO_3",
+     "part": "XC6808ANC28R-G"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH2",
+    "11": "LCD_SEG0",
+    "14": "TIM15_CH1N",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA",
+    "5": "SPI1_SCK",
+    "7": "USART2_RTS"
+   },
+   "additional": [
+    "ADC1_IN6",
+    "COMP1_INP",
+    "OPAMP1_VINM",
+    "USART2_DE"
+   ]
+  },
+  "PA2": {
+   "pin": "8",
+   "net": "LED_GREEN",
+   "connected": [
+    {
+     "ref": "R102",
+     "pin": "2",
+     "function": "",
+     "part": "0603WAF1000T5E"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH3",
+    "10": "QUADSPI_BK1_NCS",
+    "11": "LCD_SEG1",
+    "12": "COMP2_OUT",
+    "14": "TIM15_CH1",
+    "15": "EVENTOUT",
+    "7": "USART2_TX",
+    "8": "LPUART1_TX"
+   },
+   "additional": [
+    "ADC1_IN7",
+    "COMP2_INM",
+    "RCC_LSCO",
+    "SYS_WKUP4"
+   ]
+  },
+  "PA3": {
+   "pin": "9",
+   "net": "LED_RED",
+   "connected": [
+    {
+     "ref": "R101",
+     "pin": "2",
+     "function": "",
+     "part": "0603WAF1000T5E"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH4",
+    "10": "QUADSPI_CLK",
+    "11": "LCD_SEG2",
+    "13": "SAI1_MCLK_A",
+    "14": "TIM15_CH2",
+    "15": "EVENTOUT",
+    "7": "USART2_RX",
+    "8": "LPUART1_RX"
+   },
+   "additional": [
+    "ADC1_IN8",
+    "COMP2_INP",
+    "OPAMP1_VOUT"
+   ]
+  },
+  "PA4": {
+   "pin": "10",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "13": "SAI1_FS_B",
+    "14": "LPTIM2_OUT",
+    "15": "EVENTOUT",
+    "5": "SPI1_NSS",
+    "6": "SPI3_NSS",
+    "7": "USART2_CK"
+   },
+   "additional": [
+    "ADC1_IN9",
+    "COMP1_INM",
+    "COMP2_INM",
+    "DAC1_OUT1"
+   ]
+  },
+  "PA5": {
+   "pin": "11",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM2_CH1",
+    "14": "LPTIM2_ETR",
+    "15": "EVENTOUT",
+    "2": "TIM2_ETR",
+    "5": "SPI1_SCK"
+   },
+   "additional": [
+    "ADC1_IN10",
+    "COMP1_INM",
+    "COMP2_INM",
+    "DAC1_OUT2"
+   ]
+  },
+  "PA6": {
+   "pin": "12",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_BKIN",
+    "10": "QUADSPI_BK1_IO3",
+    "11": "LCD_SEG3",
+    "12": "TIM1_BKIN_COMP2",
+    "14": "TIM16_CH1",
+    "15": "EVENTOUT",
+    "5": "SPI1_MISO",
+    "6": "COMP1_OUT",
+    "7": "USART3_CTS",
+    "8": "LPUART1_CTS"
+   },
+   "additional": [
+    "ADC1_IN11"
+   ]
+  },
+  "PA7": {
+   "pin": "13",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH1N",
+    "10": "QUADSPI_BK1_IO2",
+    "11": "LCD_SEG4",
+    "12": "COMP2_OUT",
+    "15": "EVENTOUT",
+    "4": "I2C3_SCL",
+    "5": "SPI1_MOSI"
+   },
+   "additional": [
+    "ADC1_IN12"
+   ]
+  },
+  "PA8": {
+   "pin": "18",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "0": "RCC_MCO",
+    "1": "TIM1_CH1",
+    "11": "LCD_COM0",
+    "12": "SWPMI1_IO",
+    "13": "SAI1_SCK_A",
+    "14": "LPTIM2_OUT",
+    "15": "EVENTOUT",
+    "7": "USART1_CK"
+   },
+   "additional": []
+  },
+  "PA9": {
+   "pin": "19",
+   "net": "UART_TX",
+   "connected": [
+    {
+     "ref": "J5",
+     "pin": "2",
+     "function": "Pin_2_2",
+     "part": "Conn_01x02"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH2",
+    "11": "LCD_COM1",
+    "13": "SAI1_FS_A",
+    "14": "TIM15_BKIN",
+    "15": "EVENTOUT",
+    "4": "I2C1_SCL",
+    "7": "USART1_TX"
+   },
+   "additional": [
+    "DAC1_EXTI9"
+   ]
+  },
+  "PA10": {
+   "pin": "20",
+   "net": null,
+   "connected": [
+    {
+     "ref": "R104",
+     "pin": "1",
+     "function": "",
+     "part": "0402WGF2201TCE"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH3",
+    "10": "CRS_SYNC",
+    "11": "LCD_COM2",
+    "13": "SAI1_SD_A",
+    "15": "EVENTOUT",
+    "4": "I2C1_SDA",
+    "7": "USART1_RX"
+   },
+   "additional": []
+  },
+  "PA11": {
+   "pin": "21",
+   "net": "DM",
+   "connected": [
+    {
+     "ref": "U4",
+     "pin": "3",
+     "function": "I/O2_3",
+     "part": "USBLC6-2P6"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH4",
+    "10": "USB_DM",
+    "12": "TIM1_BKIN2_COMP1",
+    "15": "EVENTOUT",
+    "2": "TIM1_BKIN2",
+    "5": "SPI1_MISO",
+    "6": "COMP1_OUT",
+    "7": "USART1_CTS",
+    "9": "CAN1_RX"
+   },
+   "additional": [
+    "ADC1_EXTI11"
+   ]
+  },
+  "PA12": {
+   "pin": "22",
+   "net": "DP",
+   "connected": [
+    {
+     "ref": "U4",
+     "pin": "1",
+     "function": "I/O1_1",
+     "part": "USBLC6-2P6"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_ETR",
+    "10": "USB_DP",
+    "15": "EVENTOUT",
+    "5": "SPI1_MOSI",
+    "7": "USART1_RTS",
+    "9": "CAN1_TX"
+   },
+   "additional": [
+    "USART1_DE"
+   ]
+  },
+  "PA13": {
+   "pin": "23",
+   "net": "SWDIO",
+   "connected": [
+    {
+     "ref": "J102",
+     "pin": "2",
+     "function": "Pin_2_2",
+     "part": "Conn_02x05_Odd_Even"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTMS-SWDIO",
+    "1": "IR_OUT",
+    "10": "USB_NOE",
+    "12": "SWPMI1_TX",
+    "13": "SAI1_SD_B",
+    "15": "EVENTOUT"
+   },
+   "additional": []
+  },
+  "PA14": {
+   "pin": "24",
+   "net": "SCLK",
+   "connected": [
+    {
+     "ref": "J102",
+     "pin": "4",
+     "function": "Pin_4_4",
+     "part": "Conn_02x05_Odd_Even"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTCK-SWCLK",
+    "1": "LPTIM1_OUT",
+    "12": "SWPMI1_RX",
+    "13": "SAI1_FS_B",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA"
+   },
+   "additional": []
+  },
+  "PA15": {
+   "pin": "25",
+   "net": null,
+   "connected": [
+    {
+     "ref": "U8",
+     "pin": "5",
+     "function": "DIR_5",
+     "part": "SN74LVC1T45DCKR"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTDI",
+    "1": "TIM2_CH1",
+    "11": "LCD_SEG17",
+    "12": "SWPMI1_SUSPEND",
+    "15": "EVENTOUT",
+    "2": "TIM2_ETR",
+    "3": "USART2_RX",
+    "5": "SPI1_NSS",
+    "6": "SPI3_NSS",
+    "7": "USART3_RTS",
+    "9": "TSC_G3_IO1"
+   },
+   "additional": [
+    "ADC1_EXTI15"
+   ]
+  },
+  "PB0": {
+   "pin": "14",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH2N",
+    "10": "QUADSPI_BK1_IO1",
+    "11": "LCD_SEG5",
+    "12": "COMP1_OUT",
+    "13": "SAI1_EXTCLK",
+    "15": "EVENTOUT",
+    "5": "SPI1_NSS",
+    "7": "USART3_CK"
+   },
+   "additional": [
+    "ADC1_IN15"
+   ]
+  },
+  "PB1": {
+   "pin": "15",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH3N",
+    "10": "QUADSPI_BK1_IO0",
+    "11": "LCD_SEG6",
+    "14": "LPTIM2_IN1",
+    "15": "EVENTOUT",
+    "7": "USART3_RTS",
+    "8": "LPUART1_RTS"
+   },
+   "additional": [
+    "ADC1_IN16",
+    "COMP1_INM",
+    "LPUART1_DE"
+   ]
+  },
+  "PB3": {
+   "pin": "26",
+   "net": null,
+   "connected": [
+    {
+     "ref": "U7",
+     "pin": "3",
+     "function": "A_3",
+     "part": "SN74LVC1T45DCKR"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTDO-SWO",
+    "1": "TIM2_CH2",
+    "11": "LCD_SEG7",
+    "13": "SAI1_SCK_B",
+    "15": "EVENTOUT",
+    "5": "SPI1_SCK",
+    "6": "SPI3_SCK",
+    "7": "USART1_RTS"
+   },
+   "additional": [
+    "COMP2_INM",
+    "USART1_DE"
+   ]
+  },
+  "PB4": {
+   "pin": "27",
+   "net": null,
+   "connected": [
+    {
+     "ref": "R4",
+     "pin": "2",
+     "function": "",
+     "part": "0402WGF1000TCE"
+    },
+    {
+     "ref": "U8",
+     "pin": "3",
+     "function": "A_3",
+     "part": "SN74LVC1T45DCKR"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTRST",
+    "11": "LCD_SEG8",
+    "13": "SAI1_MCLK_B",
+    "15": "EVENTOUT",
+    "4": "I2C3_SDA",
+    "5": "SPI1_MISO",
+    "6": "SPI3_MISO",
+    "7": "USART1_CTS",
+    "9": "TSC_G2_IO1"
+   },
+   "additional": [
+    "COMP2_INP"
+   ]
+  },
+  "PB5": {
+   "pin": "28",
+   "net": null,
+   "connected": [
+    {
+     "ref": "R4",
+     "pin": "1",
+     "function": "",
+     "part": "0402WGF1000TCE"
+    }
+   ],
+   "alternate": {
+    "1": "LPTIM1_IN1",
+    "11": "LCD_SEG9",
+    "12": "COMP2_OUT",
+    "13": "SAI1_SD_B",
+    "14": "TIM16_BKIN",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA",
+    "5": "SPI1_MOSI",
+    "6": "SPI3_MOSI",
+    "7": "USART1_CK",
+    "9": "TSC_G2_IO2"
+   },
+   "additional": []
+  },
+  "PB6": {
+   "pin": "29",
+   "net": "en1.8v",
+   "connected": [
+    {
+     "ref": "J3",
+     "pin": "1",
+     "function": "Pin_1_1",
+     "part": "Conn_01x01"
+    },
+    {
+     "ref": "U3",
+     "pin": "3",
+     "function": "EN_3",
+     "part": "AP2112K-1.8TRG1(MS)"
+    }
+   ],
+   "alternate": {
+    "1": "LPTIM1_ETR",
+    "13": "SAI1_FS_B",
+    "14": "TIM16_CH1N",
+    "15": "EVENTOUT",
+    "4": "I2C1_SCL",
+    "7": "USART1_TX",
+    "9": "TSC_G2_IO3"
+   },
+   "additional": [
+    "COMP2_INP"
+   ]
+  },
+  "PB7": {
+   "pin": "30",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "LPTIM1_IN2",
+    "11": "LCD_SEG21",
+    "15": "EVENTOUT",
+    "4": "I2C1_SDA",
+    "7": "USART1_RX",
+    "9": "TSC_G2_IO4"
+   },
+   "additional": [
+    "COMP2_INM",
+    "SYS_PVD_IN"
+   ]
+  },
+  "PC14": {
+   "pin": "2",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": [
+    "RCC_OSC32_IN"
+   ]
+  },
+  "PC15": {
+   "pin": "3",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": [
+    "ADC1_EXTI15",
+    "RCC_OSC32_OUT"
+   ]
+  },
+  "PH3": {
+   "pin": "31",
+   "net": "boot0",
+   "connected": [
+    {
+     "ref": "R105",
+     "pin": "2",
+     "function": "",
+     "part": "0402WGF1202TCE"
+    },
+    {
+     "ref": "U105",
+     "pin": "1",
+     "function": "A_1",
+     "part": "TS-1187A-C-E-B"
+    }
+   ],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": []
+  }
+ },
+ "devices": [
+  {
+   "ref": "C1",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "C10",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "C102",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C103",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C104",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "C109",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C110",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C111",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C2",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C3",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C4",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "C5",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "C6",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C7",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C8",
+   "value": "0.1uF",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C9",
+   "value": "1uF",
+   "mpn": "CL05A105KA5NQNC",
+   "manufacturer": "Samsung Electro-Mechanics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/CL05A105KA5NQNC.pdf"
+   ]
+  },
+  {
+   "ref": "D101",
+   "value": "LED-RED",
+   "mpn": "NCD0805R1",
+   "manufacturer": "Foshan NationStar Optoelectronics",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "D102",
+   "value": "LED-GREEN",
+   "mpn": "KT-0805G",
+   "manufacturer": "Hubei KENTO Elec",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "J104",
+   "value": "USB_B_Mini",
+   "mpn": "MINI 5PTP",
+   "manufacturer": "SHOU HAN",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R1",
+   "value": "33K",
+   "mpn": "0402WGF3302TCE",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R101",
+   "value": "220",
+   "mpn": "0603WAF1000T5E",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R102",
+   "value": "220",
+   "mpn": "0603WAF1000T5E",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R104",
+   "value": "2.2K",
+   "mpn": "0402WGF2201TCE",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R105",
+   "value": "12K",
+   "mpn": "0402WGF1202TCE",
+   "manufacturer": "Uniroyal Elec",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R106",
+   "value": "100",
+   "mpn": "0402WGF1000TCE",
+   "manufacturer": "Uniroyal Elec",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R107",
+   "value": "2.2K",
+   "mpn": "0402WGF2201TCE",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R2",
+   "value": "10K",
+   "mpn": "0402WGF1002TCE",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R3",
+   "value": "10K",
+   "mpn": "0402WGF1002TCE",
+   "manufacturer": "Uniroyal Elec.",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R4",
+   "value": "100",
+   "mpn": "0402WGF1000TCE",
+   "manufacturer": "Uniroyal Elec",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "R5",
+   "value": "1M",
+   "mpn": "0402WGF1004TCE",
+   "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "SW1",
+   "value": "SW_SPDT",
+   "mpn": "CJS-1200B2",
+   "manufacturer": "NIDEC",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "SW2",
+   "value": "SW_SPDT",
+   "mpn": "CJS-1200B2",
+   "manufacturer": "NIDEC",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "U1",
+   "value": "XC6206P332MR",
+   "mpn": "XC6206P332MR",
+   "manufacturer": "Torex",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/xc6206.pdf"
+   ]
+  },
+  {
+   "ref": "U105",
+   "value": "Tactile Switch",
+   "mpn": "TS-1187A-C-E-B",
+   "manufacturer": "XKB Enterprise",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "U2",
+   "value": "XC6808ANC28R-G",
+   "mpn": "XC6808ANC28R-G",
+   "manufacturer": "Torex",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/C3682502.pdf"
+   ]
+  },
+  {
+   "ref": "U3",
+   "value": "AP2112K-1.8",
+   "mpn": "AP2112K-1.8TRG1(MS)",
+   "manufacturer": "MSKSEMI",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/AP2112.pdf",
+    "BoardDesigns/libraries/datasheets/C22365428.pdf"
+   ]
+  },
+  {
+   "ref": "U4",
+   "value": "USBLC6-2P6",
+   "mpn": "USBLC6-2P6",
+   "manufacturer": "TECH PUBLIC",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/C15999.pdf"
+   ]
+  },
+  {
+   "ref": "U5",
+   "value": "STM32L432KBU6",
+   "mpn": "STM32L432KBU6",
+   "manufacturer": "STMicroelectronics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/DS_stm32l432kc.pdf",
+    "BoardDesigns/libraries/datasheets/stm32l432kc.pdf"
+   ]
+  },
+  {
+   "ref": "U6",
+   "value": "TLV9001IDCKR",
+   "mpn": "TLV9001IDCKR",
+   "manufacturer": "",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/tlv9001.pdf"
+   ]
+  },
+  {
+   "ref": "U7",
+   "value": "SN74LVC1T45DCK",
+   "mpn": "SN74LVC1T45DCKR",
+   "manufacturer": "TI",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/sn74lvc1t45.pdf"
+   ]
+  },
+  {
+   "ref": "U8",
+   "value": "SN74LVC1T45DCK",
+   "mpn": "SN74LVC1T45DCKR",
+   "manufacturer": "TI",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/sn74lvc1t45.pdf"
+   ]
+  }
+ ],
+ "stamp": {
+  "BoardDesigns/Bases/tagbase-lipo-v1/tagbase-lipo-v1.kicad_sch": "ee8ceafaac6d1132190ed1d0990a085f805d6427d20af1886ea758b36e96080b",
+  "BoardDesigns/kicad-helpers/af_tables/stm32l432.json": "e478ddeb3421e0486500d261b5ac73a008cc474fb803dabd6d3ee55732be2536",
+  "BoardDesigns/libraries/datasheets/index.toml": "90342337e05c48a483352d6c99e1dfcdcb749a545e186bf6d978181e14ec6e5a"
+ }
+}

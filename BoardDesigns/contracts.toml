@@ -1,0 +1,70 @@
+# The designs whose firmware board files are checked against the schematic.
+#
+# kicad-helpers/board_contract.py writes each one's contract to
+# docs/src/data/contracts/<key>.json, published with the hardware site; the
+# firmware's board directories name the contract they follow in their
+# hardware.json. After changing a design's schematic, regenerate its contract:
+#
+#   python3 BoardDesigns/kicad-helpers/board_contract.py KEY
+#
+# CI fails while a contract is older than its schematic.
+#
+# Fields:
+#   name       the design's name
+#   schematic  its root schematic, relative to BoardDesigns/
+#   mcu        optional: the processor's reference, when the design has more
+#              than one STM32 (a base's programmer and its target, say); the
+#              contract describes the one the firmware runs on
+#   af_table   optional: the af_tables/ file to use, when the part number does
+#              not name the package (the F042's packages differ in pin positions)
+
+# Tags
+
+[BitTagv7]
+name = "BitTagv7"
+schematic = "Tags/BitTagv7/BitTagv7.kicad_sch"
+
+[BitTagNG]
+name = "BitTagNG"
+schematic = "Tags/BitTagNG/BitTagNG.kicad_sch"
+
+[BitPresTag]
+name = "BitPresTag"
+schematic = "Tags/BitPresTag/BitPresTag.kicad_sch"
+
+[PresTag-v6]
+name = "PresTag-v6"
+schematic = "Tags/PresTag-v6/PresTag-v6.kicad_sch"
+
+[CompassTag]
+name = "CompassTag"
+schematic = "Tags/CompassTag/CompassTag.kicad_sch"
+
+[UIUCTag]
+name = "UIUC Tag"
+schematic = "Tags/UIUCTag/UIUCTag.kicad_sch"
+
+[imutag]
+name = "IMUTag (STM32L432)"
+schematic = "Tags/imutag/imutag.kicad_sch"
+
+[imutag-smps]
+name = "imutag-smps"
+schematic = "Tags/imutag-smps/imutag-smps.kicad_sch"
+
+# Bases: the processor the base firmware runs on
+
+[tagbase-v7]
+name = "Tag base v7"
+schematic = "Bases/tagbase-v7/tagbase-v7.kicad_sch"
+af_table = "stm32f042g6u"
+
+[tagbase-lipo-v1]
+name = "Tag base LiPo v1"
+schematic = "Bases/tagbase-lipo-v1/tagbase-lipo-v1.kicad_sch"
+
+[tag-breakout-l432v1]
+name = "Tag breakout L432 v1"
+schematic = "Bases/tag-breakout-l432v1/tag-breakout-l432v1.kicad_sch"
+mcu = "U101"
+af_table = "stm32f042k6t"

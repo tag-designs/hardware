@@ -1,0 +1,966 @@
+{
+ "schema": 1,
+ "board": "BitTagNG",
+ "name": "BitTagNG",
+ "schematic": "BoardDesigns/Tags/BitTagNG/BitTagNG.kicad_sch",
+ "repository": "https://github.com/tag-designs/hardware/blob/main/",
+ "mcu": {
+  "ref": "U302",
+  "part": "STM32L432KCU6",
+  "af_table": "BoardDesigns/kicad-helpers/af_tables/stm32l432.json"
+ },
+ "mcu_others": [],
+ "pins": {
+  "PA0": {
+   "pin": "6",
+   "net": "WKUP4",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "5",
+     "function": "INT1_5",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH1",
+    "12": "COMP1_OUT",
+    "13": "SAI1_EXTCLK",
+    "14": "TIM2_ETR",
+    "15": "EVENTOUT",
+    "7": "USART2_CTS"
+   },
+   "additional": [
+    "ADC1_IN5",
+    "COMP1_INM",
+    "OPAMP1_VINP",
+    "RCC_CK_IN",
+    "RTC_TAMP2",
+    "SYS_WKUP1"
+   ]
+  },
+  "PA1": {
+   "pin": "7",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM2_CH2",
+    "11": "LCD_SEG0",
+    "14": "TIM15_CH1N",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA",
+    "5": "SPI1_SCK",
+    "7": "USART2_RTS"
+   },
+   "additional": [
+    "ADC1_IN6",
+    "COMP1_INP",
+    "OPAMP1_VINM",
+    "USART2_DE"
+   ]
+  },
+  "PA2": {
+   "pin": "8",
+   "net": "WKUP4",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "5",
+     "function": "INT1_5",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH3",
+    "10": "QUADSPI_BK1_NCS",
+    "11": "LCD_SEG1",
+    "12": "COMP2_OUT",
+    "14": "TIM15_CH1",
+    "15": "EVENTOUT",
+    "7": "USART2_TX",
+    "8": "LPUART1_TX"
+   },
+   "additional": [
+    "ADC1_IN7",
+    "COMP2_INM",
+    "RCC_LSCO",
+    "SYS_WKUP4"
+   ]
+  },
+  "PA3": {
+   "pin": "9",
+   "net": "GND",
+   "connected": [
+    {
+     "ref": "C1",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C2",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C3",
+     "pin": "2",
+     "function": "",
+     "part": "GRM033R61E224ME01D"
+    },
+    {
+     "ref": "C4",
+     "pin": "2",
+     "function": "",
+     "part": "04026D226MAT2A"
+    },
+    {
+     "ref": "C404",
+     "pin": "2",
+     "function": "",
+     "part": "04026D226MAT2A"
+    },
+    {
+     "ref": "C5",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C501",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C502",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C503",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C6",
+     "pin": "2",
+     "function": "",
+     "part": "06036D476MAT2A"
+    },
+    {
+     "ref": "J201",
+     "pin": "6",
+     "function": "Pin_6_6",
+     "part": "CONN_02X04"
+    },
+    {
+     "ref": "J401",
+     "pin": "2",
+     "function": "Pin_2_2",
+     "part": "CONN_01X02"
+    },
+    {
+     "ref": "Q501",
+     "pin": "2",
+     "function": "E_2",
+     "part": "BC847AMB,315"
+    },
+    {
+     "ref": "R1",
+     "pin": "2",
+     "function": "",
+     "part": "RC0201FR-0710KL"
+    },
+    {
+     "ref": "U1",
+     "pin": "C3",
+     "function": "GND_C3",
+     "part": "AT25FF321A-UUN-T"
+    },
+    {
+     "ref": "U2",
+     "pin": "11",
+     "function": "GND_11",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U2",
+     "pin": "7",
+     "function": "GND_7",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U2",
+     "pin": "8",
+     "function": "ADC_IN_8",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U501",
+     "pin": "5",
+     "function": "GND_5",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    },
+    {
+     "ref": "U501",
+     "pin": "8",
+     "function": "EVI_8",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH4",
+    "10": "QUADSPI_CLK",
+    "11": "LCD_SEG2",
+    "13": "SAI1_MCLK_A",
+    "14": "TIM15_CH2",
+    "15": "EVENTOUT",
+    "7": "USART2_RX",
+    "8": "LPUART1_RX"
+   },
+   "additional": [
+    "ADC1_IN8",
+    "COMP2_INP",
+    "OPAMP1_VOUT"
+   ]
+  },
+  "PA4": {
+   "pin": "10",
+   "net": "ACCEL_CS",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "4",
+     "function": "~{CS}_4",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "13": "SAI1_FS_B",
+    "14": "LPTIM2_OUT",
+    "15": "EVENTOUT",
+    "5": "SPI1_NSS",
+    "6": "SPI3_NSS",
+    "7": "USART2_CK"
+   },
+   "additional": [
+    "ADC1_IN9",
+    "COMP1_INM",
+    "COMP2_INM",
+    "DAC1_OUT1"
+   ]
+  },
+  "PA5": {
+   "pin": "11",
+   "net": "ACCEL_SCK",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "1",
+     "function": "SCLK_1",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "1": "TIM2_CH1",
+    "14": "LPTIM2_ETR",
+    "15": "EVENTOUT",
+    "2": "TIM2_ETR",
+    "5": "SPI1_SCK"
+   },
+   "additional": [
+    "ADC1_IN10",
+    "COMP1_INM",
+    "COMP2_INM",
+    "DAC1_OUT2"
+   ]
+  },
+  "PA6": {
+   "pin": "12",
+   "net": "ACCEL_MISO",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "3",
+     "function": "MISO_3",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_BKIN",
+    "10": "QUADSPI_BK1_IO3",
+    "11": "LCD_SEG3",
+    "12": "TIM1_BKIN_COMP2",
+    "14": "TIM16_CH1",
+    "15": "EVENTOUT",
+    "5": "SPI1_MISO",
+    "6": "COMP1_OUT",
+    "7": "USART3_CTS",
+    "8": "LPUART1_CTS"
+   },
+   "additional": [
+    "ADC1_IN11"
+   ]
+  },
+  "PA7": {
+   "pin": "13",
+   "net": "ACCEL_MOSI",
+   "connected": [
+    {
+     "ref": "U2",
+     "pin": "2",
+     "function": "MOSI_2",
+     "part": "ADXL367BCCZ-RL7"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH1N",
+    "10": "QUADSPI_BK1_IO2",
+    "11": "LCD_SEG4",
+    "12": "COMP2_OUT",
+    "15": "EVENTOUT",
+    "4": "I2C3_SCL",
+    "5": "SPI1_MOSI"
+   },
+   "additional": [
+    "ADC1_IN12"
+   ]
+  },
+  "PA8": {
+   "pin": "18",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "0": "RCC_MCO",
+    "1": "TIM1_CH1",
+    "11": "LCD_COM0",
+    "12": "SWPMI1_IO",
+    "13": "SAI1_SCK_A",
+    "14": "LPTIM2_OUT",
+    "15": "EVENTOUT",
+    "7": "USART1_CK"
+   },
+   "additional": []
+  },
+  "PA9": {
+   "pin": "19",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH2",
+    "11": "LCD_COM1",
+    "13": "SAI1_FS_A",
+    "14": "TIM15_BKIN",
+    "15": "EVENTOUT",
+    "4": "I2C1_SCL",
+    "7": "USART1_TX"
+   },
+   "additional": [
+    "DAC1_EXTI9"
+   ]
+  },
+  "PA10": {
+   "pin": "20",
+   "net": "AT25_nCS",
+   "connected": [
+    {
+     "ref": "U1",
+     "pin": "B4",
+     "function": "nCS_B4",
+     "part": "AT25FF321A-UUN-T"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH3",
+    "10": "CRS_SYNC",
+    "11": "LCD_COM2",
+    "13": "SAI1_SD_A",
+    "15": "EVENTOUT",
+    "4": "I2C1_SDA",
+    "7": "USART1_RX"
+   },
+   "additional": []
+  },
+  "PA11": {
+   "pin": "21",
+   "net": "AT25_MISO",
+   "connected": [
+    {
+     "ref": "U1",
+     "pin": "D4",
+     "function": "SO_D4",
+     "part": "AT25FF321A-UUN-T"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_CH4",
+    "10": "USB_DM",
+    "12": "TIM1_BKIN2_COMP1",
+    "15": "EVENTOUT",
+    "2": "TIM1_BKIN2",
+    "5": "SPI1_MISO",
+    "6": "COMP1_OUT",
+    "7": "USART1_CTS",
+    "9": "CAN1_RX"
+   },
+   "additional": [
+    "ADC1_EXTI11"
+   ]
+  },
+  "PA12": {
+   "pin": "22",
+   "net": "AT25_MOSI",
+   "connected": [
+    {
+     "ref": "U1",
+     "pin": "E3",
+     "function": "SI_E3",
+     "part": "AT25FF321A-UUN-T"
+    }
+   ],
+   "alternate": {
+    "1": "TIM1_ETR",
+    "10": "USB_DP",
+    "15": "EVENTOUT",
+    "5": "SPI1_MOSI",
+    "7": "USART1_RTS",
+    "9": "CAN1_TX"
+   },
+   "additional": [
+    "USART1_DE"
+   ]
+  },
+  "PA13": {
+   "pin": "23",
+   "net": "SWDIO",
+   "connected": [
+    {
+     "ref": "J201",
+     "pin": "3",
+     "function": "Pin_3_3",
+     "part": "CONN_02X04"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTMS-SWDIO",
+    "1": "IR_OUT",
+    "10": "USB_NOE",
+    "12": "SWPMI1_TX",
+    "13": "SAI1_SD_B",
+    "15": "EVENTOUT"
+   },
+   "additional": []
+  },
+  "PA14": {
+   "pin": "24",
+   "net": "SWCLK",
+   "connected": [
+    {
+     "ref": "J201",
+     "pin": "4",
+     "function": "Pin_4_4",
+     "part": "CONN_02X04"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTCK-SWCLK",
+    "1": "LPTIM1_OUT",
+    "12": "SWPMI1_RX",
+    "13": "SAI1_FS_B",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA"
+   },
+   "additional": []
+  },
+  "PA15": {
+   "pin": "25",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "0": "SYS_JTDI",
+    "1": "TIM2_CH1",
+    "11": "LCD_SEG17",
+    "12": "SWPMI1_SUSPEND",
+    "15": "EVENTOUT",
+    "2": "TIM2_ETR",
+    "3": "USART2_RX",
+    "5": "SPI1_NSS",
+    "6": "SPI3_NSS",
+    "7": "USART3_RTS",
+    "9": "TSC_G3_IO1"
+   },
+   "additional": [
+    "ADC1_EXTI15"
+   ]
+  },
+  "PB0": {
+   "pin": "14",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH2N",
+    "10": "QUADSPI_BK1_IO1",
+    "11": "LCD_SEG5",
+    "12": "COMP1_OUT",
+    "13": "SAI1_EXTCLK",
+    "15": "EVENTOUT",
+    "5": "SPI1_NSS",
+    "7": "USART3_CK"
+   },
+   "additional": [
+    "ADC1_IN15"
+   ]
+  },
+  "PB1": {
+   "pin": "15",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "TIM1_CH3N",
+    "10": "QUADSPI_BK1_IO0",
+    "11": "LCD_SEG6",
+    "14": "LPTIM2_IN1",
+    "15": "EVENTOUT",
+    "7": "USART3_RTS",
+    "8": "LPUART1_RTS"
+   },
+   "additional": [
+    "ADC1_IN16",
+    "COMP1_INM",
+    "LPUART1_DE"
+   ]
+  },
+  "PB3": {
+   "pin": "26",
+   "net": "AT25_SCK",
+   "connected": [
+    {
+     "ref": "U1",
+     "pin": "F2",
+     "function": "SCK_F2",
+     "part": "AT25FF321A-UUN-T"
+    }
+   ],
+   "alternate": {
+    "0": "SYS_JTDO-SWO",
+    "1": "TIM2_CH2",
+    "11": "LCD_SEG7",
+    "13": "SAI1_SCK_B",
+    "15": "EVENTOUT",
+    "5": "SPI1_SCK",
+    "6": "SPI3_SCK",
+    "7": "USART1_RTS"
+   },
+   "additional": [
+    "COMP2_INM",
+    "USART1_DE"
+   ]
+  },
+  "PB4": {
+   "pin": "27",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "0": "SYS_JTRST",
+    "11": "LCD_SEG8",
+    "13": "SAI1_MCLK_B",
+    "15": "EVENTOUT",
+    "4": "I2C3_SDA",
+    "5": "SPI1_MISO",
+    "6": "SPI3_MISO",
+    "7": "USART1_CTS",
+    "9": "TSC_G2_IO1"
+   },
+   "additional": [
+    "COMP2_INP"
+   ]
+  },
+  "PB5": {
+   "pin": "28",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "1": "LPTIM1_IN1",
+    "11": "LCD_SEG9",
+    "12": "COMP2_OUT",
+    "13": "SAI1_SD_B",
+    "14": "TIM16_BKIN",
+    "15": "EVENTOUT",
+    "4": "I2C1_SMBA",
+    "5": "SPI1_MOSI",
+    "6": "SPI3_MOSI",
+    "7": "USART1_CK",
+    "9": "TSC_G2_IO2"
+   },
+   "additional": []
+  },
+  "PB6": {
+   "pin": "29",
+   "net": "SDA",
+   "connected": [
+    {
+     "ref": "U501",
+     "pin": "4",
+     "function": "SDA_4",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    }
+   ],
+   "alternate": {
+    "1": "LPTIM1_ETR",
+    "13": "SAI1_FS_B",
+    "14": "TIM16_CH1N",
+    "15": "EVENTOUT",
+    "4": "I2C1_SCL",
+    "7": "USART1_TX",
+    "9": "TSC_G2_IO3"
+   },
+   "additional": [
+    "COMP2_INP"
+   ]
+  },
+  "PB7": {
+   "pin": "30",
+   "net": "SCL",
+   "connected": [
+    {
+     "ref": "U501",
+     "pin": "3",
+     "function": "SCL_3",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    }
+   ],
+   "alternate": {
+    "1": "LPTIM1_IN2",
+    "11": "LCD_SEG21",
+    "15": "EVENTOUT",
+    "4": "I2C1_SDA",
+    "7": "USART1_RX",
+    "9": "TSC_G2_IO4"
+   },
+   "additional": [
+    "COMP2_INM",
+    "SYS_PVD_IN"
+   ]
+  },
+  "PC14": {
+   "pin": "2",
+   "net": "clkout",
+   "connected": [
+    {
+     "ref": "U501",
+     "pin": "1",
+     "function": "CLKOUT_1",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    }
+   ],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": [
+    "RCC_OSC32_IN"
+   ]
+  },
+  "PC15": {
+   "pin": "3",
+   "net": null,
+   "connected": [],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": [
+    "ADC1_EXTI15",
+    "RCC_OSC32_OUT"
+   ]
+  },
+  "PH3": {
+   "pin": "31",
+   "net": "GND",
+   "connected": [
+    {
+     "ref": "C1",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C2",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C3",
+     "pin": "2",
+     "function": "",
+     "part": "GRM033R61E224ME01D"
+    },
+    {
+     "ref": "C4",
+     "pin": "2",
+     "function": "",
+     "part": "04026D226MAT2A"
+    },
+    {
+     "ref": "C404",
+     "pin": "2",
+     "function": "",
+     "part": "04026D226MAT2A"
+    },
+    {
+     "ref": "C5",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C501",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C502",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C503",
+     "pin": "2",
+     "function": "",
+     "part": "C181047"
+    },
+    {
+     "ref": "C6",
+     "pin": "2",
+     "function": "",
+     "part": "06036D476MAT2A"
+    },
+    {
+     "ref": "J201",
+     "pin": "6",
+     "function": "Pin_6_6",
+     "part": "CONN_02X04"
+    },
+    {
+     "ref": "J401",
+     "pin": "2",
+     "function": "Pin_2_2",
+     "part": "CONN_01X02"
+    },
+    {
+     "ref": "Q501",
+     "pin": "2",
+     "function": "E_2",
+     "part": "BC847AMB,315"
+    },
+    {
+     "ref": "R1",
+     "pin": "2",
+     "function": "",
+     "part": "RC0201FR-0710KL"
+    },
+    {
+     "ref": "U1",
+     "pin": "C3",
+     "function": "GND_C3",
+     "part": "AT25FF321A-UUN-T"
+    },
+    {
+     "ref": "U2",
+     "pin": "11",
+     "function": "GND_11",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U2",
+     "pin": "7",
+     "function": "GND_7",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U2",
+     "pin": "8",
+     "function": "ADC_IN_8",
+     "part": "ADXL367BCCZ-RL7"
+    },
+    {
+     "ref": "U501",
+     "pin": "5",
+     "function": "GND_5",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    },
+    {
+     "ref": "U501",
+     "pin": "8",
+     "function": "EVI_8",
+     "part": "RV-3028-C7 32.768KHZ 1PPM-TA-QA"
+    }
+   ],
+   "alternate": {
+    "15": "EVENTOUT"
+   },
+   "additional": []
+  }
+ },
+ "devices": [
+  {
+   "ref": "C1",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C2",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C3",
+   "value": "0.22uf",
+   "mpn": "GRM033R61E224ME01D",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C4",
+   "value": "22uf",
+   "mpn": "04026D226MAT2A",
+   "manufacturer": "AVX",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C404",
+   "value": "22uf",
+   "mpn": "04026D226MAT2A",
+   "manufacturer": "AVX",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C5",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C501",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C502",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C503",
+   "value": "0.1uf",
+   "mpn": "C181047",
+   "manufacturer": "Murata",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "C6",
+   "value": "47uf",
+   "mpn": "06036D476MAT2A",
+   "manufacturer": "KYOCERA AVX",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "D401",
+   "value": "D",
+   "mpn": "CDBQC0130L-HF",
+   "manufacturer": "COMCHIP",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/QW-G1113 CDBQC0130L-HF RevE.pdf"
+   ]
+  },
+  {
+   "ref": "Q501",
+   "value": "Q_NPN_BEC",
+   "mpn": "BC847AMB,315",
+   "manufacturer": "Nexperia",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/BC847XMB_SER.pdf"
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "10k",
+   "mpn": "RC0201FR-0710KL",
+   "manufacturer": "Yaego",
+   "fitted": true,
+   "datasheets": []
+  },
+  {
+   "ref": "U1",
+   "value": "at25ex321D-UUN",
+   "mpn": "AT25FF321A-UUN-T",
+   "manufacturer": "adesto",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/REN_DS-AT25FF321A-181R_DST_20241219.pdf"
+   ]
+  },
+  {
+   "ref": "U2",
+   "value": "adxl367",
+   "mpn": "ADXL367BCCZ-RL7",
+   "manufacturer": "Analog Devices",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/adxl367.pdf"
+   ]
+  },
+  {
+   "ref": "U302",
+   "value": "stm32l431kc",
+   "mpn": "STM32L432KCU6",
+   "manufacturer": "STMicroelectronics",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/DS_stm32l432kc.pdf",
+    "BoardDesigns/libraries/datasheets/stm32l432kc.pdf"
+   ]
+  },
+  {
+   "ref": "U501",
+   "value": "RV-3028-C7",
+   "mpn": "RV-3028-C7 32.768KHZ 1PPM-TA-QA",
+   "manufacturer": "Micro Crystal",
+   "fitted": true,
+   "datasheets": [
+    "BoardDesigns/libraries/datasheets/RV-3028-C7_App-Manual.pdf"
+   ]
+  }
+ ],
+ "stamp": {
+  "BoardDesigns/Tags/BitTagNG/BitTagNG.kicad_sch": "46c00f57126dab737d71827c489f252056b45d9168e584db7622ceb3a7b22547",
+  "BoardDesigns/kicad-helpers/af_tables/stm32l432.json": "e478ddeb3421e0486500d261b5ac73a008cc474fb803dabd6d3ee55732be2536",
+  "BoardDesigns/libraries/datasheets/index.toml": "90342337e05c48a483352d6c99e1dfcdcb749a545e186bf6d978181e14ec6e5a"
+ }
+}

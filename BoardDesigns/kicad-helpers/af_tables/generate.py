@@ -8,6 +8,7 @@ column after any cell that wraps to a second line.
 
     python3 generate.py STM32U375KGUx          # writes stm32u375.json
     python3 generate.py STM32L432KCUx --stdout
+    python3 generate.py STM32F042G6Ux --name stm32f042g6u   # one package of a family
 
 Two files are read per part:
   mcu/<part>.xml          pin positions and the signals each pin can carry
@@ -123,6 +124,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('part', help='e.g. STM32U375KGUx')
     ap.add_argument('--stdout', action='store_true')
+    ap.add_argument('--name', help='output file stem, for a family whose packages '
+                    'differ in pin positions (e.g. stm32f042k6t); default the family')
     a = ap.parse_args()
 
     table = build(a.part)
@@ -130,7 +133,7 @@ if __name__ == '__main__':
         json.dump(table, sys.stdout, indent=1, sort_keys=True)
         print()
     else:
-        fam = re.match(r'(stm32[a-z]\d{3})', a.part.lower()).group(1)
+        fam = a.name or re.match(r'(stm32[a-z]\d{3})', a.part.lower()).group(1)
         out = os.path.join(HERE, fam + '.json')
         with open(out, 'w') as fh:
             json.dump(table, fh, indent=1, sort_keys=True)

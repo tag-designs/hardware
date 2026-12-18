@@ -1,0 +1,266 @@
+{
+ "_generated_by": "af_tables/generate.py \u2014 do not hand-edit; regenerate instead",
+ "_matched_xml": "STM32F042K(4-6)Tx",
+ "_part": "STM32F042K6Tx",
+ "_source": "STM32_open_pin_data (STM32CubeMX-DB), mcu/STM32F042K6Tx.xml + mcu/IP/GPIO-STM32F042_gpio_v1_0_Modes.xml",
+ "additional": {
+  "PA0": [
+   "ADC_IN0",
+   "RTC_TAMP2",
+   "SYS_WKUP1",
+   "TIM2_CH1"
+  ],
+  "PA1": [
+   "ADC_IN1",
+   "USART2_DE"
+  ],
+  "PA11": [
+   "USB_DM"
+  ],
+  "PA12": [
+   "USART1_DE",
+   "USB_DP"
+  ],
+  "PA15": [
+   "I2S1_WS",
+   "TIM2_CH1"
+  ],
+  "PA2": [
+   "ADC_IN2",
+   "SYS_WKUP4"
+  ],
+  "PA3": [
+   "ADC_IN3"
+  ],
+  "PA4": [
+   "ADC_IN4",
+   "I2S1_WS"
+  ],
+  "PA5": [
+   "ADC_IN5",
+   "I2S1_CK",
+   "TIM2_CH1"
+  ],
+  "PA6": [
+   "ADC_IN6",
+   "I2S1_MCK"
+  ],
+  "PA7": [
+   "ADC_IN7",
+   "I2S1_SD"
+  ],
+  "PB0": [
+   "ADC_IN8"
+  ],
+  "PB1": [
+   "ADC_IN9"
+  ],
+  "PB3": [
+   "I2S1_CK"
+  ],
+  "PB4": [
+   "I2S1_MCK"
+  ],
+  "PB5": [
+   "I2S1_SD",
+   "SYS_WKUP6"
+  ],
+  "PF0": [
+   "RCC_OSC_IN"
+  ],
+  "PF1": [
+   "RCC_OSC_OUT"
+  ]
+ },
+ "af": {
+  "PA0": {
+   "1": "USART2_CTS",
+   "2": "TIM2_ETR",
+   "3": "TSC_G1_IO1"
+  },
+  "PA1": {
+   "0": "EVENTOUT",
+   "1": "USART2_RTS",
+   "2": "TIM2_CH2",
+   "3": "TSC_G1_IO2"
+  },
+  "PA10": {
+   "0": "TIM17_BKIN",
+   "1": "USART1_RX",
+   "2": "TIM1_CH3",
+   "3": "TSC_G4_IO2",
+   "4": "I2C1_SDA"
+  },
+  "PA11": {
+   "0": "EVENTOUT",
+   "1": "USART1_CTS",
+   "2": "TIM1_CH4",
+   "3": "TSC_G4_IO3",
+   "4": "CAN_RX",
+   "5": "I2C1_SCL"
+  },
+  "PA12": {
+   "0": "EVENTOUT",
+   "1": "USART1_RTS",
+   "2": "TIM1_ETR",
+   "3": "TSC_G4_IO4",
+   "4": "CAN_TX",
+   "5": "I2C1_SDA"
+  },
+  "PA13": {
+   "0": "SYS_SWDIO",
+   "1": "IR_OUT",
+   "2": "USB_NOE"
+  },
+  "PA14": {
+   "0": "SYS_SWCLK",
+   "1": "USART2_TX"
+  },
+  "PA15": {
+   "0": "SPI1_NSS",
+   "1": "USART2_RX",
+   "2": "TIM2_ETR",
+   "3": "EVENTOUT",
+   "5": "USB_NOE"
+  },
+  "PA2": {
+   "1": "USART2_TX",
+   "2": "TIM2_CH3",
+   "3": "TSC_G1_IO3"
+  },
+  "PA3": {
+   "1": "USART2_RX",
+   "2": "TIM2_CH4",
+   "3": "TSC_G1_IO4"
+  },
+  "PA4": {
+   "0": "SPI1_NSS",
+   "1": "USART2_CK",
+   "2": "USB_NOE",
+   "3": "TSC_G2_IO1",
+   "4": "TIM14_CH1"
+  },
+  "PA5": {
+   "0": "SPI1_SCK",
+   "1": "CEC",
+   "2": "TIM2_ETR",
+   "3": "TSC_G2_IO2"
+  },
+  "PA6": {
+   "0": "SPI1_MISO",
+   "1": "TIM3_CH1",
+   "2": "TIM1_BKIN",
+   "3": "TSC_G2_IO3",
+   "5": "TIM16_CH1",
+   "6": "EVENTOUT"
+  },
+  "PA7": {
+   "0": "SPI1_MOSI",
+   "1": "TIM3_CH2",
+   "2": "TIM1_CH1N",
+   "3": "TSC_G2_IO4",
+   "4": "TIM14_CH1",
+   "5": "TIM17_CH1",
+   "6": "EVENTOUT"
+  },
+  "PA8": {
+   "0": "RCC_MCO",
+   "1": "USART1_CK",
+   "2": "TIM1_CH1",
+   "3": "EVENTOUT",
+   "4": "CRS_SYNC"
+  },
+  "PA9": {
+   "1": "USART1_TX",
+   "2": "TIM1_CH2",
+   "3": "TSC_G4_IO1",
+   "4": "I2C1_SCL",
+   "5": "RCC_MCO"
+  },
+  "PB0": {
+   "0": "EVENTOUT",
+   "1": "TIM3_CH3",
+   "2": "TIM1_CH2N",
+   "3": "TSC_G3_IO2"
+  },
+  "PB1": {
+   "0": "TIM14_CH1",
+   "1": "TIM3_CH4",
+   "2": "TIM1_CH3N",
+   "3": "TSC_G3_IO3"
+  },
+  "PB3": {
+   "0": "SPI1_SCK",
+   "1": "EVENTOUT",
+   "2": "TIM2_CH2",
+   "3": "TSC_G5_IO1"
+  },
+  "PB4": {
+   "0": "SPI1_MISO",
+   "1": "TIM3_CH1",
+   "2": "EVENTOUT",
+   "3": "TSC_G5_IO2",
+   "5": "TIM17_BKIN"
+  },
+  "PB5": {
+   "0": "SPI1_MOSI",
+   "1": "TIM3_CH2",
+   "2": "TIM16_BKIN",
+   "3": "I2C1_SMBA"
+  },
+  "PB6": {
+   "0": "USART1_TX",
+   "1": "I2C1_SCL",
+   "2": "TIM16_CH1N",
+   "3": "TSC_G5_IO3"
+  },
+  "PB7": {
+   "0": "USART1_RX",
+   "1": "I2C1_SDA",
+   "2": "TIM17_CH1N",
+   "3": "TSC_G5_IO4"
+  },
+  "PB8": {
+   "0": "CEC",
+   "1": "I2C1_SCL",
+   "2": "TIM16_CH1",
+   "3": "TSC_SYNC",
+   "4": "CAN_RX"
+  },
+  "PF0": {
+   "0": "CRS_SYNC",
+   "1": "I2C1_SDA"
+  },
+  "PF1": {
+   "1": "I2C1_SCL"
+  }
+ },
+ "positions": {
+  "PA0": "6",
+  "PA1": "7",
+  "PA10": "20",
+  "PA11": "21",
+  "PA12": "22",
+  "PA13": "23",
+  "PA14": "24",
+  "PA15": "25",
+  "PA2": "8",
+  "PA3": "9",
+  "PA4": "10",
+  "PA5": "11",
+  "PA6": "12",
+  "PA7": "13",
+  "PA8": "18",
+  "PA9": "19",
+  "PB0": "14",
+  "PB1": "15",
+  "PB3": "26",
+  "PB4": "27",
+  "PB5": "28",
+  "PB6": "29",
+  "PB7": "30",
+  "PB8": "31",
+  "PF0": "2",
+  "PF1": "3"
+ }
+}
