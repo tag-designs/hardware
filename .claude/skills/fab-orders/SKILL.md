@@ -49,44 +49,57 @@ as well.
 ## Release before you order
 
 A release is the design exactly as a fab is sent it. From December 2026 every
-order is of a tagged release, so that a board in hand leads back to its files
-without guessing. `kicad-helpers/hw_release.py` does the bookkeeping:
+order is of a tagged release, and its files are made from the tag by
+`kicad-helpers/hw_release.py` with `kicad-cli` (decision 0016 on the project
+site); the fab plugins are no longer used and packages are no longer
+committed.
 
-1. Finish the design, then plot the fab package with the fab's plugin into
-   the design directory (`jlcpcb/production_files/`, `pcbway_production/`).
-   For CircuitHub, the KiCad sources are the package.
-2. **Commit the design and the package together**, nothing left uncommitted in
-   the design directory.
-3. Check it, and name the release:
-
-   ```sh
-   python3 BoardDesigns/kicad-helpers/hw_release.py new <Group>/<design>
-   ```
-
-   It refuses a dirty directory, a missing package, or a layout or schematic
-   committed after the package. If nothing has changed since the last release,
-   it says so: the order is a reorder of that release, with no new tag.
-   Otherwise, with the user's agreement, tag it, giving the reason for the
-   release (e.g. "U2 → XC6808ANC28R-G, LCSC stock"):
+1. **Get the rotations right on a draft** (JLCPCB assembly). Make a draft from
+   the committed design and upload it to JLCPCB's quote page, without ordering,
+   to check the placement preview:
 
    ```sh
-   python3 BoardDesigns/kicad-helpers/hw_release.py new <Group>/<design> --apply -m "<what changed and why>"
-   git push origin hw/<category>/<design>/r<N>
+   python3 BoardDesigns/kicad-helpers/hw_release.py package <Group>/<design> --draft --fab jlcpcb
    ```
 
-   Pushing a tag publishes it; push only when the user has asked to.
-4. **Upload the committed package**, not a fresh plot: a re-plot differs in
-   its dates, and the order is then no longer byte for byte the release.
-5. Record the order with `release = "r<N>"`, `source` the tag's commit, and
-   `evidence = "committed"`. Once the fab's files are in `data/orders/`,
-   confirm them:
+   A wrong rotation is fixed in `BoardDesigns/jlcpcb-rotations.toml` (a
+   footprint pattern, or a part entry), never in the schematic or the CPL; a
+   draft reads the table as it is in the working tree, so build it again until
+   the preview is right, then commit the table.
+2. **Release it.** With the design committed and pushed, check it (a dry run),
+   then, with the user's agreement, make the release, giving the reason for it
+   (e.g. "U2 → XC6808ANC28R-G, LCSC stock"):
 
    ```sh
-   python3 BoardDesigns/kicad-helpers/hw_release.py verify --data ../data/orders <Group>/<design>
+   python3 BoardDesigns/kicad-helpers/hw_release.py release <Group>/<design> --fab jlcpcb -m "<what changed and why>"
+   python3 BoardDesigns/kicad-helpers/hw_release.py release <Group>/<design> --fab jlcpcb -m "<what changed and why>" --apply
    ```
 
-   It should say `same bytes`. Anything else means the files sent were not the
-   committed package; find out why, and say it in `uncertain`.
+   It refuses a design that is uncommitted, not on `origin/main`, without a
+   board code, or whose title blocks do not take `${RELEASE}` and
+   `${RELEASE_DATE}` (`hw_release.py titles`), and uncommitted fab data. If
+   nothing has changed since the last release it says so: the order is a
+   reorder of that release, made with `package --release r<N>`. `--apply`
+   tags, **pushes the tag (which publishes it)**, makes the packages into
+   `/Volumes/Code Development/Build/fab-packages/` and creates the GitHub
+   release with them; it is for the user to ask for.
+3. **Upload the release's package** unchanged. For CircuitHub, the package is
+   the stamped sources zip (`--fab circuithub`); uploading through its MCP
+   server needs the user's agreement each time.
+4. If the fab's engineers correct a rotation after the order, fix the table,
+   commit it, and make package 2 of the same release
+   (`package <Group>/<design> --fab jlcpcb --package 2 --upload`); the board
+   has not changed, so it is not a new release.
+5. Record the order with `release = "r<N>"`, `source` the tag's commit,
+   `evidence = "released"`, and `package = 2` if not the first. Once the
+   fab's files are in `data/orders/`, compare them with the release:
+
+   ```sh
+   python3 BoardDesigns/kicad-helpers/fab_package.py selftest --only <order id>
+   ```
+
+   It should report Gerbers, BOM and CPL the same; a rotation that differs
+   is a fix made at the fab, to put in the rotation table.
 
 `hw_release.py status` lists each design's releases, their tags, and whether
 the design has changed since its last release. A KiCad format upgrade or a

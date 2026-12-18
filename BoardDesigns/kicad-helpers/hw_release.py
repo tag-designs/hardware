@@ -2,9 +2,10 @@
 """Board releases: the hw/ tags, and the orders that record them.
 
 A release is a design as sent to a fab (tag-designs.github.io/decisions/0014).
-Its tag, hw/<category>/<name>/r<N>, points at the commit that holds both the
-design and the fab package made from it; orders.toml records each order's
-release and that commit (source). Categories: tag (BoardDesigns/Tags, and
+Its tag, hw/<category>/<name>/r<N>, points at the design's commit; the fab
+packages are made from the tag (fab_package.py) and kept as the assets of its
+GitHub release. orders.toml records each order's release and that commit
+(source). Releases before 2026-12 were tagged afterwards, from the orders. Categories: tag (BoardDesigns/Tags, and
 tags in Obsolete/), support (everything else); case releases come with
 decision 0015.
 
@@ -12,10 +13,20 @@ decision 0015.
       Each design's releases, whether each is tagged, and whether the design
       has changed since its last release.
 
-  hw_release.py new DESIGN [--apply]
-      Before an order: check that the design and its fab package are committed
-      and unchanged, then name the release HEAD would be (or the release it
-      already is, for a reorder). --apply makes the tag.
+  hw_release.py release DESIGN -m WHY --fab PROFILE [--fab ...] [--apply] [--no-github]
+      Make the next release (decision 0016): check the design is committed and
+      on origin/main, its title blocks take ${RELEASE} and ${RELEASE_DATE}, it
+      has a board code and the fab data is committed; tag it, push the tag,
+      make the packages from the tag and create the GitHub release. Dry run
+      without --apply. Run again after a stop: it resumes from the tag.
+
+  hw_release.py package DESIGN --fab PROFILE [--release rN | --draft] [--package N] [--upload]
+      Make a release's packages again, only from its pushed tag; --package 2
+      for a correction of fab data (rotations) after the release; --draft
+      from HEAD, untagged, to try in a fab's placement preview.
+
+  hw_release.py titles [DESIGN...]
+      Check the title blocks a release needs.
 
   hw_release.py tag [--apply] [DESIGN...]
       Make the tags orders.toml names but the repository lacks, each at its
@@ -33,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -191,59 +203,279 @@ def cmd_status(args) -> int:
     return 0
 
 
-# --- new ---------------------------------------------------------------------
+# --- new (retired) --------------------------------------------------------------
 
 def cmd_new(args) -> int:
+    print("'new' made a release from a committed plugin package; releases are now made with\n"
+          "  hw_release.py release DESIGN -m WHY --fab jlcpcb [--apply]\n"
+          "(decision 0016).", file=sys.stderr)
+    return 1
+
+
+# --- title blocks --------------------------------------------------------------
+
+def title_block_problems(design: str) -> list[str]:
+    """The root schematic's and the layout's title blocks must have a title and
+    take the revision and date from the release (decision 0016): the layout's
+    revision is what each Gerber's X2 ProjectId carries."""
+    root = BOARDS / design
+    pcbs = sorted(root.glob("*.kicad_pcb"))
+    if len(pcbs) != 1:
+        return [f"expected one .kicad_pcb in BoardDesigns/{design}, found {len(pcbs)}"]
+    want = {"title": None, "rev": ("${RELEASE}",), "date": ("${RELEASE_DATE}",)}
+    problems = []
+    for path in (pcbs[0].with_suffix(".kicad_sch"), pcbs[0]):
+        if not path.exists():
+            problems.append(f"{path.name}: missing")
+            continue
+        m = re.search(r"\(title_block\s(.*?)\n\t\)", path.read_text(), re.S)
+        block = m.group(1) if m else ""
+        for key, ok in want.items():
+            v = re.search(rf'\({key} "((?:[^"\\]|\\.)*)"\)', block)
+            got = v.group(1) if v else None
+            if ok is None:          # any title: a description is worth keeping
+                if not got:
+                    problems.append(f"{path.name}: title block has no title")
+                continue
+            if got not in ok:
+                problems.append(f"{path.name}: title block {key} is "
+                                f"{'missing' if got is None else repr(got)}, not {' or '.join(map(repr, ok))}")
+    return problems
+
+
+# --- releases and packages ------------------------------------------------------
+
+FAB_OUT = Path(os.environ.get("FAB_OUT", "/Volumes/Code Development/Build/fab-packages"))
+
+
+def remote_tag(tag: str) -> str | None:
+    """The commit a tag names on origin, or None."""
+    out = git("ls-remote", "--tags", "origin", f"refs/tags/{tag}", f"refs/tags/{tag}^{{}}")
+    found = {}
+    for line in out.splitlines():
+        sha, ref = line.split("\t")
+        found[ref] = sha
+    return found.get(f"refs/tags/{tag}^{{}}") or found.get(f"refs/tags/{tag}")
+
+
+def tag_date(tag: str):
+    import datetime
+    iso = git("for-each-ref", f"refs/tags/{tag}", "--format=%(taggerdate:iso-strict)")
+    return datetime.datetime.fromisoformat(iso) if iso else None
+
+
+def design_tags(design: str, remote: bool = False) -> dict[str, str]:
+    """release -> tag, for the design's hw/ tags, locally or on origin."""
+    name = design.rsplit("/", 1)[-1]
+    if remote:
+        refs = [l.split("\t")[1][len("refs/tags/"):] for l in
+                git("ls-remote", "--tags", "origin", f"refs/tags/hw/*/{name}/r*").splitlines()]
+    else:
+        refs = git("tag", "--list", f"hw/*/{name}/r*").splitlines()
+    out = {}
+    for t in refs:
+        if t.endswith("^{}"):
+            continue
+        m = re.fullmatch(rf"hw/[^/]+/{re.escape(name)}/(r\d+)", t)
+        if m:
+            out[m[1]] = t
+    return out
+
+
+def fab_package():
+    sys.path.insert(0, str(HERE))
+    import fab_package as fp  # noqa: E402
+    return fp
+
+
+def release_assets(manifest: dict, top: Path, keys: list[str]) -> list[Path]:
+    """The files of the named packages, the manifest and the check reports,
+    renamed so that they can sit side by side in a GitHub release."""
+    stage = top / "assets"
+    stage.mkdir(exist_ok=True)
+    stem = top.name
+    files = []
+    for key in keys:
+        files += sorted((top / key).iterdir())
+    for src, name in ((top / "manifest.json", f"{stem}-manifest.json"),
+                      (top / "checks" / "erc.json", f"{stem}-erc.json"),
+                      (top / "checks" / "drc.json", f"{stem}-drc.json")):
+        if src.exists():
+            dst = stage / name
+            dst.write_bytes(src.read_bytes())
+            files.append(dst)
+    return files
+
+
+def report_checks(manifest: dict) -> None:
+    for kind, counts in manifest.get("checks", {}).items():
+        text = ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "clean"
+        print(f"  {kind.upper()}: {text}")
+
+
+def cmd_package(args) -> int:
+    design = args.design.strip("/")
+    fp = fab_package()
+    if args.draft:
+        commit = git("rev-parse", "HEAD")
+        label, when = "draft", None
+        dirty = git("status", "--porcelain", "--", f"BoardDesigns/{design}/")
+        if dirty:
+            print("note: a draft is made from HEAD; these uncommitted changes are not in it:\n  "
+                  + "\n  ".join(dirty.splitlines()))
+        fab_data = git("status", "--porcelain", "--", "BoardDesigns/jlcpcb-rotations.toml",
+                       "BoardDesigns/fab-profiles.toml")
+        if fab_data:
+            print("note: the rotation table and fab profiles are used as they are in the working tree "
+                  "(uncommitted changes included), so a draft can try a correction before it is committed")
+    else:
+        tags = design_tags(design)
+        if not tags:
+            print(f"{design} has no release tag: make one with 'release', or use --draft", file=sys.stderr)
+            return 1
+        label = args.release or max(tags, key=rnum)
+        if label not in tags:
+            print(f"{design} has no tag for {label}", file=sys.stderr)
+            return 1
+        tag = tags[label]
+        commit = tag_commit(tag)
+        on_origin = remote_tag(tag)
+        if on_origin != commit:
+            print(f"{tag} is {'not on origin' if not on_origin else 'different on origin'}: a release's "
+                  "packages are made only from a pushed tag (decision 0016)", file=sys.stderr)
+            return 1
+        when = tag_date(tag)
+    out = Path(args.out)
+    manifest = fp.build(design, commit, label, args.fab, out, when=when, package=args.package)
+    top = out / f"{design.rsplit('/', 1)[-1]}-{label}"
+    keys = [f"{fab}-{args.package}" for fab in args.fab]
+    print(f"{design} {label} ({manifest['code']}) from {commit[:10]}: {top}")
+    report_checks(manifest)
+    for key in keys:
+        for name in manifest["packages"][key]["files"]:
+            print(f"  {key}/{name}")
+        for w in manifest["packages"][key]["warnings"]:
+            print(f"  warning: {w}")
+    if args.upload:
+        if args.draft:
+            print("a draft is not uploaded to a release", file=sys.stderr)
+            return 1
+        files = release_assets(manifest, top, keys)
+        subprocess.run(["gh", "release", "upload", hw_tag(design, label), "--clobber",
+                        *map(str, files)], cwd=REPO, check=True)
+        print(f"uploaded to the GitHub release {hw_tag(design, label)}")
+    return 0
+
+
+def hw_tag(design: str, label: str) -> str:
+    return design_tags(design).get(label) or tag_name(design, label)
+
+
+def cmd_release(args) -> int:
     design = args.design.strip("/")
     root = BOARDS / design
     if not root.is_dir():
         print(f"no design directory BoardDesigns/{design}", file=sys.stderr)
         return 1
+    codes = tomllib.loads((BOARDS / "boards.toml").read_text()).get("codes", {})
     problems = []
+    if design not in codes:
+        problems.append(f"no board code for {design} in boards.toml [codes]")
     dirty = git("status", "--porcelain", "--", f"BoardDesigns/{design}/")
     if dirty:
         problems.append("uncommitted changes in the design directory:\n    "
                         + "\n    ".join(dirty.splitlines()))
-    packages = [d for d in PACKAGE_DIRS if (root / d).is_dir()]
-    if not packages:
-        problems.append("no fab package in the design directory (plot it with the fab's "
-                        "plugin, e.g. jlcpcb/production_files/, and commit it with the design)")
-    else:
-        newest_pkg = git("log", "-1", "--format=%ct", "--", *[f"BoardDesigns/{design}/{d}" for d in packages])
-        sources = [str(p.relative_to(REPO)) for p in root.glob("*.kicad_*")
-                   if p.suffix in (".kicad_pcb", ".kicad_sch")]
-        newest_src = git("log", "-1", "--format=%ct", "--", *sources) if sources else ""
-        if newest_pkg and newest_src and int(newest_src) > int(newest_pkg):
-            problems.append("the layout or schematic was committed after the fab package: "
-                            "plot the package again from the committed design and commit it")
     head = git("rev-parse", "HEAD")
-    rs = releases([design]).get(design, {})
-    tags = [t for t in git("tag", "--list", f"hw/*/{design.rsplit('/', 1)[-1]}/r*").splitlines()]
-    numbers = [rnum(r) for r in rs] + [int(t.rsplit("/r", 1)[1]) for t in tags]
+    git("fetch", "--quiet", "origin", "main")
+    if subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", head, "FETCH_HEAD"]).returncode:
+        problems.append("HEAD is not on origin/main: push the design before releasing it")
+    problems += title_block_problems(design)
+    fab_data = git("status", "--porcelain", "--", "BoardDesigns/jlcpcb-rotations.toml",
+                   "BoardDesigns/fab-profiles.toml", "BoardDesigns/boards.toml")
+    if fab_data:
+        problems.append("commit the fab data first (a package names the commit of the table it used):\n    "
+                        + "\n    ".join(fab_data.splitlines()))
+
+    local, remote = design_tags(design), design_tags(design, remote=True)
+    numbers = [rnum(r) for r in releases([design]).get(design, {})] \
+        + [rnum(r) for r in local] + [rnum(r) for r in remote]
     latest = max(numbers, default=0)
+    resume = None
     if latest:
         last = f"r{latest}"
-        last_commit = tag_commit(tag_name(design, last)) or resolve(rs.get(last, {}).get("source", "") or "")
-        if last_commit and not changed_since(design, last_commit):
-            print(f"{design}: unchanged since {last} ({last_commit[:10]}); an order now is a reorder of {last}.")
-            print(f"Record it in orders.toml with release = \"{last}\", source = \"{last_commit[:10]}\".")
+        last_tag = local.get(last) or remote.get(last)
+        last_commit = (tag_commit(last_tag) if last_tag else None) \
+            or resolve(releases([design]).get(design, {}).get(last, {}).get("source", "") or "")
+        if last_tag and last_commit == head:
+            resume = last          # tagged already: finish what a stopped run began
+        elif last_commit and not changed_since(design, last_commit):
+            print(f"{design}: unchanged since {last} ({last_commit[:10]}): an order now is a reorder "
+                  f"of {last}.")
+            if not last_tag:
+                print(f"{last} is not tagged yet: make its tag with 'hw_release.py tag --apply {design}' "
+                      f"and push it (git push origin {tag_name(design, last)}), then")
+            print(f"make its packages with 'package {design} --release {last} --fab ...'.")
             return 0
-    name = f"r{latest + 1}"
-    tag = tag_name(design, name)
-    print(f"{design}: the next release is {name}, tag {tag}, at HEAD {head[:10]}")
-    if problems:
+    name = resume or f"r{latest + 1}"
+    tag = local.get(name) or tag_name(design, name)
+    print(f"{design}: release {name} ({codes.get(design, '??')}{name[1:]}), tag {tag}, at {head[:10]}"
+          + ("  (tagged already; resuming)" if resume else ""))
+    if problems and not resume:
         print("Not ready:", file=sys.stderr)
         for p in problems:
             print(f"  - {p}", file=sys.stderr)
         return 1
+    if not args.message and not resume:
+        print("a release needs -m: what changed and why (the release note)", file=sys.stderr)
+        return 1
     if not args.apply:
-        print("Ready. Run again with --apply to make the tag; then send the committed package, "
-              f"and record the order with release = \"{name}\", source = \"{head[:10]}\", "
-              "evidence = \"committed\".")
+        print(f"Ready. With --apply: tag {tag}, push it, make the {', '.join(args.fab)} packages "
+              f"into {args.out}" + ("" if args.no_github else ", and create the GitHub release") + ".")
         return 0
-    msg = args.message or f"{design} {name}"
-    git("tag", "-a", tag, "-m", msg, head)
-    print(f"Tagged {tag}. Push it with: git push origin {tag}")
+
+    if not resume:
+        git("tag", "-a", tag, "-m", f"{design} {name}\n\n{args.message}", head)
+        print(f"tagged {tag}")
+    if remote_tag(tag) != head:
+        git("push", "origin", f"refs/tags/{tag}")
+        print(f"pushed {tag}")
+    if remote_tag(tag) != head:
+        print(f"{tag} did not reach origin; nothing made", file=sys.stderr)
+        return 1
+    fp = fab_package()
+    out = Path(args.out)
+    manifest = fp.build(design, head, name, args.fab, out, when=tag_date(tag), package=1)
+    top = out / f"{design.rsplit('/', 1)[-1]}-{name}"
+    print(f"made {', '.join(args.fab)} packages in {top}")
+    report_checks(manifest)
+    for fab in args.fab:
+        for w in manifest["packages"][f"{fab}-1"]["warnings"]:
+            print(f"  warning ({fab}): {w}")
+    if args.no_github:
+        return 0
+    files = release_assets(manifest, top, [f"{fab}-1" for fab in args.fab])
+    exists = subprocess.run(["gh", "release", "view", tag], cwd=REPO, capture_output=True).returncode == 0
+    if exists:
+        subprocess.run(["gh", "release", "upload", tag, "--clobber", *map(str, files)], cwd=REPO, check=True)
+    else:
+        note = git("for-each-ref", f"refs/tags/{tag}", "--format=%(contents)")
+        subprocess.run(["gh", "release", "create", tag, "--verify-tag", "--latest=false",
+                        "--title", f"{design.rsplit('/', 1)[-1]} {name} ({manifest['code']})",
+                        "--notes", note, *map(str, files)], cwd=REPO, check=True)
+    print(f"GitHub release {tag}: {len(files)} files")
+    return 0
+
+
+def cmd_titles(args) -> int:
+    codes = tomllib.loads((BOARDS / "boards.toml").read_text()).get("codes", {})
+    bad = 0
+    for design in args.designs or sorted(codes):
+        problems = title_block_problems(design)
+        print(f"{design}: {'ok' if not problems else ''}")
+        for p in problems:
+            print(f"  - {p}")
+        bad += bool(problems)
+    print(f"{bad} of {len(args.designs or codes)} designs need their title blocks corrected")
     return 0
 
 
@@ -347,8 +579,25 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("status"); s.add_argument("designs", nargs="*"); s.set_defaults(fn=cmd_status)
-    s = sub.add_parser("new"); s.add_argument("design"); s.add_argument("--apply", action="store_true")
-    s.add_argument("-m", "--message", help="the tag message: what changed and why"); s.set_defaults(fn=cmd_new)
+    s = sub.add_parser("new"); s.add_argument("design", nargs="?"); s.add_argument("--apply", action="store_true")
+    s.add_argument("-m", "--message"); s.set_defaults(fn=cmd_new)
+    s = sub.add_parser("release", help="tag, push, package and publish the next release")
+    s.add_argument("design"); s.add_argument("-m", "--message", help="what changed and why: the release note")
+    s.add_argument("--fab", action="append", required=True, help="a profile in fab-profiles.toml; repeat")
+    s.add_argument("--out", default=str(FAB_OUT)); s.add_argument("--apply", action="store_true")
+    s.add_argument("--no-github", action="store_true", help="tag, push and package, but make no GitHub release")
+    s.set_defaults(fn=cmd_release)
+    s = sub.add_parser("package", help="make a release's packages again, or a draft's")
+    s.add_argument("design"); s.add_argument("--fab", action="append", required=True)
+    g = s.add_mutually_exclusive_group()
+    g.add_argument("--draft", action="store_true", help="from HEAD, untagged: silkscreen <code>?, headers 'draft'")
+    g.add_argument("--release", help="the release, e.g. r3; default the latest tagged")
+    s.add_argument("--package", type=int, default=1, help="2, 3...: a correction of fab data after the release")
+    s.add_argument("--out", default=str(FAB_OUT))
+    s.add_argument("--upload", action="store_true", help="add the package to the release's GitHub release")
+    s.set_defaults(fn=cmd_package)
+    s = sub.add_parser("titles", help="check the title blocks of designs")
+    s.add_argument("designs", nargs="*"); s.set_defaults(fn=cmd_titles)
     s = sub.add_parser("tag"); s.add_argument("designs", nargs="*"); s.add_argument("--apply", action="store_true")
     s.set_defaults(fn=cmd_tag)
     s = sub.add_parser("verify"); s.add_argument("designs", nargs="*"); s.add_argument("--data", required=True)

@@ -50,9 +50,9 @@ OPTIONAL = {
     "shipped": datetime.date, "received": datetime.date, "received_quantity": int,
     "assembled_quantity": int,
     "thickness_note": str, "note": str, "substitution": list,
-    "source": str, "evidence": str, "uncertain": str,
+    "source": str, "evidence": str, "uncertain": str, "package": int,
 }
-EVIDENCE = {"committed", "plotted", "holes", "assumed"}
+EVIDENCE = {"released", "committed", "plotted", "holes", "assumed"}
 SPEC = {"layers": int, "thickness_mm": float, "finish": str, "mask": str, "silk": str}
 SUBSTITUTION = {"refs": list, "design_mpn": str, "fitted": list, "chosen_by": str,
                 "certain": bool, "note": str}

@@ -18,9 +18,14 @@
 #                (kicad-helpers/hw_release.py); orders of one release share it
 #   source       the commit the files sent were made from: the release's tag
 #                points here
+#   package      optional: which of the release's packages was sent, when
+#                not the first (a rotation corrected after the release;
+#                decision 0016)
 #   evidence     how source is known:
+#                  released   the files sent are the release's package, made
+#                             from its tag (every release from 2026-12:
+#                             hw_release.py release)
 #                  committed  the files sent are in that commit, byte for byte
-#                             (every release from now on: hw_release.py)
 #                  plotted    the drill holes match, and it is the last such
 #                             commit before the files' plot date
 #                  holes      the drill holes match, but the commit came after

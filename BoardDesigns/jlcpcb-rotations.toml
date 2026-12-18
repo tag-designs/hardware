@@ -1,0 +1,365 @@
+# JLCPCB placement rotations (decision 0016 on the project site).
+#
+# JLCPCB's placement machines take a part's zero rotation from its reel,
+# which is not always KiCad's footprint zero. kicad-helpers/fab_package.py
+# corrects each placement-file row as the kicad-jlcpcb-tools plugin did:
+#
+#   1. the KiCad rotation; on the bottom side, mirrored: (180 - r) mod 360;
+#   2. plus the first correction that matches: the part's own entry in
+#      [parts."<design>"], else the first [[pattern]] whose regex matches the
+#      reference, then the value, then the footprint name, each tried first
+#      anchored at the end (so ^SOT-23-3 beats ^SOT-23) and then not;
+#   3. an offset (mm, in the part's frame) moves the position likewise.
+#
+# This file is the only home of the corrections. A wrong rotation found in
+# JLCPCB's placement preview is fixed here, never in a placement file and
+# never in a schematic: the fix makes a new package of the same release, not
+# a new release. A footprint rule is preferred; a part entry is for one part
+# of one design.
+#
+# Started 2026-12-18 from the plugin's global table (59 rules, from the
+# designer's machine) and the tables committed in four designs' jlcpcb/
+# project.db, then 2026-12-18 from the placement files sent with the
+# orders (fab_package.py selftest), for footprints the table lacked.
+#
+# The table has changed over time, and the newest value is kept. The
+# placement files sent before 2026-12 used, against this table:
+#
+#   ^SOT-23 (and -3, -5, -6)   180, in Y18 (2023), Y25 (2025) and Y39 to Y51
+#                              (2026); 270 in the 2026-12 tables
+#                              (tagbase-v8, tagbase-lipo-v1,
+#                              Multicharger-jlcpcb-v6). OPEN: which is right
+#                              is not known; a change in the SOT-23
+#                              footprints the newer designs use may explain
+#                              it. 270 stands until that is settled
+#   ^ADXL362                   0 in Y24 (BitPresTagBreakout, 2025); 270 kept
+#   ^USB_Mini-B                270 in Y18 (tagbase-v7, 2023); none from the
+#                              2026-12 tables (tagbase-lipo-v1 has a part
+#                              entry), kept as none
+#   ^SW_DIP_SPSTx04_Slide_...  0 in Y20 and Y21 (Multicharger-jlcpcb, 2023);
+#                              270 from Multicharger-jlcpcb-v6, kept
+#
+# Each is checked in JLCPCB's placement preview at the next order that uses
+# it; until then it is an open question in decision 0016.
+
+[[pattern]]
+regex = "^R_Array_Convex_"
+rotation = 90
+
+[[pattern]]
+regex = "^R_Array_Concave_"
+rotation = 90
+
+[[pattern]]
+regex = "^SOT-223"
+rotation = 180
+
+[[pattern]]
+regex = "^SOT-23"
+rotation = 270
+
+[[pattern]]
+regex = "^SOT-89"
+rotation = 180
+
+[[pattern]]
+regex = "^TSOT-23"
+rotation = 180
+
+[[pattern]]
+regex = "^SOT-353"
+rotation = 180
+
+[[pattern]]
+regex = "^SOT-363"
+rotation = 180
+
+[[pattern]]
+regex = "^LQFP-"
+rotation = 270
+
+[[pattern]]
+regex = "^TQFP-"
+rotation = 270
+
+[[pattern]]
+regex = "^SOP-4_"
+rotation = 0
+
+[[pattern]]
+regex = "^SOP-(?!18_)"
+rotation = 270
+
+[[pattern]]
+regex = "^TSSOP-"
+rotation = 270
+
+[[pattern]]
+regex = "^SSOP-"
+rotation = 270
+
+[[pattern]]
+regex = "^DFN-"
+rotation = 270
+
+[[pattern]]
+regex = "^SOIC-"
+rotation = 270
+
+[[pattern]]
+regex = "^SOP-18_"
+rotation = 0
+
+[[pattern]]
+regex = "^VSSOP-8_3.0x3.0mm_P0.65mm"
+rotation = 270
+
+[[pattern]]
+regex = "^VSSOP-8_"
+rotation = 180
+
+[[pattern]]
+regex = "^VSSOP-10_"
+rotation = 270
+
+[[pattern]]
+regex = "^VSON-8_"
+rotation = 270
+
+[[pattern]]
+regex = "^TSOP-6"
+rotation = 270
+
+[[pattern]]
+regex = "^UDFN-10"
+rotation = 270
+
+[[pattern]]
+regex = "^USON-10"
+rotation = 270
+
+[[pattern]]
+regex = "^TDSON-8-1"
+rotation = 270
+
+[[pattern]]
+regex = "^CP_EIA-"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_8x5.4"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_8x10.5"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_6.3x7.7"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_8x6.7"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_8x10"
+rotation = 180
+
+[[pattern]]
+regex = "^CP_Elec_10x10"
+rotation = 180
+
+[[pattern]]
+regex = "^(.*?_|V)?QFN-(16|20|24|28|40)(-|_|$)"
+rotation = 270
+
+[[pattern]]
+regex = "^Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering"
+rotation = 90
+
+[[pattern]]
+regex = "^PowerPAK_SO-8_Single"
+rotation = 270
+
+[[pattern]]
+regex = "^HTSSOP-28-1EP_4.4x9.7mm*"
+rotation = 270
+
+[[pattern]]
+regex = "^PUIAudio_SMT_0825_S_4_R*"
+rotation = 270
+
+[[pattern]]
+regex = "^USB_C_Receptacle_HRO_TYPE-C-31-M-12*"
+rotation = 180
+
+[[pattern]]
+regex = "^ESP32-W"
+rotation = 270
+
+[[pattern]]
+regex = "^SOIC127P798X216-8N"
+rotation = 270
+
+[[pattern]]
+regex = "^SW_DIP_SPSTx01_Slide_Copal_CHS-01B_W7.62mm_P1.27mm"
+rotation = 180
+
+[[pattern]]
+regex = "^BatteryHolder_Keystone_1060_1x2032"
+rotation = 180
+
+[[pattern]]
+regex = "^SO-14"
+rotation = 270
+
+[[pattern]]
+regex = "^HTSSOP-"
+rotation = 270
+
+[[pattern]]
+regex = "^USB_C_Receptacle_XKB_U262-16XN-4BVC11"
+rotation = 0
+offset = [1.44, 0.0]
+
+[[pattern]]
+regex = "^Relay_DPDT_Omron_G6K-2F-Y"
+rotation = 270
+
+[[pattern]]
+regex = "^RP2040-QFN-56"
+rotation = 270
+
+[[pattern]]
+regex = "^TO-277"
+rotation = 90
+
+[[pattern]]
+regex = "^SW_SPST_B3"
+rotation = 90
+
+[[pattern]]
+regex = "^Transformer_Ethernet_Pulse_HX0068ANL"
+rotation = 270
+
+[[pattern]]
+regex = "^JST_GH_SM"
+rotation = 180
+
+[[pattern]]
+regex = "^JST_PH_S"
+rotation = 180
+
+[[pattern]]
+regex = "^Diodes_PowerDI3333-8"
+rotation = 270
+
+[[pattern]]
+regex = "^Quectel_L80-R"
+rotation = 270
+
+[[pattern]]
+regex = "^SC-74-6"
+rotation = 180
+
+[[pattern]]
+regex = "^SOT-143"
+rotation = 180
+
+[[pattern]]
+regex = "^PinHeader_2x05_P1\\.27mm_Vertical"
+rotation = 90
+offset = [2.54, 0.635]
+
+[[pattern]]
+regex = "^LED_WS2812B-2020_PLCC4_2.0x2.0mm"
+rotation = 90
+
+[[pattern]]
+regex = "^^WSON-8-1EP_6x5mm_P1.27mm"
+rotation = 270
+
+[[pattern]]
+regex = "^SOT-23-3"
+rotation = 270
+from = "tagbase-v8, tagbase-lipo-v1, Multicharger-jlcpcb-v6"
+
+[[pattern]]
+regex = "^SOT-23-5"
+rotation = 270
+from = "tagbase-v8, tagbase-lipo-v1, Multicharger-jlcpcb-v6"
+
+[[pattern]]
+regex = "^SOT-883"
+rotation = 180
+from = "Multicharger-jlcpcb-v6; UIUCTag r1 Q501, corrected by hand"
+
+[[pattern]]
+regex = "^ADXL362"
+rotation = 270
+from = "Multicharger-jlcpcb-v6; UIUCTag r1 U2, corrected by hand"
+
+[[pattern]]
+regex = "^adesto_wlcsp12"
+rotation = 270
+from = "Multicharger-jlcpcb-v6; UIUCTag r1 U1, corrected by hand"
+
+[[pattern]]
+regex = "^AP2210N-3\\.3"
+rotation = 180
+from = "Multicharger-jlcpcb-v6"
+
+[[pattern]]
+regex = "^SW_DIP_SPSTx04_Slide_6.7x11.72mm_W8.61mm_P2.54mm_LowProfile"
+rotation = 270
+from = "Multicharger-jlcpcb-v6"
+
+[[pattern]]
+regex = "^SW_DIP_SPSTx06_Slide_KingTek_DSHP06TS"
+rotation = 270
+from = "tagbase-v8"
+
+[[pattern]]
+regex = "^LGA-14_3x2.5mm_P0.5mm"
+rotation = 180
+from = "the CPLs sent for orders Y29, Y31 and Y38 (tag-breakout-template, IMUTagBreakout, IMUBreakout-v2)"
+
+[[pattern]]
+regex = "^LGA14-L_2P59X3P1X0P5_STM"
+rotation = 180
+from = "the CPLs sent for Y43 and Y50 (IMUTagNandBreakout, IMUTagNandBMP581-breakout)"
+
+[[pattern]]
+regex = "^WSON-8-1EP_8x6mm_P1.27mm"
+rotation = 270
+from = "the CPLs sent for Y43 and Y50"
+
+[[pattern]]
+regex = "^RV-8803-C7"
+rotation = 270
+from = "the CPLs sent for Y39, Y42, Y45, Y46 and Y51 (the L432 and U375 breakouts)"
+
+[[pattern]]
+regex = "^SOT-666"
+rotation = 180
+from = "the CPLs sent for Y39, Y45, Y46 and Y51"
+
+[[pattern]]
+regex = "^IC_TPS22916BYFPR"
+rotation = 270
+from = "the CPL sent for Y50"
+
+# Corrections for one part of one design, by reference.
+
+[parts."Bases/tagbase-v8"]
+U1 = 180
+U7 = 270
+
+[parts."Bases/tagbase-lipo-v1"]
+J104 = 270
+U1 = 180
+U2 = 270
+U3 = 180
+U4 = 270
+U6 = 270

@@ -67,3 +67,11 @@ Mechanical/BitTag/tag-*.step
 Mechanical/IMUTag/tag-board.step
 Mechanical/IMUTag/check.log
 Mechanical/IMUTag/check.stl
+
+# Fab plugin output (decision 0016 on the project site): fab packages are made
+# by kicad-helpers/hw_release.py from a release tag and kept as the assets of
+# its GitHub release, not committed. The folders already committed stay, as
+# the evidence for past orders, until they are removed.
+BoardDesigns/**/jlcpcb/
+BoardDesigns/**/pcbway_production/
+BoardDesigns/**/production/

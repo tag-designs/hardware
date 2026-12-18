@@ -1,0 +1,70 @@
+# What each fab is sent (decision 0016 on the project site). One profile per
+# fab; kicad-helpers/fab_package.py makes a package from a profile, with
+# kicad-cli, from a release tag. A new fab is a new profile.
+#
+# The settings reproduce what the fabs were sent by the plugins that made the
+# past packages (kicad-jlcpcb-tools for JLCPCB, PCBWay's Fabrication Toolkit),
+# checked layer by layer (fab_package.py selftest) against the files the fabs
+# were sent. Where they differ on purpose, the profile says why.
+#
+# Fields:
+#   fab            the fab's name, as orders.toml writes it
+#   layers         the layers plotted; "inner" stands for every inner copper
+#                  layer the board has
+#   names          the file name of each layer, after "<board>-"; the
+#                  extension is .gbr
+#   gerber_options extra kicad-cli "pcb export gerbers" options
+#   mask_margin_zero  plot with the solder mask margin and minimum width set
+#                  to zero, as PCBWay's toolkit does to the board it plots
+#   drill_options  kicad-cli "pcb export drill" options
+#   bom            the BOM format, written by fab_package.py: "jlcpcb" (one
+#                  line per LCSC part) or "pcbway" (PCBWay's template)
+#   placement      the placement-file format: "jlcpcb" (rotations corrected
+#                  from ../jlcpcb-rotations.toml) or "pcbway" (as drawn)
+#   require        the schematic fields every fitted part must have; the
+#                  package is refused when one lacks any
+#   netlist        also write the IPC-D-356 netlist
+#   identity_layer a layer that carries the release as text, added to the
+#                  package; "" until the fab's handling of it is tried
+#   sources        instead of plotting, send the stamped KiCad sources
+#                  (.kicad_pro, .kicad_sch, .kicad_pcb), zipped: for a fab
+#                  that reads the design itself
+
+[jlcpcb]
+fab = "JLCPCB"
+layers = ["F.Cu", "inner", "B.Cu", "F.Silkscreen", "B.Silkscreen", "F.Mask", "B.Mask",
+          "F.Paste", "B.Paste", "Edge.Cuts"]
+names = { "F.Cu" = "CuTop", "B.Cu" = "CuBottom", "F.Silkscreen" = "SilkTop",
+          "B.Silkscreen" = "SilkBottom", "F.Mask" = "MaskTop", "B.Mask" = "MaskBottom",
+          "F.Paste" = "PasteTop", "B.Paste" = "PasteBottom", "Edge.Cuts" = "EdgeCuts",
+          "inner" = "CuIn{n}" }
+gerber_options = ["--use-drill-file-origin", "--subtract-soldermask"]
+mask_margin_zero = false
+drill_options = ["--drill-origin", "plot", "--excellon-units", "in", "--excellon-separate-th"]
+bom = "jlcpcb"
+placement = "jlcpcb"
+require = ["LCSC"]
+netlist = false
+identity_layer = ""
+
+[pcbway]
+fab = "PCBWay"
+layers = ["F.Cu", "B.Cu", "inner", "F.Silkscreen", "B.Silkscreen", "F.Mask", "B.Mask",
+          "F.Paste", "B.Paste", "Edge.Cuts", "User.Comments"]
+names = { "F.Cu" = "F_Cu", "B.Cu" = "B_Cu", "F.Silkscreen" = "F_SilkS",
+          "B.Silkscreen" = "B_SilkS", "F.Mask" = "F_Mask", "B.Mask" = "B_Mask",
+          "F.Paste" = "F_Paste", "B.Paste" = "B_Paste", "Edge.Cuts" = "Edge_Cuts",
+          "User.Comments" = "User_Comments", "inner" = "In{n}_Cu" }
+gerber_options = ["--use-drill-file-origin", "--subtract-soldermask"]
+mask_margin_zero = true
+drill_options = ["--drill-origin", "plot", "--excellon-units", "in", "--excellon-separate-th",
+                 "--excellon-min-header"]
+bom = "pcbway"
+placement = "pcbway"
+require = ["MPN"]
+netlist = true
+identity_layer = ""
+
+[circuithub]
+fab = "CircuitHub"
+sources = true

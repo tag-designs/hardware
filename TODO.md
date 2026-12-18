@@ -83,9 +83,24 @@ Delete an item when it is done.
   release and source commit (decision 0014, plan item 4), the uncertain ones
   marked. `hw_release.py tag --apply`, then push `refs/tags/hw/*`, once the
   user has looked them over.
-- **Release tags and CI** (decision 0014, plan item 6): which checks block a
-  release; GitHub releases with their assets; putting the release on the
-  silkscreen (`${REVISION}` from the title block) so the board text names it.
+- **Releases made by the packager** (decision 0016 on the project site). Done:
+  `fab_package.py`, `fab-profiles.toml`, `jlcpcb-rotations.toml`, and
+  `hw_release.py release` and `package`. Open:
+  - the GitHub ruleset on `refs/tags/hw/*` (no update, no delete), needing the
+    user's go-ahead;
+  - **SOT-23 rotation, open:** orders until August 2026 were sent with 180,
+    the December tables say 270; perhaps the SOT-23 footprints the newer
+    designs use changed. Compare the footprints' pad orientation across those
+    designs, and check in JLCPCB's preview. ADXL362 and the slide DIP switch
+    likewise (`jlcpcb-rotations.toml`'s header);
+  - **remove the committed plugin folders** (`jlcpcb/`, `pcbway_production/`,
+    `production/`, now ignored) once nothing reads them: the files sent are
+    in the data repository's `orders/`, and `fab_package.py selftest` falls
+    back to them only without it;
+  - each design's title blocks (`hw_release.py titles`) and silkscreen
+    `${BOARD_CODE}${RELEASE_NUM}` text, set at its next release;
+  - the rest of the `fab-orders` skill's rewrite (plan item 5);
+  - release documentation (plan item 3) and CI rebuilding a tag (item 6).
 
 ## Documentation
 
