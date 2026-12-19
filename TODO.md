@@ -23,12 +23,35 @@ Delete an item when it is done.
   in `BoardDesigns/Bases/tagbase-lipo-v1/tagbase-lipo-v1-design-review.md`, and
   again in `.kicad-happy.json` and `tagbase-lipo-v1.xml` beside it. Prose only
   — the file names and the analysis are right.
-- **Seven documented boards have no design review.** `BitTagv7`, `PresTag-v6`,
-  `CompassTag`, `tagbase-jlcpcb-v3`, `tag-breakout-l432v2`,
-  `IMUTagNandBMP581-breakout` and `steval-daughter-v2`. Each page says so
-  rather than linking one, so nothing is broken; it is a gap, not a fault.
-  `BitTagv7` and `CompassTag` are the ones most worth having, being the tags
-  most built.
+- **Six documented boards have no design review.** `BitTagv7`, `CompassTag`,
+  `tagbase-jlcpcb-v3`, `tag-breakout-l432v2`, `IMUTagNandBMP581-breakout` and
+  `steval-daughter-v2`. Each page says so rather than linking one, so nothing
+  is broken; it is a gap, not a fault. `BitTagv7` and `CompassTag` are the
+  ones most worth having, being the tags most built.
+- **The PresTag-v6 review is open** (2026-12-19,
+  `BoardDesigns/Tags/PresTag-v6/PresTag-v6-design-review.md`). Its release, r1
+  (code PU1), waits on it. To close it:
+  - **D1:** U1's MPN reads `AT25FF321A-UUN-T (Mouser)` and its value
+    `at25ff321D-UUN`; both should name the AT25FF321A.
+  - **D2:** no part has a Manufacturer or an LCSC number. Which the fab needs
+    depends on the fab chosen for r1 (PCBWay: MPN and Manufacturer; JLCPCB:
+    LCSC; CircuitHub: MPNs).
+  - **R1:** C4 (47 µF, new in v6) leaks across the cell; the tag rests at
+    0.11–0.13 µA. Measure an assembled v6 against a v5 at rest before a
+    production run.
+  - **R2:** C4's courtyard is 0.37 mm from the board edge on a 0.4 mm board
+    delivered in panels; a cracked capacitor shorts the cell. Move it at least
+    1 mm in, or ask the fab for routed tabs away from that edge.
+  - **Questions for the designer:** why C4 was added; whether U2 is the
+    LPS27HHWTR (value, footprint) or the LPS27HHTWTR (MPN, firmware); whether
+    the connecting board's pogo fixture clears C4; whether PA3 tied to GND is
+    intended. The answers go into the report's "Designer responses" and the
+    durable ones into `.kicad-happy.json`.
+  - Cleanups the report lists: the `+2V5` symbol on VIN, the `lib_fp` and
+    Q501 library links, the leftover KiBot, KiCad 5 and `gerbers/` files.
+  - Then the tag `review/PresTag-v6-<date>` (the `design-review` skill), and
+    `docs/src/tags/prestag.md`, which still says no review has been written,
+    links the report.
 
 ## Board designs
 
