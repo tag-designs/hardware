@@ -109,8 +109,7 @@
    "design": "Chargers/MultiCharger",
    "release": "r1",
    "source": "ddb0886034",
-   "evidence": "holes",
-   "uncertain": "Ordered in 2021, before the repository; its holes match the first commit. The files were plotted from NanoTag-paper commit fd9fde0 (github.iu.edu), whose layout matches.",
+   "evidence": "rebuilt",
    "board_text": "BitTag Charger V4",
    "ordered": "2021-08-25",
    "shipped": "2021-09-06",
@@ -124,7 +123,7 @@
     "mask": "green",
     "silk": "white"
    },
-   "note": "Board W342455ASB8, assembly T-B9W342455A. Delivered as 5 panels of 6.",
+   "note": "Board W342455ASB8, assembly T-B9W342455A. Delivered as 5 panels of 6. Checked 2026-12-19: a rebuild from this commit (fab_package.py selftest, then a geometric comparison allowing for the origin and ignoring zone fills) matches every track and pad sent; the zone fills, which KiCad 5 drew as strokes, were not compared. The files were plotted from NanoTag-paper commit fd9fde0 (github.iu.edu), whose layout matches.",
    "group": "Chargers",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Chargers/MultiCharger",
    "substitutions": []
@@ -272,8 +271,7 @@
    "design": "Obsolete/PresTagv5",
    "release": "r1",
    "source": "447bd34504",
-   "evidence": "holes",
-   "uncertain": "Committed after the files were plotted: the holes match, but copper or silkscreen may have changed before the commit.",
+   "evidence": "rebuilt",
    "board_text": "PrTag v5",
    "ordered": "2023-05-16",
    "shipped": "2023-06-01",
@@ -287,7 +285,7 @@
     "mask": "matte black",
     "silk": "white"
    },
-   "note": "Board W342455ASH16, assembly T-H17W342455A. Delivered as 5 panels of 6.",
+   "note": "Board W342455ASH16, assembly T-H17W342455A. Delivered as 5 panels of 6. Checked 2026-12-19: a rebuild from this commit (fab_package.py selftest, then a geometric comparison allowing for the origin and ignoring zone fills) matches every track, via and pad sent, after an origin shift of 139.3, -112.9 mm; only the silkscreen's font rendering differs.",
    "group": "Obsolete",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Obsolete/PresTagv5",
    "substitutions": []
@@ -608,8 +606,7 @@
    "design": "Prototypes/CompassTagBreakout",
    "release": "r1",
    "source": "7a29f5dfc8",
-   "evidence": "holes",
-   "uncertain": "Committed after the files were plotted: the holes match, but copper or silkscreen may have changed before the commit.",
+   "evidence": "rebuilt",
    "board_text": "CompassTag Breakout",
    "ordered": "2025-06-05",
    "shipped": "2025-06-09",
@@ -623,7 +620,7 @@
     "mask": "green",
     "silk": "white"
    },
-   "note": "Batch W202506052218897. Assembly SMT025060561568.",
+   "note": "Batch W202506052218897. Assembly SMT025060561568. Checked 2026-12-19: a rebuild from this commit (fab_package.py selftest, then a geometric comparison allowing for the origin and ignoring zone fills) matches every copper and silkscreen feature sent, the BOM and the CPL; KiBot added a frame of eight lines to each layer, and the files sent lack one zero-length dot on F.Cu.",
    "group": "Prototypes",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Prototypes/CompassTagBreakout",
    "substitutions": []
@@ -797,8 +794,7 @@
    "design": "Prototypes/steval-nandflashv1",
    "release": "r1",
    "source": "949bf6a1a5",
-   "evidence": "holes",
-   "uncertain": "Half the files sent (11 of 22) are in this commit byte for byte, committed the afternoon the files were plotted; the rest differ.",
+   "evidence": "committed",
    "board_text": "STEVAL Daughter -- Nand Flash V1",
    "ordered": "2026-04-07",
    "shipped": "2026-04-10",
@@ -811,7 +807,7 @@
     "mask": "red",
     "silk": "white"
    },
-   "note": "Batch W2026040804058863.",
+   "note": "Batch W2026040804058863. All 11 files sent are in this commit byte for byte (the zip's other 11 are macOS __MACOSX side files), committed a minute after they were plotted.",
    "group": "Prototypes",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Prototypes/steval-nandflashv1",
    "substitutions": []
@@ -905,8 +901,7 @@
    "design": "Prototypes/IMUTagNandBreakout",
    "release": "r1",
    "source": "96b047e0ab",
-   "evidence": "holes",
-   "uncertain": "Committed after the files were plotted: the holes match, but copper or silkscreen may have changed before the commit.",
+   "evidence": "rebuilt",
    "board_text": "ImuTag Breakout NAND BM350 V1",
    "ordered": "2026-07-15",
    "shipped": "2026-07-19",
@@ -920,7 +915,7 @@
     "mask": "green",
     "silk": "white"
    },
-   "note": "Batch W2026071602184317. Assembly SMT026071463565.",
+   "note": "Batch W2026071602184317. Assembly SMT026071463565. Checked 2026-12-19: a rebuild from this commit (fab_package.py selftest, then a geometric comparison allowing for the origin and ignoring zone fills) is identical to the files sent: every Gerber layer, the BOM and the CPL.",
    "group": "Prototypes",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Prototypes/IMUTagNandBreakout",
    "substitutions": []
@@ -1041,8 +1036,7 @@
    "design": "Prototypes/UIUCBreakout",
    "release": "r1",
    "source": "a27c47d121",
-   "evidence": "holes",
-   "uncertain": "Committed after the files were plotted: the holes match, but copper or silkscreen may have changed before the commit.",
+   "evidence": "rebuilt",
    "board_text": "UIUC Breakout V1",
    "ordered": "2026-08-21",
    "shipped": "2026-08-29",
@@ -1056,7 +1050,7 @@
     "mask": "green",
     "silk": "white"
    },
-   "note": "Batch W2026082201383199. Assembly SMT026082063677.",
+   "note": "Batch W2026082201383199. Assembly SMT026082063677. Checked 2026-12-19: a rebuild from this commit (fab_package.py selftest, then a geometric comparison allowing for the origin and ignoring zone fills) matches the files sent on every layer, the BOM and the CPL; the differences were only in how the files are written (drills of 1.0 against 1.001 mm).",
    "group": "Prototypes",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Prototypes/UIUCBreakout",
    "substitutions": []
