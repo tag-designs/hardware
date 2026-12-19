@@ -108,7 +108,7 @@ def extract(design: str, commit: str, dest: Path) -> Path:
                               capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", str(dest)], input=data, check=True)
     archive([f"{where}/"])
-    pcbs = sorted((dest / where).glob("*.kicad_pcb"))
+    pcbs = hw_release.layouts(dest / where)
     if len(pcbs) != 1:
         raise SystemExit(f"{design} at {commit[:10]}: expected one .kicad_pcb in {where}, found {len(pcbs)}")
     wanted = set()

@@ -123,10 +123,19 @@ def resolve(commit: str) -> str | None:
     return git("rev-parse", "-q", "--verify", f"{commit}^{{commit}}", check=False) or None
 
 
+def layouts(directory: Path) -> list[Path]:
+    """The design's layout, as a list of one when there is one: the file named
+    after the directory wins over a stray copy beside it (a backup saved as
+    another .kicad_pcb, as CompassTag once had)."""
+    pcbs = sorted(directory.glob("*.kicad_pcb"))
+    named = [p for p in pcbs if p.stem == directory.name]
+    return named if len(pcbs) > 1 and len(named) == 1 else pcbs
+
+
 def layout_at(design: str, commit: str) -> str | None:
     """The design's layout path at a commit, following renames (hardware/<board>/
     until 2026-05, BoardDesigns/<board>/ until 2026-10, then the groups)."""
-    pcbs = sorted((BOARDS / design).glob("*.kicad_pcb"))
+    pcbs = layouts(BOARDS / design)
     if len(pcbs) != 1:
         return None
     log = git("log", "--follow", "--format=@%H", "--name-only", "--",
@@ -224,7 +233,7 @@ def title_block_problems(design: str) -> list[str]:
     take the revision and date from the release (decision 0016): the layout's
     revision is what each Gerber's X2 ProjectId carries."""
     root = BOARDS / design
-    pcbs = sorted(root.glob("*.kicad_pcb"))
+    pcbs = layouts(root)
     if len(pcbs) != 1:
         return [f"expected one .kicad_pcb in BoardDesigns/{design}, found {len(pcbs)}"]
     want = {"title": None, "rev": ("${RELEASE}",), "date": ("${RELEASE_DATE}",)}
@@ -304,7 +313,7 @@ def fix_titles(design: str) -> list[str]:
     root = BOARDS / design
     if kicad_open(design):
         raise SystemExit(f"{design} is open in KiCad ({', '.join(kicad_open(design))}): close it first")
-    pcb = next(iter(sorted(root.glob("*.kicad_pcb"))))
+    pcb = layouts(root)[0]
     sch = pcb.with_suffix(".kicad_sch")
     changed = []
     st = re.search(r'\(title_block\s+\(title "((?:[^"\\]|\\.)*)"\)', sch.read_text()) if sch.exists() else None
