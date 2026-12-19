@@ -1205,7 +1205,6 @@
    "release": "r1",
    "source": "a4b5ac9d81",
    "evidence": "committed",
-   "uncertain": "The zip sent is in this commit, but the layout committed with it has 105 drill holes against the 101 sent: the layout changed after plotting, and that version was never committed.",
    "board_text": "BitTag Base V8",
    "ordered": "2026-12-14",
    "quantity": 10,
@@ -1218,7 +1217,7 @@
     "mask": "blue",
     "silk": "white"
    },
-   "note": "Batch W2026121504292728. Assembly SMT026121263066.",
+   "note": "Batch W2026121504292728. Assembly SMT026121263066. The files sent were plotted five minutes before this commit, and a rebuild from it (fab_package.py selftest) matches them: every copper and silkscreen layer, the BOM and the drill holes are the same (the plugin wrote J3's four slots as routes). Only two things differ: the plugin left out F.Mask's openings for the unplated holes (its known bug), and the CPL places J3 1.26 mm away from the footprint origin (26.820,-5.135 against -3.875), a placement point, not a move. The plugin's correction table has no entry for that footprint, so check J3 in JLCPCB's preview on the next package. Tagged r1 at this commit on 2026-12-18.",
    "group": "Bases",
    "design_url": "https://github.com/tag-designs/hardware/tree/main/BoardDesigns/Bases/tagbase-v8",
    "substitutions": []
