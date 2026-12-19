@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "project": {
+    "name": "PresTag-v6",
+    "ambient_temperature_c": 25
+  },
+  "design_intent": {
+    "product_class": "production",
+    "ipc_class": 2,
+    "target_market": "research",
+    "expected_lifetime_years": 2,
+    "operating_temp_range": [
+      -10,
+      50
+    ],
+    "preferred_passive_size": "0201",
+    "test_coverage_target": 0.0,
+    "notes": [
+      "PresTag-v6 is the production PresTag: an archival pressure logger for songbirds, 17 x 9 mm, 2 layers, 0.4 mm thick.",
+      "It is PresTag-v5 (built by PCBWay, order G1046275, 2023) with two changes: C4, a 47 uF 0603 bulk capacitor on VIN (bottom side), and U2 pin 3 (Reserved) tied to GND as the LPS27 datasheet requires.",
+      "The design files are named v6; the bottom silkscreen says 'PrTag v6'."
+    ]
+  },
+  "power_profile": {
+    "source": "software/embedded/tags/PresTag/endurance.toml (measured, fw-v0.9) and the CompassTag profile for the same flash.",
+    "typical_current_a": 1.3e-07,
+    "normal_operating_current_max_a": 0.001,
+    "peak_current_a": 0.01,
+    "peak_condition": "Flash program/erase (as CompassTag, same AT25FF321A)",
+    "notes": [
+      "Resting current measured 0.11-0.13 uA (endurance.toml), so any leakage of tens of nA matters.",
+      "Supply: an MS621 rechargeable cell (J401) through D401 (CDBQC0130L Schottky) onto VIN; no regulator. The +2V5 power symbol sits on VIN (ERC multiple_net_names).",
+      "Narrow 0.127 mm traces are a fabrication-process concern, not a current-capacity one."
+    ]
+  },
+  "mating_design": {
+    "name": "PresTag-v6 on a connecting board (via J201)",
+    "host_mcu": "STM32L431KCU6",
+    "source": "Derived 2026-12-19 from the schematic by kicad-helpers/stm32_pinmap.py, AFs from ST's STM32_open_pin_data; firmware board software/embedded/boards/PresTagv3 (contract PresTag-v6).",
+    "notes": [
+      "J201 (tagpoints6, bottom) carries 1 VIN, 2 VBAT, 3 SWDIO, 4 SWCLK, 5 RST, 6 GND to the connecting board's pogo pins.",
+      "Q501's base series resistor is on the connecting board, not this board.",
+      "J301-J304 are 1.1 mm holes, not I/O. J401 is the MS621 cell (top side).",
+      "Flash (PA4-PA7) and LPS27 (PA10-PA12, PB3) need the same SPI1 signals: firmware switches the pins between them."
+    ],
+    "host_pin_map": [
+      {
+        "breakout_header": "U302.2",
+        "breakout_net": "clkout",
+        "host_pin": "PC14",
+        "host_function": "LSE input in bypass mode (RCC_OSC32_IN)",
+        "connected_part": "U501 RV-3028 CLKOUT",
+        "required_state": "LSE bypass; never drive.",
+        "reason": "The RTC's 32.768 kHz CLKOUT is the MCU's LSE: no crystal on the board."
+      },
+      {
+        "breakout_header": "U302.3",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PC15",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.4",
+        "breakout_net": "NRST",
+        "host_pin": "NRST",
+        "host_function": "reset",
+        "connected_part": "C502, Q501 collector",
+        "required_state": "-",
+        "reason": "The connecting board pulls NRST low through Q501, whose base resistor is on that board."
+      },
+      {
+        "breakout_header": "U302.6",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA0",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.7",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA1",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.8",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA2",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.9",
+        "breakout_net": "GND",
+        "host_pin": "PA3",
+        "host_function": "tied to GND",
+        "connected_part": "GND",
+        "required_state": "Analog or input; NEVER output high.",
+        "reason": "Tied to ground since v5 (built). Driving it high shorts the rail through the pin."
+      },
+      {
+        "breakout_header": "U302.10",
+        "breakout_net": "AT25_nCS",
+        "host_pin": "PA4",
+        "host_function": "GPIO output, flash chip select",
+        "connected_part": "U1 nCS",
+        "required_state": "Output high (deselected) as the first GPIO action.",
+        "reason": "No external pull-up: deselect is a firmware contract."
+      },
+      {
+        "breakout_header": "U302.11",
+        "breakout_net": "AT25_SCK",
+        "host_pin": "PA5",
+        "host_function": "SPI1_SCK (AF5)",
+        "connected_part": "U1 SCK",
+        "required_state": "AF5 while the flash is in use.",
+        "reason": "Shares SPI1 with the LPS27: one group at a time."
+      },
+      {
+        "breakout_header": "U302.12",
+        "breakout_net": "AT25_MISO",
+        "host_pin": "PA6",
+        "host_function": "SPI1_MISO (AF5)",
+        "connected_part": "U1 SO",
+        "required_state": "AF5 while the flash is in use.",
+        "reason": "Shares SPI1 with the LPS27."
+      },
+      {
+        "breakout_header": "U302.13",
+        "breakout_net": "AT25_MOSI",
+        "host_pin": "PA7",
+        "host_function": "SPI1_MOSI (AF5)",
+        "connected_part": "U1 SI",
+        "required_state": "AF5 while the flash is in use.",
+        "reason": "Shares SPI1 with the LPS27."
+      },
+      {
+        "breakout_header": "U302.14",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB0",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.15",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB1",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.18",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA8",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.19",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA9",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.20",
+        "breakout_net": "LPS_CS",
+        "host_pin": "PA10",
+        "host_function": "GPIO output, LPS27 chip select",
+        "connected_part": "U2 CS",
+        "required_state": "High while U2 is powered; analog while LPS_PWR is off.",
+        "reason": "A driven CS into an unpowered sensor back-powers it."
+      },
+      {
+        "breakout_header": "U302.21",
+        "breakout_net": "LPS_MISO",
+        "host_pin": "PA11",
+        "host_function": "SPI1_MISO (AF5)",
+        "connected_part": "U2 SDO/SA0",
+        "required_state": "AF5 while the sensor is in use.",
+        "reason": "Same SPI1 signal as PA6: remap at run time."
+      },
+      {
+        "breakout_header": "U302.22",
+        "breakout_net": "LPS_MOSI",
+        "host_pin": "PA12",
+        "host_function": "SPI1_MOSI (AF5)",
+        "connected_part": "U2 SDA/SDI",
+        "required_state": "AF5 while the sensor is in use.",
+        "reason": "Same SPI1 signal as PA7: remap at run time."
+      },
+      {
+        "breakout_header": "U302.23",
+        "breakout_net": "SWDIO",
+        "host_pin": "PA13",
+        "host_function": "SWDIO",
+        "connected_part": "J201.3",
+        "required_state": "Default (SWD).",
+        "reason": "Programming through the connecting board."
+      },
+      {
+        "breakout_header": "U302.24",
+        "breakout_net": "SWCLK",
+        "host_pin": "PA14",
+        "host_function": "SWCLK",
+        "connected_part": "J201.4",
+        "required_state": "Default (SWD).",
+        "reason": "Programming through the connecting board."
+      },
+      {
+        "breakout_header": "U302.25",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA15",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Has a default pull-up: set it explicitly."
+      },
+      {
+        "breakout_header": "U302.26",
+        "breakout_net": "LPS_SCK",
+        "host_pin": "PB3",
+        "host_function": "SPI1_SCK (AF5)",
+        "connected_part": "U2 SCL/SPC",
+        "required_state": "AF5 while the sensor is in use.",
+        "reason": "Same SPI1 signal as PA5: remap at run time. AF0 TRACESWO is given up."
+      },
+      {
+        "breakout_header": "U302.27",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB4",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Unused."
+      },
+      {
+        "breakout_header": "U302.28",
+        "breakout_net": "LPS_PWR",
+        "host_pin": "PB5",
+        "host_function": "GPIO output, sensor power",
+        "connected_part": "U2 VDD and VDD_IO, C1",
+        "required_state": "Low except while measuring.",
+        "reason": "The LPS27 is powered from this pin."
+      },
+      {
+        "breakout_header": "U302.29",
+        "breakout_net": "SDA",
+        "host_pin": "PB6",
+        "host_function": "software I2C data",
+        "connected_part": "U501 SDA",
+        "required_state": "Bit-banged on internal pull-ups.",
+        "reason": "SDA/SCL are the reverse of I2C1's pins, so the firmware bit-bangs (accepted in the firmware's hardware.json)."
+      },
+      {
+        "breakout_header": "U302.30",
+        "breakout_net": "SCL",
+        "host_pin": "PB7",
+        "host_function": "software I2C clock",
+        "connected_part": "U501 SCL",
+        "required_state": "Bit-banged on internal pull-ups.",
+        "reason": "As PB6."
+      },
+      {
+        "breakout_header": "U302.31",
+        "breakout_net": "GND",
+        "host_pin": "BOOT0",
+        "host_function": "boot strap",
+        "connected_part": "GND",
+        "required_state": "-",
+        "reason": "Tied directly to GND: boots from main flash with the default option bytes."
+      }
+    ]
+  },
+  "analysis": {
+    "output_dir": "analysis",
+    "retention": 5,
+    "auto_diff": true,
+    "track_in_git": true,
+    "diff_threshold": "major",
+    "power_rails": {
+      "voltage_overrides": {
+        "VIN": 3.0,
+        "VBAT": 3.0,
+        "+2V5": 3.0,
+        "LPS_PWR": 3.0
+      }
+    }
+  },
+  "suppressions": [
+    {
+      "rule_id": "CC-002",
+      "reason": "0.127 mm traces on a sub-microamp tag: a process-selection note, not current capacity."
+    },
+    {
+      "rule_id": "FD-001",
+      "reason": "PresTag v3/v4 (CircuitHub) and v5 (PCBWay) were assembled without board fiducials; the fabs use the panel's."
+    },
+    {
+      "rule_id": "GP-002",
+      "reason": "2-layer 17 x 9 mm tag with no zones, as built since v3. EMC ground-plane rules do not apply at these currents and edge rates."
+    },
+    {
+      "rule_id": "RP-001",
+      "reason": "Follows from GP-002: there is no reference plane to stitch."
+    },
+    {
+      "rule_id": "RP-002",
+      "reason": "Plane-gap findings come from the analyzer's own islands; KiCad DRC reports no unconnected items."
+    },
+    {
+      "rule_id": "CK-003",
+      "reason": "The 'connectors' are the cell holder, the pogo contact pads and 1.1 mm holes, not cables."
+    },
+    {
+      "rule_id": "TV-001",
+      "reason": "U302 dissipates microwatts; thermal vias are not needed."
+    },
+    {
+      "rule_id": "TE-001",
+      "reason": "J201's six pads are the test access; ICT coverage is not the target."
+    },
+    {
+      "rule_id": "PR-002",
+      "components": [
+        "U1"
+      ],
+      "nets": [
+        "AT25_nCS"
+      ],
+      "reason": "Flash deselect is a firmware contract (house convention)."
+    },
+    {
+      "rule_id": "PU-001",
+      "components": [
+        "U2"
+      ],
+      "reason": "LPS27 INT_DRDY is unused (the firmware polls); it is an output and may float."
+    },
+    {
+      "rule_id": "RS-001",
+      "nets": [
+        "VBAT"
+      ],
+      "reason": "VBAT is the cell at J401 and the charging input at J201.2."
+    }
+  ],
+  "reviewer_notes": {
+    "known_false_positives": [
+      "stm32_pinmap.py says BOOT0 is 'pulled via R1.2': BOOT0 is tied to GND directly; R1 (RTC VBACKUP to GND, per the RV-3028 manual) only shares the net.",
+      "DRC malformed_courtyard x18 are all U2's LPS27 footprint, shipped on v5; DRC has no clearance or unconnected items.",
+      "DRC lib_footprint_mismatch x16: library copies newer than the board's; not a board change."
+    ],
+    "open_items": []
+  }
+}

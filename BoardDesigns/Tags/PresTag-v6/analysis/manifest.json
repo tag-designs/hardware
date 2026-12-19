@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "project": "PresTag-v6.kicad_pro",
+  "current": "2026-12-19_1122",
+  "runs": {
+    "2026-12-19_1122": {
+      "source_hashes": {
+        "PresTag-v6.kicad_sch": "sha256:f74741c54dd25917a18dfca308c58bd4b2fdae537547caa81957012a7f0e6da6",
+        "PresTag-v6.kicad_pcb": "sha256:cdb8c1977b41acf8e210f4d8f345f5e820426108a65ced46d29dbe67d8ccc8d0",
+        "schematic.json": "sha256:e04a9cfd4e98c6f4e980cdba40e5ee7ddad3d70dabb60ed880189122ded6d9b3",
+        "pcb.json": "sha256:3f9f9b4841a16a5ae69700acc25db3e64d5e6eee51599fddc2cf35608af0803a"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "cross_analysis": "cross_analysis.json",
+        "emc": "emc.json",
+        "thermal": "thermal.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py PresTag-v6.kicad_sch"
+      },
+      "generated": "2026-12-19T11:25:59-05:00",
+      "pinned": false
+    }
+  }
+}

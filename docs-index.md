@@ -153,6 +153,10 @@ are not listed.
 - [Important note](BoardDesigns/Tags/imutag-smps/Notes.md) — Pin-assignment notes for the IMUTag on STM32L432 and STM32U375, giving the SPI pins for the flash, LSM6DSV IMU, AK09940A magnetometer and LPS22DV, and the PB7 BOOT0 option-byte caveat; identical to Tags/imutag/Notes.md.
 - [imutag-smps Design Review](BoardDesigns/Tags/imutag-smps/imutag-smps-design-review.md) *(review)* — Two design reviews of imutag-smps (2026-08-26 and 2026-09-02 to 09-03), finding the geometry fab-ready but the TPS62840YBGR unable to force PWM, with magnetometer noise, the STM32U375 pin map and a before-fab checklist.
 
+### Tags / PresTag-v6
+
+- [PresTag-v6 Design Review](BoardDesigns/Tags/PresTag-v6/PresTag-v6-design-review.md) *(review)* — Design review (2026-12-19) of PresTag-v6, the production PresTag (v5, built by PCBWay in 2023, plus a 47 uF bulk capacitor and the LPS27's reserved pin grounded), finding the circuit sound but the BOM not ready for a fab and the new capacitor's leakage and edge placement open.
+
 ### Tags / UIUCTag
 
 - [UIUCTag Design Review](BoardDesigns/Tags/UIUCTag/UIUCTag-design-review.md) *(review)* — Design review (2026-10-14) of UIUCTag, the 19 x 10 mm BitPresTagBMP585 variant with an ADXL362 for activity detection, finding it electrically ready to fabricate with nothing open, a verified fab package and its STM32L432 pin map.
