@@ -98,15 +98,35 @@ def kicad_version() -> str:
 # --- the design at a commit ------------------------------------------------------
 
 def extract(design: str, commit: str, dest: Path) -> Path:
-    """Copy the design's directory at the commit into dest; return its layout."""
+    """Copy the design's directory at the commit into dest, at the path it had
+    then, with the 3D models its layout references from inside the repository
+    (paths like ${KIPRJMOD}/../../kicad_libraries/...), so the renders and the
+    STEP draw every part. Return the layout."""
     where = hw_release.directory_at(design, commit)
-    archive = subprocess.run(["git", "-C", str(REPO), "archive", "--format=tar", commit, f"{where}/"],
-                             capture_output=True, check=True).stdout
-    subprocess.run(["tar", "-x", "-C", str(dest), f"--strip-components={where.count('/') + 1}"],
-                   input=archive, check=True)
-    pcbs = sorted(p for p in dest.glob("*.kicad_pcb"))
+    def archive(paths: list[str]) -> None:
+        data = subprocess.run(["git", "-C", str(REPO), "archive", "--format=tar", commit, "--", *paths],
+                              capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(dest)], input=data, check=True)
+    archive([f"{where}/"])
+    pcbs = sorted((dest / where).glob("*.kicad_pcb"))
     if len(pcbs) != 1:
         raise SystemExit(f"{design} at {commit[:10]}: expected one .kicad_pcb in {where}, found {len(pcbs)}")
+    wanted = set()
+    for ref in set(re.findall(r'\(model "([^"]+)"', pcbs[0].read_text())):
+        if not ref.startswith("${KIPRJMOD}"):
+            continue          # a KiCad library model, resolved by the installation
+        path = os.path.normpath(f"{where}/{ref[len('${KIPRJMOD}'):].lstrip('/')}")
+        if path.startswith("..") or (dest / path).exists():
+            continue
+        wanted.add(path)
+    if wanted:
+        dirs = sorted({os.path.dirname(p) for p in wanted})
+        listing = set(subprocess.run(["git", "-C", str(REPO), "ls-tree", "-r", "--name-only", commit, "--",
+                                      *[d + "/" for d in dirs]], capture_output=True, text=True).stdout.split("\n"))
+        stems = {os.path.splitext(p)[0] for p in wanted}
+        found = sorted(p for p in listing if p and os.path.splitext(p)[0] in stems)   # .wrl and .step alike
+        for i in range(0, len(found), 200):
+            archive(found[i:i + 200])
     return pcbs[0]
 
 
@@ -351,6 +371,62 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+# --- the release's documentation -------------------------------------------------
+
+GEOMETRY = REPO / "Mechanical" / "tools" / "board_geometry.py"
+FIT = HERE / "fit_render.py"
+# The settings of the board-docs CMake target (../CMakeLists.txt), so a
+# release's renders look like the site's.
+RENDER = ["--rotate", "0,0,90", "--zoom", "0.5", "--preset", "follow_pcb_editor", "--quality", "high",
+          "--width", "2400", "--height", "2400", "--background", "transparent"]
+
+
+def pillow_python() -> str | None:
+    """An interpreter that can import Pillow, for fit_render.py."""
+    for exe in (os.environ.get("FIT_PYTHON"), sys.executable, shutil.which("python3.13"),
+                "/opt/homebrew/bin/python3.13", shutil.which("python3")):
+        if exe and subprocess.run([exe, "-c", "import PIL"], capture_output=True).returncode == 0:
+            return exe
+    return None
+
+
+def make_docs(pcb: Path, dest: Path, stem: str) -> list[str]:
+    """The release's documentation, from the stamped copy: schematic PDF, top
+    and bottom renders, STEP and GLB of the assembled board, and the case
+    inputs (the Edge.Cuts outline as DXF, board_geometry.py's outline and
+    geometry). Returns warnings."""
+    dest.mkdir(parents=True, exist_ok=True)
+    warnings = []
+    sch = pcb.with_suffix(".kicad_sch")
+    if sch.exists():
+        kicad("sch", "export", "pdf", "--no-background-color", "--output", str(dest / f"{stem}-schematic.pdf"), str(sch))
+    else:
+        warnings.append(f"no {sch.name}: no schematic PDF")
+    fit = pillow_python()
+    for side in ("top", "bottom"):
+        out = dest / f"{stem}-{side}.png"
+        raw = dest / f"{stem}-{side}.raw.png"
+        kicad("pcb", "render", "--side", side, *RENDER, "--output", str(raw), str(pcb))
+        if fit:
+            subprocess.run([fit, str(FIT), str(raw), "--output", str(out)], check=True, capture_output=True)
+            raw.unlink()
+        else:
+            raw.rename(out)
+            warnings.append("Pillow not found (set FIT_PYTHON): renders left untrimmed")
+    kicad("pcb", "export", "step", "--subst-models", "--force", "--output", str(dest / f"{stem}.step"), str(pcb))
+    kicad("pcb", "export", "glb", "--subst-models", "--force", "--include-pads", "--include-silkscreen",
+          "--include-soldermask", "--output", str(dest / f"{stem}.glb"), str(pcb))
+    kicad("pcb", "export", "dxf", "--layers", "Edge.Cuts", "--output-units", "mm", "--mode-single",
+          "--output", str(dest / f"{stem}-outline.dxf"), str(pcb))
+    r = subprocess.run([sys.executable, str(GEOMETRY), str(pcb), "--scad", str(dest / f"{stem}-board_outline.scad"),
+                        "--json", str(dest / f"{stem}-geometry.json")], capture_output=True, text=True)
+    if r.returncode:
+        warnings.append(f"board_geometry.py: {(r.stderr or r.stdout).strip().splitlines()[-1]}")
+        r = subprocess.run([sys.executable, str(GEOMETRY), str(pcb), "--json", str(dest / f"{stem}-geometry.json")],
+                           capture_output=True, text=True)
+    return warnings
+
+
 def run_checks(pcb: Path, dest: Path) -> dict:
     """ERC and DRC on the stamped copy; the reports are kept with the packages."""
     dest.mkdir(parents=True, exist_ok=True)
@@ -395,7 +471,7 @@ def source_files(pcb: Path) -> list[Path]:
 
 def build(design: str, commit: str, label: str, fabs: list[str], out: Path,
           when: datetime.datetime | None = None, package: int = 1, test: bool = False,
-          checks: bool = True) -> dict:
+          checks: bool = True, docs: bool = False) -> dict:
     """Make the packages of one design at one commit; return the manifest.
 
     label is the release (r3), "draft", or "test". Refuses, unless test, when
@@ -424,6 +500,9 @@ def build(design: str, commit: str, label: str, fabs: list[str], out: Path,
     top = out / f"{name}-{label}"
     mpath = top / "manifest.json"
     old = json.loads(mpath.read_text()) if mpath.exists() else {}
+    if old and old.get("commit") != commit and label in ("draft", "test"):
+        shutil.rmtree(top)          # a draft or test of another commit: replaced
+        old = {}
     if old and old.get("commit") != commit:
         raise SystemExit(f"{top} holds packages made from {old.get('commit', '?')[:10]}, "
                          f"not {commit[:10]}: move it aside first")
@@ -433,7 +512,8 @@ def build(design: str, commit: str, label: str, fabs: list[str], out: Path,
         "commit": commit, "date": when.isoformat(timespec="seconds"),
         "kicad": kicad_version(), "test": test, "variables": variables,
         "fab_data_uncommitted": [l[3:] for l in fab_data_changed],
-        "checks": old.get("checks", {}), "packages": dict(old.get("packages", {})),
+        "checks": old.get("checks", {}), "docs": old.get("docs", {}),
+        "docs_warnings": old.get("docs_warnings", []), "packages": dict(old.get("packages", {})),
     }
     SCRATCH.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=SCRATCH) as tmp:
@@ -443,12 +523,16 @@ def build(design: str, commit: str, label: str, fabs: list[str], out: Path,
         stamp(base_pcb, variables)
         if checks:
             manifest["checks"] = run_checks(base_pcb, top / "checks")
+        if docs:
+            shutil.rmtree(top / "docs", ignore_errors=True)
+            manifest["docs_warnings"] = make_docs(base_pcb, top / "docs", f"{name}-{label}")
+            manifest["docs"] = {f.name: sha256(f) for f in sorted((top / "docs").iterdir())}
         for fab in fabs:
             profile = profiles[fab]
             if profile.get("identity_layer"):
                 raise SystemExit(f"{fab}: identity_layer is not implemented yet")
             src = Path(tmp) / f"design-{fab}"
-            shutil.copytree(base_src, src, symlinks=True)
+            shutil.copytree(base_pcb.parent, src, symlinks=True)
             pcb = src / base_pcb.name
             dest = top / f"{fab}-{package}"
             if dest.exists():
@@ -461,7 +545,7 @@ def build(design: str, commit: str, label: str, fabs: list[str], out: Path,
                 zpath = dest / f"{stem}-sources.zip"
                 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
                     for f in files:
-                        info = zipfile.ZipInfo(f"{name}/{f.resolve().relative_to(src.resolve()).as_posix()}",
+                        info = zipfile.ZipInfo(f"{name}/{f.resolve().relative_to(pcb.parent.resolve()).as_posix()}",
                                                date_time=when.timetuple()[:6])
                         info.compress_type = zipfile.ZIP_DEFLATED
                         z.writestr(info, f.read_bytes())

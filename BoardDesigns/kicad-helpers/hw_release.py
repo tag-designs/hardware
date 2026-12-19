@@ -19,7 +19,9 @@ decision 0015.
       no change since but its labels (or --after-review WHY), its title blocks
       take ${RELEASE} and ${RELEASE_DATE}, it has a board code and the fab
       data is committed; tag it, push the tag,
-      make the packages from the tag and create the GitHub release. Dry run
+      make the packages and the documentation (schematic PDF, renders, STEP,
+      GLB, and the case inputs: outline DXF, board_outline.scad, geometry
+      JSON) from the tag and create the GitHub release. Dry run
       without --apply. Run again after a stop: it resumes from the tag.
 
   hw_release.py package DESIGN --fab PROFILE [--release rN | --draft] [--package N] [--upload]
@@ -428,6 +430,8 @@ def release_assets(manifest: dict, top: Path, keys: list[str]) -> list[Path]:
     files = []
     for key in keys:
         files += sorted((top / key).iterdir())
+    if (top / "docs").is_dir():
+        files += sorted((top / "docs").iterdir())
     for src, name in ((top / "manifest.json", f"{stem}-manifest.json"),
                       (top / "checks" / "erc.json", f"{stem}-erc.json"),
                       (top / "checks" / "drc.json", f"{stem}-drc.json")):
@@ -444,8 +448,23 @@ def report_checks(manifest: dict) -> None:
         print(f"  {kind.upper()}: {text}")
 
 
+def publish_assets(tag: str, title: str, files: list[Path]) -> None:
+    """Add files to the tag's GitHub release, creating it from the tag's
+    message if it does not exist (a release tagged before the packager)."""
+    exists = subprocess.run(["gh", "release", "view", tag], cwd=REPO, capture_output=True).returncode == 0
+    if exists:
+        subprocess.run(["gh", "release", "upload", tag, "--clobber", *map(str, files)], cwd=REPO, check=True)
+    else:
+        note = git("for-each-ref", f"refs/tags/{tag}", "--format=%(contents)")
+        subprocess.run(["gh", "release", "create", tag, "--verify-tag", "--latest=false",
+                        "--title", title, "--notes", note, *map(str, files)], cwd=REPO, check=True)
+
+
 def cmd_package(args) -> int:
     design = args.design.strip("/")
+    if not args.fab and not args.docs:
+        print("give --fab, --docs, or both", file=sys.stderr)
+        return 1
     fp = fab_package()
     if args.draft:
         commit = git("rev-parse", "HEAD")
@@ -477,11 +496,16 @@ def cmd_package(args) -> int:
             return 1
         when = tag_date(tag)
     out = Path(args.out)
-    manifest = fp.build(design, commit, label, args.fab, out, when=when, package=args.package)
+    manifest = fp.build(design, commit, label, args.fab, out, when=when, package=args.package,
+                        docs=args.docs)
     top = out / f"{design.rsplit('/', 1)[-1]}-{label}"
     keys = [f"{fab}-{args.package}" for fab in args.fab]
     print(f"{design} {label} ({manifest['code']}) from {commit[:10]}: {top}")
     report_checks(manifest)
+    for name in manifest.get("docs", {}) if args.docs else []:
+        print(f"  docs/{name}")
+    for w in manifest.get("docs_warnings", []) if args.docs else []:
+        print(f"  warning (documentation): {w}")
     for key in keys:
         for name in manifest["packages"][key]["files"]:
             print(f"  {key}/{name}")
@@ -492,8 +516,7 @@ def cmd_package(args) -> int:
             print("a draft is not uploaded to a release", file=sys.stderr)
             return 1
         files = release_assets(manifest, top, keys)
-        subprocess.run(["gh", "release", "upload", hw_tag(design, label), "--clobber",
-                        *map(str, files)], cwd=REPO, check=True)
+        publish_assets(hw_tag(design, label), f"{design.rsplit('/', 1)[-1]} {label} ({manifest['code']})", files)
         print(f"uploaded to the GitHub release {hw_tag(design, label)}")
     return 0
 
@@ -580,9 +603,11 @@ def cmd_release(args) -> int:
         return 1
     fp = fab_package()
     out = Path(args.out)
-    manifest = fp.build(design, head, name, args.fab, out, when=tag_date(tag), package=1)
+    manifest = fp.build(design, head, name, args.fab, out, when=tag_date(tag), package=1, docs=True)
     top = out / f"{design.rsplit('/', 1)[-1]}-{name}"
-    print(f"made {', '.join(args.fab)} packages in {top}")
+    print(f"made {', '.join(args.fab)} packages and the documentation in {top}")
+    for w in manifest.get("docs_warnings", []):
+        print(f"  warning (documentation): {w}")
     report_checks(manifest)
     for fab in args.fab:
         for w in manifest["packages"][f"{fab}-1"]["warnings"]:
@@ -590,14 +615,7 @@ def cmd_release(args) -> int:
     if args.no_github:
         return 0
     files = release_assets(manifest, top, [f"{fab}-1" for fab in args.fab])
-    exists = subprocess.run(["gh", "release", "view", tag], cwd=REPO, capture_output=True).returncode == 0
-    if exists:
-        subprocess.run(["gh", "release", "upload", tag, "--clobber", *map(str, files)], cwd=REPO, check=True)
-    else:
-        note = git("for-each-ref", f"refs/tags/{tag}", "--format=%(contents)")
-        subprocess.run(["gh", "release", "create", tag, "--verify-tag", "--latest=false",
-                        "--title", f"{design.rsplit('/', 1)[-1]} {name} ({manifest['code']})",
-                        "--notes", note, *map(str, files)], cwd=REPO, check=True)
+    publish_assets(tag, f"{design.rsplit('/', 1)[-1]} {name} ({manifest['code']})", files)
     print(f"GitHub release {tag}: {len(files)} files")
     return 0
 
@@ -734,13 +752,16 @@ def main() -> int:
     s.add_argument("--after-review", help="accept changes since the last review, saying what and why")
     s.set_defaults(fn=cmd_release)
     s = sub.add_parser("package", help="make a release's packages again, or a draft's")
-    s.add_argument("design"); s.add_argument("--fab", action="append", required=True)
+    s.add_argument("design"); s.add_argument("--fab", action="append", default=[],
+                                             help="a profile; none with --docs makes the documentation alone")
     g = s.add_mutually_exclusive_group()
     g.add_argument("--draft", action="store_true", help="from HEAD, untagged: silkscreen <code>?, headers 'draft'")
     g.add_argument("--release", help="the release, e.g. r3; default the latest tagged")
     s.add_argument("--package", type=int, default=1, help="2, 3...: a correction of fab data after the release")
     s.add_argument("--out", default=str(FAB_OUT))
     s.add_argument("--upload", action="store_true", help="add the package to the release's GitHub release")
+    s.add_argument("--docs", action="store_true",
+                   help="also make the documentation: schematic PDF, renders, STEP, GLB, case inputs")
     s.set_defaults(fn=cmd_package)
     s = sub.add_parser("titles", help="check the title blocks of designs")
     s.add_argument("designs", nargs="*")

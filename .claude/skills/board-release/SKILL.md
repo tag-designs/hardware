@@ -171,9 +171,19 @@ python3 BoardDesigns/kicad-helpers/fab_package.py selftest --only <order id>
 Gerbers, BOM and CPL should all be the same; a rotation that differs is a fix
 made at the fab, to put in the rotation table.
 
-## Not yet in the release
+## The release's documentation
 
-The release documentation (schematic PDF, renders, STEP, a 3D view and the
-case inputs as release assets, and the sites showing the latest release) is
-plan item 3 of decision 0016; until then, `board-figures` regenerates the
-committed figures as before.
+`release` also makes, from the same stamped copy, and attaches to the GitHub
+release: the schematic PDF, top and bottom renders, the STEP and GLB of the
+assembled board, and the case inputs (`-outline.dxf`, `-board_outline.scad`,
+`-geometry.json`), about a minute a board. A tag case is made from these, not
+from `main`. In step 5, look at the renders: a part missing from them is a 3D
+model that did not resolve (`check_models.py`).
+
+For a release tagged before the packager, the documentation is made and
+published with `package <design> --release r<N> --fab <fab> --docs --upload`,
+which creates its GitHub release from the tag; with the user's agreement,
+since it publishes.
+
+The sites still show the committed figures (`board-figures`); showing the
+latest release instead is plan item 3 of decision 0016.

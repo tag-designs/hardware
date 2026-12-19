@@ -100,7 +100,14 @@ Delete an item when it is done.
   - each design's title blocks (`hw_release.py titles`) and silkscreen
     `${BOARD_CODE}${RELEASE_NUM}` text, set at its next release;
   - the rest of the `fab-orders` skill's rewrite (plan item 5);
-  - release documentation (plan item 3) and CI rebuilding a tag (item 6).
+  - release documentation (plan item 3): made by the packager now; still to
+    do are publishing it for the tagged releases, `boards.json`'s latest
+    release, the sites fetching the assets and `board_3d()`. Most documented
+    boards have changed since their last release (`hw_release.py status`),
+    some perhaps only by format upgrades or model paths: telling those from
+    real changes (the geometry JSON and the netlist) decides what the pages
+    can show;
+  - CI rebuilding a tag (item 6).
 
 ## Documentation
 
