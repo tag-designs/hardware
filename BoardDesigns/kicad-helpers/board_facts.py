@@ -180,6 +180,7 @@ def build() -> dict:
             "pcb": f"BoardDesigns/{entry['pcb']}",
             **board_facts(pcb),
             "cells": entry["cells"],
+            "production": bool(entry.get("production", False)),
             "render_top": published(f"images/boards/{stem}-top.png"),
             "render_bottom": published(f"images/boards/{stem}-bottom.png"),
             "schematic": published(f"schematics/{stem}.pdf"),

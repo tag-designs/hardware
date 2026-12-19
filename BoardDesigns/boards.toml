@@ -17,6 +17,8 @@
 #   pcb     its layout, relative to BoardDesigns/
 #   page    its page on the hardware site, relative to docs/src/
 #   cells   the cells it can carry, keys of [cells.*] below
+#   production  optional: true for the board each family builds now; the
+#               project site's Downloads page lists its latest release
 #   mass_g     optional: the finished tag's measured mass without harness, in
 #              grams; leave it out until it has been weighed
 #   mass_note  with mass_g: what was weighed (which cell, coated or not)
@@ -40,6 +42,7 @@ family = "BitTag"
 pcb = "Tags/BitTagv7/BitTagv7.kicad_pcb"
 page = "tags/bittag.md"
 cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+production = true
 
 [boards.BitTagNG]
 name = "BitTagNG"
@@ -54,6 +57,7 @@ family = "PresTag"
 pcb = "Tags/PresTag-v6/PresTag-v6.kicad_pcb"
 page = "tags/prestag.md"
 cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+production = true
 
 [boards.CompassTag]
 name = "CompassTag"
@@ -68,6 +72,7 @@ family = "UIUC Tag"
 pcb = "Tags/UIUCTag/UIUCTag.kicad_pcb"
 page = "tags/uiuctag.md"
 cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+production = true
 
 [boards.imutag-smps]
 name = "imutag-smps"
@@ -75,6 +80,7 @@ family = "IMUTag"
 pcb = "Tags/imutag-smps/imutag-smps.kicad_pcb"
 page = "tags/imutag.md"
 cells = ["LiPo-12mAh"]
+production = true
 
 [cells.MS621FE-FL11E]
 name = "Seiko MS621FE-FL11E"
