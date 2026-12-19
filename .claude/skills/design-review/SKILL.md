@@ -69,9 +69,11 @@ PYTHONPATH=../../kicad-helpers python3 ../../kicad-helpers/stm32_pinmap.py      
 ## 4. Close out, only when the user says the review is complete
 
 "Closing out a review" in `AGENTS.md`:
-- an annotated tag `review/<board>-<YYYY-MM-DD>`;
-- the fab package with the gerber zip force-added;
+- an annotated tag `review/<board>-<YYYY-MM-DD>`, which the `board-release`
+  skill requires before a release;
 - DRC and ERC re-run on the committed state.
+
+No fab package is plotted or committed: the release makes it from its tag.
 
 Tags and commits are made only when the user asks.
 

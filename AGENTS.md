@@ -295,22 +295,18 @@ capacitance, driver impedance). Read the docstring before quoting a number.
   idempotent. Additional functions are included as alternates too — that is how
   `RCC_OSC32_IN` becomes selectable on PC14.
 
-## Closing out a review — commit, tag, fab package
+## Closing out a review — commit and tag
 
 - **Tag a completed review** `review/<board>-<YYYY-MM-DD>`, annotated, with the
   closing state in the message (edge clearance, annular ring, DRC/ERC, drill
   reconciliation, BOM/CPL, and the order spec). The `review/` namespace keeps
   these clear of the repo-wide release tags (`v1.2` … `v2.1`). First one:
   `review/imutag-nand-bmp581-2026-09-01`.
-- **Commit the fab package, and force-add the gerber archive.**
-  `BoardDesigns/.gitignore` excludes `*.zip`, so a plain `git add` captures the
-  BOM, CPL and netlist but *not* the gerbers — the thing actually sent. Plugin
-  output is not byte-identical to a `kicad-cli` re-plot (different aperture
-  macros, X2 attributes, file extensions), so the committed board file alone does
-  not pin down what was fabricated. Use `git add -f <run>/*_gerber.zip`; it is
-  about 46 kB.
-- **Keep only the export that was ordered**, and check the report for references
-  to pruned run directories before deleting them.
+- **The fab package is not committed.** Since 2026-12 it is made from the
+  release tag by `hw_release.py release` (the `board-release` skill, decision
+  0016 on the project site), which requires this review tag and refuses a
+  design changed since, other than its title blocks and silkscreen code.
+  The plugin packages committed before then stay as evidence for past orders.
 - **Verify the committed state**, not just the working tree: re-run DRC and ERC
   after committing.
 - **An export always looks stale. Ignore the mtimes and check the geometry.**

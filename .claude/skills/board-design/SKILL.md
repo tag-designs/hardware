@@ -56,7 +56,7 @@ the `design-review` skill.
 
 ## 5. Fabrication
 
-The fab package and the review tag are in "Closing out a review" in
-`AGENTS.md`. Ordering is the user's decision. A complete fab package is not
-evidence that a board was ordered, so record orders in `Bases/README.md` or
-the board's notes.
+The review tag is in "Closing out a review" in `AGENTS.md`. A release, and
+the fab packages made from it, are the `board-release` skill's; ordering is the
+user's decision, and an order is recorded in `BoardDesigns/orders.toml` by the
+`fab-orders` skill.

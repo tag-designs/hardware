@@ -15,8 +15,10 @@ decision 0015.
 
   hw_release.py release DESIGN -m WHY --fab PROFILE [--fab ...] [--apply] [--no-github]
       Make the next release (decision 0016): check the design is committed and
-      on origin/main, its title blocks take ${RELEASE} and ${RELEASE_DATE}, it
-      has a board code and the fab data is committed; tag it, push the tag,
+      on origin/main, has a completed review (a review/<board>-<date> tag) and
+      no change since but its labels (or --after-review WHY), its title blocks
+      take ${RELEASE} and ${RELEASE_DATE}, it has a board code and the fab
+      data is committed; tag it, push the tag,
       make the packages from the tag and create the GitHub release. Dry run
       without --apply. Run again after a stop: it resumes from the tag.
 
@@ -25,10 +27,11 @@ decision 0015.
       for a correction of fab data (rotations) after the release; --draft
       from HEAD, untagged, to try in a fab's placement preview.
 
-  hw_release.py titles [DESIGN...]
-      Check the title blocks a release needs.
+  hw_release.py titles [--fix] [DESIGN...]
+      Check the title blocks a release needs; --fix writes their revision and
+      date, and the project's own values of the release variables.
 
-  hw_release.py tag [--apply] [DESIGN...]
+  hw_release.py tag [--apply] [--certain-only] [DESIGN...]
       Make the tags orders.toml names but the repository lacks, each at its
       order's source. Dry run without --apply. Tags are local until pushed:
       git push origin 'refs/tags/hw/*'.
@@ -243,6 +246,134 @@ def title_block_problems(design: str) -> list[str]:
     return problems
 
 
+def kicad_open(design: str) -> list[str]:
+    """KiCad's lock files: a project open in KiCad must not be edited underneath it."""
+    return sorted(p.name for p in (BOARDS / design).glob("*.lck"))
+
+
+def fix_title_block(path: Path, title_fallback: str) -> bool:
+    """Make the file's title block take the release's revision and date,
+    keeping its title (or, for a layout without one, the schematic's)."""
+    text = path.read_text()
+    m = re.search(r"\n\t\(title_block\n(.*?)\n\t\)", text, re.S)
+    lines = m.group(1).split("\n") if m else []
+    def keep(key):
+        return [l for l in lines if not re.match(rf"\t\t\({key} ", l)]
+    title = next((l for l in lines if l.startswith("\t\t(title ")), None)
+    others = [l for l in keep("title") if not re.match(r"\t\t\((date|rev) ", l)]
+    if title is None:
+        title = '\t\t(title "' + title_fallback.replace('"', '\\"') + '")'
+    block = "\n\t(title_block\n" + "\n".join([title, '\t\t(date "${RELEASE_DATE}")',
+                                              '\t\t(rev "${RELEASE}")'] + others) + "\n\t)"
+    if m:
+        new = text[:m.start()] + block + text[m.end():]
+    else:
+        p = re.search(r"\n\t\(paper [^\n]*\)", text)
+        if not p:
+            raise SystemExit(f"{path.name}: no (paper ...) to put a title block after")
+        new = text[:p.end()] + block + text[p.end():]
+    if new != text:
+        path.write_text(new)
+        return True
+    return False
+
+
+def fix_project_variables(pro: Path, design: str) -> bool:
+    """The project's own values of the release variables, so a plot made
+    outside a release says so: RELEASE "dev", the code without a number."""
+    codes = tomllib.loads((BOARDS / "boards.toml").read_text()).get("codes", {})
+    text = pro.read_text()
+    m = re.search(r'\n  "text_variables": (\{\}|\{\n.*?\n  \})', text, re.S)
+    if not m:
+        raise SystemExit(f"{pro.name}: no text_variables")
+    import json
+    have = json.loads(m.group(1))
+    want = {"DESIGN": design.rsplit("/", 1)[-1], "BOARD_CODE": codes.get(design, "??"),
+            "RELEASE": "dev", "RELEASE_NUM": "?", "RELEASE_DATE": "", "GIT_HASH": ""}
+    merged = {**have, **{k: v for k, v in want.items() if k not in have or k == "BOARD_CODE"}}
+    if merged == have:
+        return False
+    body = json.dumps(merged, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    pro.write_text(text[:m.start()] + f'\n  "text_variables": {body}' + text[m.end():])
+    return True
+
+
+def fix_titles(design: str) -> list[str]:
+    root = BOARDS / design
+    if kicad_open(design):
+        raise SystemExit(f"{design} is open in KiCad ({', '.join(kicad_open(design))}): close it first")
+    pcb = next(iter(sorted(root.glob("*.kicad_pcb"))))
+    sch = pcb.with_suffix(".kicad_sch")
+    changed = []
+    st = re.search(r'\(title_block\s+\(title "((?:[^"\\]|\\.)*)"\)', sch.read_text()) if sch.exists() else None
+    fallback = st.group(1) if st else design.rsplit("/", 1)[-1]
+    for path in (sch, pcb):
+        if path.exists() and fix_title_block(path, fallback):
+            changed.append(path.name)
+    pro = pcb.with_suffix(".kicad_pro")
+    if pro.exists() and fix_project_variables(pro, design):
+        changed.append(pro.name)
+    return changed
+
+
+# --- the design review ----------------------------------------------------------
+
+def review_tags(design: str) -> list[tuple[str, str]]:
+    """(tag, commit) of the design's review/ tags, oldest first."""
+    name = design.rsplit("/", 1)[-1]
+    out = git("for-each-ref", "--sort=creatordate", "--format=%(refname:short) %(objectname) %(*objectname)",
+              f"refs/tags/review/{name}-*")
+    tags = []
+    for line in out.splitlines():
+        tag, obj, peeled = (line.split() + [""])[:3]
+        if re.fullmatch(rf"review/{re.escape(name)}-\d{{4}}-\d\d-\d\d[a-z]?", tag):
+            tags.append((tag, peeled or obj))
+    return tags
+
+
+def _without_labels(text: str) -> str:
+    """A KiCad file without what a release may change after the review: the
+    title block, the project's text variables, and a text carrying the code."""
+    text = re.sub(r"\n\t\(title_block\n.*?\n\t\)", "", text, flags=re.S)
+    text = re.sub(r'\n\t\(gr_text "[^"]*\$\{BOARD_CODE\}.*?\n\t\)', "", text, flags=re.S)
+    return text
+
+
+def changed_since_review(design: str, commit: str) -> list[str]:
+    """Design sources whose content, labels aside, differs between the review's
+    commit and the working tree."""
+    then = design_files(design, commit)
+    where = directory_at(design, commit)
+    out = []
+    root = BOARDS / design
+    now = {p.relative_to(root).as_posix() for p in root.rglob("*")
+           if p.is_file() and re.search(r"\.(kicad_sch|kicad_pcb)$", p.name)
+           and p.relative_to(root).as_posix().split("/", 1)[0] not in PACKAGE_DIRS}
+    for rel in sorted(set(then) | now):
+        if not rel.endswith((".kicad_sch", ".kicad_pcb")):
+            continue
+        a = git("show", f"{commit}:{where}/{rel}", check=False) if rel in then else None
+        b = (root / rel).read_text() if rel in now else None
+        if a is None or b is None or _without_labels(a) != _without_labels(b.rstrip("\n")):
+            out.append(rel)
+    return out
+
+
+def review_problems(design: str, after_review: str | None) -> tuple[list[str], str]:
+    """Problems with the design's review, and a line for the release note."""
+    tags = review_tags(design)
+    if not tags:
+        return ([f"no completed design review: no review/{design.rsplit('/', 1)[-1]}-<date> tag "
+                 "(the design-review skill)"], "")
+    tag, commit = tags[-1]
+    changed = changed_since_review(design, commit)
+    if changed and not after_review:
+        return ([f"changed since the review ({tag}), beyond the labels: {', '.join(changed)}; "
+                 "review again, or give --after-review with what changed and why it needs no review"], "")
+    note = f"Review: {tag}" + (f"; changed since ({', '.join(changed)}): {after_review}" if changed else "")
+    return [], note
+
+
 # --- releases and packages ------------------------------------------------------
 
 FAB_OUT = Path(os.environ.get("FAB_OUT", "/Volumes/Code Development/Build/fab-packages"))
@@ -390,6 +521,10 @@ def cmd_release(args) -> int:
     if subprocess.run(["git", "-C", str(REPO), "merge-base", "--is-ancestor", head, "FETCH_HEAD"]).returncode:
         problems.append("HEAD is not on origin/main: push the design before releasing it")
     problems += title_block_problems(design)
+    review, review_note = review_problems(design, args.after_review)
+    problems += review
+    if kicad_open(design):
+        problems.append(f"open in KiCad ({', '.join(kicad_open(design))}): close it, so the files are as committed")
     fab_data = git("status", "--porcelain", "--", "BoardDesigns/jlcpcb-rotations.toml",
                    "BoardDesigns/fab-profiles.toml", "BoardDesigns/boards.toml")
     if fab_data:
@@ -434,7 +569,8 @@ def cmd_release(args) -> int:
         return 0
 
     if not resume:
-        git("tag", "-a", tag, "-m", f"{design} {name}\n\n{args.message}", head)
+        git("tag", "-a", tag, "-m", f"{design} {name}\n\n{args.message}"
+            + (f"\n\n{review_note}" if review_note else ""), head)
         print(f"tagged {tag}")
     if remote_tag(tag) != head:
         git("push", "origin", f"refs/tags/{tag}")
@@ -468,15 +604,21 @@ def cmd_release(args) -> int:
 
 def cmd_titles(args) -> int:
     codes = tomllib.loads((BOARDS / "boards.toml").read_text()).get("codes", {})
+    designs = args.designs or sorted(codes)
     bad = 0
-    for design in args.designs or sorted(codes):
+    for design in designs:
+        if args.fix:
+            changed = fix_titles(design)
+            if changed:
+                print(f"{design}: fixed {', '.join(changed)}")
         problems = title_block_problems(design)
         print(f"{design}: {'ok' if not problems else ''}")
         for p in problems:
             print(f"  - {p}")
         bad += bool(problems)
-    print(f"{bad} of {len(args.designs or codes)} designs need their title blocks corrected")
-    return 0
+    print(f"{bad} of {len(designs)} designs need their title blocks corrected"
+          + ("" if args.fix or not bad else " (--fix corrects them)"))
+    return 1 if bad else 0
 
 
 # --- tag ---------------------------------------------------------------------
@@ -489,6 +631,9 @@ def cmd_tag(args) -> int:
             tag = tag_name(design, name)
             if not r["source"]:
                 print(f"skip {tag}: no source")
+                continue
+            if args.certain_only and r["uncertain"]:
+                print(f"held {tag}: uncertain")
                 continue
             sha = resolve(r["source"])
             if not sha:
@@ -586,6 +731,7 @@ def main() -> int:
     s.add_argument("--fab", action="append", required=True, help="a profile in fab-profiles.toml; repeat")
     s.add_argument("--out", default=str(FAB_OUT)); s.add_argument("--apply", action="store_true")
     s.add_argument("--no-github", action="store_true", help="tag, push and package, but make no GitHub release")
+    s.add_argument("--after-review", help="accept changes since the last review, saying what and why")
     s.set_defaults(fn=cmd_release)
     s = sub.add_parser("package", help="make a release's packages again, or a draft's")
     s.add_argument("design"); s.add_argument("--fab", action="append", required=True)
@@ -597,8 +743,13 @@ def main() -> int:
     s.add_argument("--upload", action="store_true", help="add the package to the release's GitHub release")
     s.set_defaults(fn=cmd_package)
     s = sub.add_parser("titles", help="check the title blocks of designs")
-    s.add_argument("designs", nargs="*"); s.set_defaults(fn=cmd_titles)
+    s.add_argument("designs", nargs="*")
+    s.add_argument("--fix", action="store_true",
+                   help="write the title blocks' revision and date, and the project's default variables")
+    s.set_defaults(fn=cmd_titles)
     s = sub.add_parser("tag"); s.add_argument("designs", nargs="*"); s.add_argument("--apply", action="store_true")
+    s.add_argument("--certain-only", action="store_true",
+                   help="skip releases marked uncertain: a pushed tag can never be moved")
     s.set_defaults(fn=cmd_tag)
     s = sub.add_parser("verify"); s.add_argument("designs", nargs="*"); s.add_argument("--data", required=True)
     s.set_defaults(fn=cmd_verify)
