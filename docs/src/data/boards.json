@@ -43,6 +43,26 @@
       "render_bottom": "images/boards/BitTagNG-bottom.png",
       "schematic": "schematics/BitTagNG.pdf"
     },
+    "BitTagNG-ADXL362": {
+      "name": "BitTagNG-ADXL362",
+      "family": "experimental",
+      "page": "tags/bittagng.md",
+      "pcb": "BoardDesigns/Tags/BitTagNG-ADXL362/BitTagNG-ADXL362.kicad_pcb",
+      "outline_mm": [
+        17.25,
+        9.0
+      ],
+      "thickness_mm": 0.4,
+      "copper_layers": 4,
+      "cells": [
+        "MS621FE-FL11E",
+        "MS920SE-FL27E"
+      ],
+      "production": false,
+      "render_top": "images/boards/BitTagNG-ADXL362-top.png",
+      "render_bottom": "images/boards/BitTagNG-ADXL362-bottom.png",
+      "schematic": "schematics/BitTagNG-ADXL362.pdf"
+    },
     "PresTag-v6": {
       "name": "PresTag-v6",
       "family": "PresTag",

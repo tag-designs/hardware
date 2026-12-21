@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "project": {
+    "name": "BitTagNG-ADXL362",
+    "ambient_temperature_c": 25
+  },
+  "design_intent": {
+    "product_class": "prototype",
+    "ipc_class": 2,
+    "target_market": "research",
+    "expected_lifetime_years": 5,
+    "operating_temp_range": [
+      -10,
+      70
+    ],
+    "preferred_passive_size": "0201",
+    "test_coverage_target": 0.0
+  },
+  "power_profile": {
+    "source": "Same low-power tag family as CompassTag; VIN is VBAT less one Schottky drop, no regulator.",
+    "typical_current_a": 1e-05,
+    "normal_operating_current_max_a": 0.001,
+    "peak_current_a": 0.01,
+    "peak_condition": "Flash write",
+    "notes": [
+      "BitTagNG-ADXL362 is a super-low-power device; typical current is about 10 uA.",
+      "J401 is an MS621 3 V rechargeable coin cell. VIN is roughly 2.8 V.",
+      "Binding supply limit is 3.6 V (STM32L432KC operating maximum and ADXL362 absolute maximum). The ADXL362 has no headroom above 3.6 V.",
+      "Do not substitute a 3.7 V LiPo: at 4.2 V charged, VIN reaches about 4.0 V, above the ADXL362 absolute maximum.",
+      "Narrow 0.1016 mm traces are a fabrication/process-selection concern, not a current-capacity concern for this load profile."
+    ]
+  },
+  "mating_design": {
+    "name": "BitTagNG-ADXL362 tag on external baseboard",
+    "host_mcu": "STM32L432KCU6",
+    "source": "Carried over from BitTagNG (2026-08-31 design review); ADXL362 and RV-3028-C8 changes made 2026-12-21.",
+    "notes": [
+      "This tag is driven by an external baseboard through J201.",
+      "Q501's base series resistor is on the baseboard, NOT on this board. Net RST reaching Q501.1 with no series resistor is intentional. Any new baseboard must supply it.",
+      "SCL/SDA have no external pull-ups by design. Firmware uses a slow bit-banged software I2C driver on the STM32 internal pull-ups (RPU 25/40/55 kOhm). Measured worst-case rise time is 730 ns against the 1000 ns standard-mode limit.",
+      "Do not move to the hardware I2C peripheral or 400 kHz without adding external pull-ups first.",
+      "AT25_nCS and ACCEL_CS have no external pull-ups; firmware must drive both high as the first GPIO action after reset.",
+      "Both SPI devices share SPI1 on two pin mappings (ADXL362 on PA5/PA6/PA7, AT25 on PB3/PA11/PA12). PA6 and PA11 must never be muxed to SPI1_MISO simultaneously.",
+      "U302 PA3 (pin 9) is hard-tied to GND. Never configure PA3 as an output.",
+      "WKUP4 ties U2 INT2 (pin 9) to both PA0 and PA2; neither may be configured as an output.",
+      "RV-3028 CLKOUT drives PC14/OSC32_IN. The MCU must run LSE in bypass mode, not crystal-drive mode.",
+      "U2 is an ADXL362 (BitTagv7's accelerometer), replacing BitTagNG's ADXL367. Its INT2 drives WKUP4, as BitTag firmware maps AWAKE to INT2 (ADXL362_REG_INTMAP2). INT1, NC (2, 15) and RES (3, 5, 10) are left open, which the datasheet allows.",
+      "ADXL362 VS and VDDIO both run from VIN, each with its own 0.1 uF capacitor (C5 on VS, C1 on VDDIO). The ADXL367's C3 is gone.",
+      "U501 is an RV-3028-C8 (same pinout and firmware as the C7, smaller package).",
+      "Board outline, the J201 tag points and the J301-J304 holes are unchanged from BitTagNG. The board is four layers, 0.4 mm (imutag-smps's stack): signals on F.Cu/B.Cu, GND plane on In1.Cu, VIN plane on In2.Cu. Re-placed and re-routed 2026-12-21; U302/U2 then moved 0.5 mm right, Q501 to the upper-right corner, and the designer tightened placement and routing.",
+      "RV-3028-C8 EVI (pin 8) is tied to GND, as on BitTagNG; the application manual says EVI should not float."
+    ],
+    "host_pin_map": [
+      {
+        "breakout_header": "U302.1",
+        "breakout_net": "VIN",
+        "host_pin": "VDD",
+        "host_function": "Supply",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.2",
+        "breakout_net": "clkout",
+        "host_pin": "PC14",
+        "host_function": "RCC_OSC32_IN (additional function), LSE bypass",
+        "connected_part": "U501 RV-3028-C8 CLKOUT",
+        "required_state": "LSE bypass; never drive.",
+        "reason": "The RTC's 32.768 kHz output is the MCU's LSE: no crystal on the board."
+      },
+      {
+        "breakout_header": "U302.3",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PC15",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.5",
+        "breakout_net": "VIN",
+        "host_pin": "VDDA/VREF+",
+        "host_function": "Analog supply",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.4",
+        "breakout_net": "Net-(Q501-C)",
+        "host_pin": "NRST",
+        "host_function": "Reset",
+        "connected_part": "C502, Q501 collector",
+        "required_state": "External reset network controls state.",
+        "reason": "The base resistor for Q501 is on the tag base."
+      },
+      {
+        "breakout_header": "U302.6",
+        "breakout_net": "WKUP4",
+        "host_pin": "PA0",
+        "host_function": "Parked; shares the WKUP4 net with PA2",
+        "connected_part": "U2 ADXL362 INT2",
+        "required_state": "Input or analog, never an output.",
+        "reason": "PA0 and PA2 are both on INT2."
+      },
+      {
+        "breakout_header": "U302.7",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA1",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.8",
+        "breakout_net": "WKUP4",
+        "host_pin": "PA2",
+        "host_function": "ACCEL_INT: SYS_WKUP4 (additional function), EXTI2",
+        "connected_part": "U2 ADXL362 INT2",
+        "required_state": "Input, no pull; INT2 is push-pull.",
+        "reason": "Wakes the MCU on the ADXL362 awake/activity interrupt."
+      },
+      {
+        "breakout_header": "U302.9",
+        "breakout_net": "GND",
+        "host_pin": "PA3",
+        "host_function": "Hard-tied to GND",
+        "connected_part": "GND",
+        "required_state": "Analog or input; never an output.",
+        "reason": "Driving it high shorts the pin to ground."
+      },
+      {
+        "breakout_header": "U302.10",
+        "breakout_net": "ACCEL_CS",
+        "host_pin": "PA4",
+        "host_function": "ADXL362 CS (GPIO; AF5 SPI1_NSS unused)",
+        "connected_part": "U2 ADXL362 CS",
+        "required_state": "Drive high as the first GPIO action; pull-up in standby.",
+        "reason": "No external pull-up."
+      },
+      {
+        "breakout_header": "U302.11",
+        "breakout_net": "ACCEL_SCK",
+        "host_pin": "PA5",
+        "host_function": "AF5 SPI1_SCK",
+        "connected_part": "U2 ADXL362 SCLK",
+        "required_state": "SPI1 when selected.",
+        "reason": "SPI1 is shared with the flash on PB3/PA11/PA12."
+      },
+      {
+        "breakout_header": "U302.12",
+        "breakout_net": "ACCEL_MISO",
+        "host_pin": "PA6",
+        "host_function": "AF5 SPI1_MISO",
+        "connected_part": "U2 ADXL362 MISO",
+        "required_state": "SPI1 when selected; never at the same time as PA11.",
+        "reason": "SPI1_MISO can be routed to one pin at a time."
+      },
+      {
+        "breakout_header": "U302.13",
+        "breakout_net": "ACCEL_MOSI",
+        "host_pin": "PA7",
+        "host_function": "AF5 SPI1_MOSI",
+        "connected_part": "U2 ADXL362 MOSI",
+        "required_state": "SPI1 when selected; never at the same time as PA12.",
+        "reason": "SPI1_MOSI can be routed to one pin at a time."
+      },
+      {
+        "breakout_header": "U302.14",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB0",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.15",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB1",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.16",
+        "breakout_net": "GND",
+        "host_pin": "VSS",
+        "host_function": "Ground",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.17",
+        "breakout_net": "VIN",
+        "host_pin": "VDD",
+        "host_function": "Supply",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.18",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA8",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.19",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA9",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.20",
+        "breakout_net": "AT25_nCS",
+        "host_pin": "PA10",
+        "host_function": "Flash CS (GPIO)",
+        "connected_part": "U1 AT25FF321A CS",
+        "required_state": "Drive high as the first GPIO action; pull-up in standby.",
+        "reason": "No external pull-up."
+      },
+      {
+        "breakout_header": "U302.21",
+        "breakout_net": "AT25_MISO",
+        "host_pin": "PA11",
+        "host_function": "AF5 SPI1_MISO",
+        "connected_part": "U1 AT25FF321A SO",
+        "required_state": "SPI1 when selected; never at the same time as PA6.",
+        "reason": "Shared SPI1."
+      },
+      {
+        "breakout_header": "U302.22",
+        "breakout_net": "AT25_MOSI",
+        "host_pin": "PA12",
+        "host_function": "AF5 SPI1_MOSI",
+        "connected_part": "U1 AT25FF321A SI",
+        "required_state": "SPI1 when selected; never at the same time as PA7.",
+        "reason": "Shared SPI1."
+      },
+      {
+        "breakout_header": "U302.23",
+        "breakout_net": "SWDIO",
+        "host_pin": "PA13",
+        "host_function": "SWDIO (AF0)",
+        "connected_part": "J201.3",
+        "required_state": "Debug.",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.24",
+        "breakout_net": "SWCLK",
+        "host_pin": "PA14",
+        "host_function": "SWCLK (AF0)",
+        "connected_part": "J201.4",
+        "required_state": "Debug.",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.25",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PA15",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull. Set explicitly: PA15 has a pull-up after reset.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.26",
+        "breakout_net": "AT25_SCK",
+        "host_pin": "PB3",
+        "host_function": "AF5 SPI1_SCK (gives up JTDO/TRACESWO)",
+        "connected_part": "U1 AT25FF321A SCK",
+        "required_state": "SPI1 when selected; never at the same time as PA5.",
+        "reason": "Shared SPI1."
+      },
+      {
+        "breakout_header": "U302.27",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB4",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.28",
+        "breakout_net": "NO_CONNECT",
+        "host_pin": "PB5",
+        "host_function": "unused",
+        "connected_part": "none",
+        "required_state": "Analog/no-pull.",
+        "reason": "Lowest leakage for an unused pin."
+      },
+      {
+        "breakout_header": "U302.29",
+        "breakout_net": "SDA",
+        "host_pin": "PB6",
+        "host_function": "RTC SDA, software I2C (AF4 would be I2C1_SCL)",
+        "connected_part": "U501 RV-3028-C8 SDA",
+        "required_state": "Open-drain with internal pull-up.",
+        "reason": "Wired opposite to I2C1, so the peripheral cannot drive it."
+      },
+      {
+        "breakout_header": "U302.30",
+        "breakout_net": "SCL",
+        "host_pin": "PB7",
+        "host_function": "RTC SCL, software I2C (AF4 would be I2C1_SDA)",
+        "connected_part": "U501 RV-3028-C8 SCL",
+        "required_state": "Open-drain with internal pull-up.",
+        "reason": "Wired opposite to I2C1, so the peripheral cannot drive it."
+      },
+      {
+        "breakout_header": "U302.31",
+        "breakout_net": "GND",
+        "host_pin": "BOOT0",
+        "host_function": "BOOT0 tied to GND",
+        "connected_part": "GND",
+        "required_state": "-",
+        "reason": "Boots from flash."
+      },
+      {
+        "breakout_header": "U302.32",
+        "breakout_net": "GND",
+        "host_pin": "VSS",
+        "host_function": "Ground",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      },
+      {
+        "breakout_header": "U302.33",
+        "breakout_net": "GND",
+        "host_pin": "EP",
+        "host_function": "Exposed pad, ground",
+        "connected_part": "rail",
+        "required_state": "-",
+        "reason": "-"
+      }
+    ]
+  },
+  "analysis": {
+    "output_dir": "analysis",
+    "retention": 5,
+    "auto_diff": true,
+    "track_in_git": true,
+    "diff_threshold": "major",
+    "power_rails": {
+      "voltage_overrides": {
+        "+2V5": 2.5
+      }
+    },
+    "_track_in_git_note": "Analyzer JSON is tracked. analysis/.gitignore holds only comments: analyze_pcb.py recreates the file whenever it is absent, whatever track_in_git says, so a harmless one stops it re-ignoring the directory."
+  },
+  "suppressions": [
+    {
+      "rule_id": "CC-002",
+      "reason": "Low-power design: about 10 uA typical, below 1 mA operating, about 10 mA peak during flash write. Treat 0.1016 mm traces as advanced-process DFM notes, not current-capacity concerns."
+    },
+    {
+      "rule_id": "RS-001",
+      "nets": [
+        "VBAT"
+      ],
+      "reason": "VBAT is the external battery input rail sourced at J401; KiCad ERC is clean. Analyzer wants a PWR_FLAG."
+    },
+    {
+      "rule_id": "PR-002",
+      "components": [
+        "U1"
+      ],
+      "nets": [
+        "AT25_nCS"
+      ],
+      "reason": "Flash deselect is a firmware/reset-state contract using STM32 internal pull-up configuration, matching the CompassTag convention. No external pull-up by design."
+    },
+    {
+      "rule_id": "PU-001",
+      "components": [
+        "U2"
+      ],
+      "reason": "ADXL362 INT1/INT2 are push-pull outputs (INTMAP active-high by default); INT1 is unused and may float. The datasheet allows NC and Reserved pins to be left open."
+    },
+    {
+      "rule_id": "TE-001",
+      "reason": "17.25 x 9.0 mm tag; J201 provides VIN, GND, SWDIO, SWCLK, RST and VBAT for bring-up. ICT-style test-point coverage is not the production-test target."
+    },
+    {
+      "rule_id": "IO-001",
+      "reason": "J301-J304 are 1.1 mm mounting holes modelled as one-pin connectors, not cable I/O. EMC filtering suggestions do not apply."
+    },
+    {
+      "rule_id": "IO-002",
+      "components": [
+        "J201"
+      ],
+      "reason": "J201 is a compact SWD/debug header; the ground-pin ratio warning is informational for this prototype."
+    },
+    {
+      "rule_id": "CK-003",
+      "reason": "Clock-near-connector findings cite the J301-J304 mounting holes. SWCLK is active only during debug and clkout is 32.768 kHz."
+    },
+    {
+      "rule_id": "SU-001",
+      "reason": "Four layers with GND (In1) and VIN (In2) planes; the outer signal layers each sit next to a plane. Any remaining SU-001 is informational."
+    },
+    {
+      "rule_id": "FD-001",
+      "reason": "Fiducials belong on the assembly panel rails, not on a 17 x 9 mm tag. The fab panelizes these tags and adds them (confirmed by the designer 2026-12-21)."
+    }
+  ],
+  "reviewer_notes": {
+    "known_false_positives": [
+      "PS-002 / RP-002 / GP-001 plane islands, 'crosses plane gap' and 'reference plane gap': KiCad's own zone fill has GND (In1, 92.2 mm2) and VIN (In2, 88.6 mm2) each in one piece, and DRC reports 0 unconnected. The analyzer's union-find does not merge copper as KiCad does.",
+      "RP-001 'missing stitching via at layer transition': signals change between the outer layers, which reference the GND and VIN planes; the planes are tied by decoupling at every supply pin. Slow SPI and a 32.768 kHz clock on a 17 mm board.",
+      "CK-001 'clock on outer layer': clkout is 32.768 kHz.",
+      "TV-001 / VP-001 'untented': the board sets (tenting (front yes) (back yes)), so vias ARE tented.",
+      "Via in pad at U302 pad 33: the vias inside the exposed pad are GND, as the pad is (house practice, shipped on BitTagNG).",
+      "PM-002 warnings measure courtyards: every courtyard is at least 0.53 mm from the edge (C501), and copper at least 0.448 mm.",
+      "Vias at pads: vias are 0.5048/0.2 mm (annular ring 0.152 mm) and none overlaps an SMD pad; the NRST via touches Q501 pin 3's edge by 0.02 mm (BitTagNG shipped with up to 0.09 mm). J201 and J401 are SMD-type footprints excluded from BOM and position files."
+    ],
+    "open_items": [
+      "Four layers at 0.4 mm: order from PCBWay (as imutag-smps). JLCPCB did not offer 0.4 mm four-layer for UIUCTag, which went to 0.6 mm; a thickness change moves the tag case too.",
+      "ADXL362 power-up: the datasheet asks for the supplies to start below 100 mV for 200 ms and rise to 1.6 V within 250 us (600 us from fully discharged). VS sits on VIN with no switch, as on BitTagv7, so the rise is set by the cell insertion or the base. Confirm on the bench.",
+      "U2 GND pads 12, 13 and 16 join under the ADXL362 body to a tented GND via at (144.23, 107.09); the WKUP4 via at (142.48, 105.44) is also inside U2's pad outline. Both clear every pad. Vias under the ADXL362 are accepted by the designer (2026-12-21).",
+      "Closest copper to the edge: 0.448 mm (a VIN via at the bottom edge). Courtyards: C501 0.53 mm, U501 and C2 0.55 mm, the rest 0.71 mm or more.",
+      "Back side now carries U302, J201, Q501 (upper-right corner, base facing J201.5) and C502 (beside the NRST pin) (C404 is on the front). A tag case must clear them.",
+      "VBAT is exposed on J201.2 with no charge control and the MS621 is rechargeable; document charge voltage and current."
+    ],
+    "suppression_scope": "VERIFIED 2026-08-31: only analyze_emc.py and analyze_thermal.py apply these suppressions. analyze_schematic.py and analyze_pcb.py load this config but do not filter their findings, so PR-002, PU-001, RS-001, CC-002, TE-001 and FD-001 below will still appear as active findings. Measured effect on this board: 19 of 35 EMC findings suppressed, 0 schematic/PCB findings. Treat the schematic/PCB entries as reviewer guidance to apply by hand.",
+    "review": "Design review 2026-12-21: BitTagNG-ADXL362-design-review.md. Designer-optimized four-layer layout: analysis run 2026-12-21_1515; the first, two-layer layout: run 2026-12-21_1236."
+  }
+}

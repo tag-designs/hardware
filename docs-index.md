@@ -140,6 +140,10 @@ are not listed.
 
 - [BitTagNG — Design Review](BoardDesigns/Tags/BitTagNG/BitTagNG-design-review.md) *(review)* — Design review (2026-08-31) of BitTagNG, the 17.25 x 9 mm two-layer BitTag with external memory, finding no blockers once the designer explained the I2C pull-ups and Q501 base resistor, with robustness and cleanup items left.
 
+### Tags / BitTagNG-ADXL362
+
+- [BitTagNG-ADXL362: design review](BoardDesigns/Tags/BitTagNG-ADXL362/BitTagNG-ADXL362-design-review.md) *(review)* — Design review (2026-12-21) of BitTagNG-ADXL362, BitTagNG with the ADXL362 in place of the ADXL367 and the RV-3028-C8 RTC, re-laid-out on four layers with GND and VIN planes; no blockers, with the ADXL362 power-up and the four-layer 0.4 mm order left to confirm.
+
 ### Tags / CompassTag
 
 - [CompassTag KiCad Analysis](BoardDesigns/Tags/CompassTag/CompassTag-analysis.md) *(review)* — KiCad analyzer report (2026-05-11) on CompassTag, finding ERC, DRC and the Gerber package clean, with fiducials, advanced-process geometry and U302 thermal vias left as pre-order items, plus firmware GPIO-state notes.

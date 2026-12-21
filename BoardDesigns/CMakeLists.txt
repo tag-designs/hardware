@@ -289,6 +289,7 @@ message("Configure board renders")
 # Tag boards -- rendered from both faces
 add_subdirectory(Tags/BitTagv7)
 add_subdirectory(Tags/BitTagNG)
+add_subdirectory(Tags/BitTagNG-ADXL362)
 add_subdirectory(Tags/PresTag-v6)
 add_subdirectory(Tags/CompassTag)
 add_subdirectory(Tags/imutag-smps)

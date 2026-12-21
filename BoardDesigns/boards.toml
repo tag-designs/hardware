@@ -51,6 +51,13 @@ pcb = "Tags/BitTagNG/BitTagNG.kicad_pcb"
 page = "tags/bittagng.md"
 cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
 
+[boards.BitTagNG-ADXL362]
+name = "BitTagNG-ADXL362"
+family = "experimental"
+pcb = "Tags/BitTagNG-ADXL362/BitTagNG-ADXL362.kicad_pcb"
+page = "tags/bittagng.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
 [boards.PresTag-v6]
 name = "PresTag-v6"
 family = "PresTag"
@@ -104,6 +111,7 @@ note = "Specific cell not yet settled"
 "Tags/BitTagv7" = "BT"
 "Tags/BitTagv8" = "BU"
 "Tags/BitTagNG" = "BN"
+"Tags/BitTagNG-ADXL362" = "BA"
 "Tags/BitPresTag" = "BP"
 "Tags/BitPresTagBMP585" = "BQ"
 "Tags/BitPresTagBMP585-alternate" = "BR"
