@@ -45,7 +45,7 @@ board_outline.scad: $(BOARD) ../tools/board_geometry.py
 	python3 ../tools/board_geometry.py $(BOARD) --scad $@ > /dev/null
 
 tag-board.step: $(BOARD)
-	$(KICAD_CLI) pcb export step --include-pads --user-origin=148.75x108.25mm -f -o $@ $(BOARD)
+	$(KICAD_CLI) pcb export step --include-pads --user-origin=148.875x108.25mm -f -o $@ $(BOARD)
 
 # Base, lid, tag, both cells, base PCB, pogo connector and dowel pins in
 # UIUCTagv2-assembly.FCStd. Writes assembly.log and fails on any unmet requirement

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "produced_for_run_id": "2026-12-02_1329",
-  "produced_at": "2026-12-02T13:45:00-05:00",
+  "produced_for_run_id": "2026-12-22_0957",
+  "produced_at": "2026-12-22T10:05:00-05:00",
   "findings": [
     {
       "detector": "deep_review",
@@ -56,6 +56,50 @@
       "category": "decoupling",
       "severity": "info",
       "confidence": "high",
+      "summary": "C2, C3 and C4 moves keep the MCU, barometer and flash decoupling adequate; their ground paths were checked and two were improved",
+      "description": "Pad-to-pad distance to the pin served: C2 to U302.17 0.79 -> 0.92 mm; C3 to U3.4 1.10 -> 1.24 mm (U3.8 keeps C5 at 0.65 mm); C4 to U1 VCC about 1.18 mm, unchanged. The first version of the move left C3 with a 4.8 mm trace to a GND via; a via at KiCad (153.0, 105.2) makes it 1.7 mm. C2 returns through 3.3 mm of trace to the J201.6 via (was about 1.6 mm), acceptable on a low-current board whose MCU has C501 and C504 at its other supply pins. C4 GND trace had been left touching the edge of its moved pad; it now reaches the pad centre at 0.254 mm wide.",
+      "recommendation": "None.",
+      "evidence": {
+        "components": [
+          "C2",
+          "C3",
+          "C4",
+          "U302",
+          "U3",
+          "U1"
+        ],
+        "nets": [
+          "VIN",
+          "GND",
+          "LPS_VDD"
+        ],
+        "computation": {
+          "description": "Analyzer decoupling table (centre distances) and pad distances from the .kicad_pcb",
+          "script": "analysis/helpers/edge_and_decoupling.py",
+          "result": "U1 C4 1.98 mm; U3 C5 2.49 mm, C3 2.87 mm"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "C2",
+        "C3",
+        "C4",
+        "U302",
+        "U3",
+        "U1"
+      ],
+      "nets": [
+        "VIN",
+        "GND",
+        "LPS_VDD"
+      ],
+      "finding_id": "deep_review:74b27ecea146"
+    },
+    {
+      "detector": "deep_review",
+      "category": "decoupling",
+      "severity": "info",
+      "confidence": "high",
       "summary": "ADXL362 supply decoupling meets the datasheet: 0.1 uF within 0.10 mm of VDD I/O and 1.13 mm of VS, closer than on BitTagv7",
       "description": "Datasheet p.39 asks for 0.1 uF ceramic at VS and at VDD I/O, as close as possible. C7 (0.1 uF, F.Cu) sits 0.10 mm from U2.1 through the 0.4 mm board; C1 (0.1 uF, B.Cu) is 1.13 mm from U2.14, with C6 47 uF at 0.81 mm and C404 22 uF at 0.87 mm. BitTagv7's nearest caps were 1.41 mm and 1.21 mm. The datasheet also recommends separate VS and VDD I/O supplies; both are on VIN here, as on BitTagv7, which only matters for noise in measurement mode.",
       "recommendation": "No action.",
@@ -84,7 +128,7 @@
         "computation": {
           "description": "Nearest VIN capacitor pad to each U2 supply pad, from the .kicad_pcb",
           "script": "analysis/helpers/u2_fit_check.py",
-          "result": "U2.1: C7 F.Cu 0.10 mm, C404 1.05 mm; U2.14: C6 0.81 mm, C404 0.87 mm, C1 B.Cu 1.13 mm | v2 (2026-12-02): unchanged -- U2.1: C7 0.10 mm; U2.14: C6 0.81, C404 0.87, C1 1.13 mm (U2 and its caps moved together, +0.25 mm y)."
+          "result": "U2.1: C7 F.Cu 0.10 mm, C404 1.05 mm; U2.14: C6 0.81 mm, C404 0.87 mm, C1 B.Cu 1.13 mm | v2 (2026-12-02): unchanged -- U2.1: C7 0.10 mm; U2.14: C6 0.81, C404 0.87, C1 1.13 mm (U2 and its caps moved together, +0.25 mm y). | 2026-12-22 (19.25 x 9.0): unchanged; neither U2 nor its caps moved."
         }
       },
       "evidence_checked": "full",
@@ -167,9 +211,9 @@
       "category": "manufacturability",
       "severity": "info",
       "confidence": "high",
-      "summary": "Before exporting v2's fab package: add the JLCPCB rotation corrections found on v1 (U1, U2, Q501) and re-check stock for U1, U302, U501",
-      "description": "v1's JLCPCB CPL (commit 51ecf78) was hand-corrected after the designer's placement-preview check: U1 adesto_wlcsp12 -90, U2 ADXL362 -90, Q501 SOT-883 +180. The kicad-jlcpcb-tools corrections DB has no entry for these footprints, so a fresh v2 export will reproduce the uncorrected rotations. Stock in the plugin's parts library on 2026-11-17: U1 C1858339 0, U302 C1337280 4, U501 C46471039 not listed.",
-      "recommendation": "Add ^adesto_wlcsp12 -90, ^ADXL362 -90 and ^SOT-883 180 (or a value-specific regex) in the plugin's Corrections Manager before exporting, and verify against JLCPCB's preview again.",
+      "summary": "Before ordering: confirm U1, U2 and Q501 rotations in JLCPCB's preview, and re-check stock for U1, U302, U501",
+      "description": "v1's CPL was hand-corrected for U1, U2 and Q501. Those corrections are now in BoardDesigns/jlcpcb-rotations.toml (^adesto_wlcsp12 270, ^ADXL362 270, ^SOT-883 180), which the release tool applies. The table records ^ADXL362 as still in question (0 on an older order). Q501 was turned to 0 degrees on this layout, so its preview is new. Stock figures are from 2026-11-17: U1 C1858339 0, U302 C1337280 4, U501 C46471039 not listed; not refreshed.",
+      "recommendation": "Follow the board-release skill: draft package, placement preview, then release.",
       "evidence": {
         "components": [
           "U1",
@@ -192,46 +236,46 @@
         "U302",
         "U501"
       ],
-      "finding_id": "deep_review:871bc80a5fec"
-    },
-    {
-      "detector": "deep_review",
-      "category": "mechanical_fit",
-      "severity": "warning",
-      "confidence": "high",
-      "summary": "v2 outline and J201 relocation invalidate Mechanical/UIUCTag: a new case (groove with the battery-support tab, pogo window, battery stop, lid blocks) is needed before deployment",
-      "description": "v2 replaces v1's 19.0 x 10.0 mm rectangle (189.1 mm2) with a 16.75 x 9.5 mm body plus a 2.75 x 3.975 mm tab at the pogo end (169.5 mm2, -10.4%; overall 19.5 x 9.5 mm). The top (y-) edge moved in 0.5 mm with J302/J304; the body's pogo end moved in 2.25 mm; the tab runs 0.5 mm past v1's end. The tab is a battery support and end stop (designer, 2026-12-02): J401 is unchanged in x, so the MS621 centre (KiCad x ~157.8) sits over it. J201 (pogo pads, B.Cu) moved -1.5 mm in x and +0.25 mm in y and now lies under J401 (case x 3.88..6.42 vs J401 3.05..5.05). Board groove, pogo window, battery relief/stop and the lid pogo-end block (which bore on the cell's positive contact above the pogo pins) all move relative to the board. Bottom-side envelope: after the designer moved C3/R2 0.625 mm inboard (2026-12-02), it is y -3.70..3.55 against a half-width of 4.75, so pocket-to-edge ledges are 1.00 / 0.85 mm (v1 0.88 / 0.85) -- no narrowing.",
-      "recommendation": "Build Mechanical/UIUCTagv2 from Mechanical/UIUCTag per TAGCASE-PROCESS.md, re-deriving geometry with tools/board_geometry.py; the base groove must include the tab as the battery-end positive stop; re-derive the lid pogo-end block for J201 under J401; run make check and make assembly.",
-      "evidence": {
-        "components": [
-          "J201",
-          "J401",
-          "J302",
-          "J304"
-        ],
-        "computation": {
-          "description": "Outline area by shoelace over Edge.Cuts (arcs sampled) and board_geometry.py extents, v1 vs v2",
-          "script": "../../../Mechanical/tools/board_geometry.py",
-          "result": "area 189.1 -> 169.5 mm2; J201 KiCad (155.40,108.00) -> (153.90,108.25); B.Cu envelope v1 x[-8.22,3.79] y[-3.95,3.92] (edge 5.00) -> v2 x[-8.47,3.54] y[-3.70,3.55] (edge 4.75)"
-        }
-      },
-      "evidence_checked": "full",
-      "components": [
-        "J201",
-        "J401",
-        "J302",
-        "J304"
-      ],
-      "finding_id": "deep_review:bdfe5656afd7"
+      "finding_id": "deep_review:d7de5b697e9b"
     },
     {
       "detector": "deep_review",
       "category": "mechanical_fit",
       "severity": "info",
       "confidence": "high",
-      "summary": "Far end unchanged from v1: U2 body 1.93 mm from the far edge, far-end base ledge 0.82 mm, lid far block 1.43 mm clear of C7",
-      "description": "v2 kept the far (non-pogo) edge at KiCad x 139 and moved U2, C1, C6, C7 and C404 together by +0.25 mm in y only, so the far-end case room established on v1 (2026-10-14) is unchanged: U2 body 1.93 mm and courtyard 1.28 mm from the far edge; base ledge 0.82 mm, limited by the far harness slot (J303/J304 unchanged in x); lid far block 1.43 mm wide before C7. The v2 outline changes are all at the pogo end and the top (y-) edge -- see the separate mechanical finding.",
-      "recommendation": "None at the far end. The case as a whole still needs rebuilding for v2 (separate finding).",
+      "summary": "Mechanical/UIUCTagv2 fits the 19.25 x 9.0 mm board: make check and FreeCAD make assembly ALL CLEAR (2026-12-22); side ledges 0.84 / 1.10 mm",
+      "description": "The 2026-12-02 finding (v1 case does not fit; a new case is needed) is closed. The v2 case was built 2026-12-02 and resized 2026-12-22 for the smaller outline: 16.5 x 9.0 mm body plus a 2.75 x 3.975 mm tab, 19.25 x 9.0 mm overall, 158.9 mm2 (v1 189.1, first v2 169.5). J201 and J401 have not moved. Bottom-side envelope y -3.46..3.20 against a half-width of 4.50, so pocket-to-edge ledges are 0.84 mm (-y, set by U302) and 1.10 mm (+y). This is a CAD fit; no printed case has been checked against a built board.",
+      "recommendation": "Reprint cases from the new STLs; prints for the 19.5 x 9.5 mm board do not fit. Check one print against a built board before deployment.",
+      "evidence": {
+        "components": [
+          "J201",
+          "J401",
+          "U302",
+          "C4"
+        ],
+        "computation": {
+          "description": "Board extents and B.Cu envelope from board_geometry.py; case clearances from make assembly",
+          "script": "../../../Mechanical/tools/board_geometry.py",
+          "result": "19.250 x 9.000 mm, centre KiCad (148.875, 108.250); B.Cu envelope x[-8.60, 3.50] y[-3.46, 3.20] (edge 4.50); assembly.log ALL CLEAR"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "J201",
+        "J401",
+        "U302",
+        "C4"
+      ],
+      "finding_id": "deep_review:30519c48cedc"
+    },
+    {
+      "detector": "deep_review",
+      "category": "mechanical_fit",
+      "severity": "info",
+      "confidence": "high",
+      "summary": "Far edge moved in 0.25 mm: U2 body 1.68 mm from the edge, far-end base ledge still 0.82 mm, lid far block 1.18 mm clear of C7",
+      "description": "The far (non-pogo) edge moved from KiCad x 139.0 to 139.25; J303/J304 moved with it, and U2 with its capacitors stayed put. U2 body is 1.68 mm (was 1.93) and courtyard 1.03 mm (was 1.28) from the edge. The base ledge stays 0.82 mm because the harness slot, which limits it, moved with the edge. The lid far block narrows from 1.43 to 1.18 mm to stay clear of C7.",
+      "recommendation": "None. The case was rebuilt with these numbers and is ALL CLEAR.",
       "evidence": {
         "components": [
           "U2",
@@ -239,9 +283,9 @@
           "C404"
         ],
         "computation": {
-          "description": "Far-end case room on the v2 board, in case coordinates (same helper, now locating the board file itself)",
+          "description": "Far-end case room on the 19.25 x 9.0 mm board",
           "script": "analysis/helpers/u2_fit_check.py",
-          "result": "19.50 x 9.50 mm bbox; U2 body 1.93 mm to far edge; far-end ledge 0.82 mm (slot-limited); lid far block x[-9.50,-8.07] = 1.43 mm before C7 -- identical to v1 run of the same script"
+          "result": "19.25 x 9.00 mm bbox; U2 body 1.68 mm, courtyard 1.03 mm to far edge; far-end ledge 0.82 mm (slot-limited); lid far block x[-9.38,-8.20] = 1.18 mm before C7"
         }
       },
       "evidence_checked": "full",
@@ -250,7 +294,41 @@
         "C7",
         "C404"
       ],
-      "finding_id": "deep_review:c865e2b54551"
+      "finding_id": "deep_review:ae3ade6db917"
+    },
+    {
+      "detector": "deep_review",
+      "category": "mechanical_fit",
+      "severity": "warning",
+      "confidence": "medium",
+      "summary": "U1, D401 and U501 sit 0.79-0.81 mm from the bottom (y+) edge; keep breakaway tabs off that stretch",
+      "description": "Moving the y+ edge in 0.25 mm brought the courtyards of D401 (0.79 mm), U1 (0.80 mm) and U501 (0.81 mm) closer to it; they were 1.03-1.06 mm. D401 has precedent on fabricated tags (0.78 mm on PresTag, 0.83 mm on BitTagNG). U1 does not: the same WLCSP flash is 0.97 mm from the edge on PresTag, 1.10 mm on BitTagNG and 1.23 mm on CompassTag. Breaking a tab beside a WLCSP on a 0.4 mm board bends the board under its solder balls. The risk is an engineering judgement, not a datasheet limit.",
+      "recommendation": "Ask the fab to keep breakaway tabs and mouse-bites off the bottom edge between KiCad x 145.5 and 152.5 (6.25 to 13.25 mm from the lower-left origin), or to depanel by routing.",
+      "evidence": {
+        "components": [
+          "U1",
+          "D401",
+          "U501"
+        ],
+        "nets": [
+          "VIN"
+        ],
+        "computation": {
+          "description": "Part courtyard to Edge.Cuts distance",
+          "script": "analysis/helpers/edge_and_decoupling.py",
+          "result": "near edge: D401 is 0.78mm from board edge; U1 is 0.79mm from board edge; U501 is 0.81mm from board edge"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "U1",
+        "D401",
+        "U501"
+      ],
+      "nets": [
+        "VIN"
+      ],
+      "finding_id": "deep_review:c5051981c20a"
     },
     {
       "detector": "deep_review",

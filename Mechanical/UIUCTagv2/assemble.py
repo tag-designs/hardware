@@ -17,19 +17,19 @@ from fitcheck import (Fit, StlPart, Tag, TagBase, POGO_FREE_HEIGHT, POGO_MID_STR
 NAME = "UIUCTagv2"
 
 # Mirrors UIUCTagv2.scad.
-POGO = (5.15, 0.0)                 # pogo_center (J201)
+POGO = (5.025, 0.0)                 # pogo_center (J201)
 PINS = [(-5.0, -6.5), (-5.0, 6.5)]  # alignment_pin_offset, single-pair base
-J401_X = 152.8 - 148.75            # J401 origin, case x; the cell lies toward +x
+J401_X = 152.8 - 148.875            # J401 origin, case x; the cell lies toward +x
 LID_BODY_WIDTH = 10 + 2 * 0.003 * 25.4
 LID_POGO_BLOCK_DROP = 1.95
 LID_NB_POGO_BLOCK_DROP = 2.6
 # The standard lid's pogo-end block is on the cell, x 6..8, not over J201.
-POGO_BLOCK = ((6.0, 8.0), (-(LID_BODY_WIDTH - 1) / 2, (LID_BODY_WIDTH - 1) / 2))
-NB_POGO_BLOCK = ((POGO[0] - 1, POGO[0] + 1), (-2.62, 2.62))  # lid_nb_pogo_block_width 5.24
-FAR_BLOCK = ((-9.5, -8.07), (-2.6, 2.6))                    # lid_far_block_x, _width
-POGO_HOLES = [(5.53, -3.44), (5.53, 3.56)]                   # J301/J302
+POGO_BLOCK = ((5.875, 7.875), (-(LID_BODY_WIDTH - 1) / 2, (LID_BODY_WIDTH - 1) / 2))
+NB_POGO_BLOCK = ((POGO[0] - 1, POGO[0] + 1), (-2.37, 2.37))  # lid_nb_pogo_block_width 5.24
+FAR_BLOCK = ((-9.375, -8.20), (-2.35, 2.35))                    # lid_far_block_x, _width
+POGO_HOLES = [(5.405, -3.19), (5.405, 3.31)]                   # J301/J302
 HOLE_RADIUS = 0.55
-BOARD_END_X = 9.75                 # tab tip
+BOARD_END_X = 9.625                 # tab tip
 TAB_Y = 2.0                        # tab half-width
 
 # Margins this case is held to (README.md, Settled).
@@ -70,7 +70,7 @@ for s in (-1, 1):
 # overhangs a shoulder the relief cuts the wall down (base vs cell, above).
 for s in (-1, 1):
     fit.end_stop("shoulder wall at %sy" % ("-" if s < 0 else "+"), base.solid, tag,
-                 box(((7.0, 7.3), (min(s * 3.2, s * 4.5), max(s * 3.2, s * 4.5))), -10, 10))
+                 box(((6.875, 7.175), (min(s * 3.2, s * 4.25), max(s * 3.2, s * 4.25))), -10, 10))
 # The tab rests on the base: battery support.
 fit.need("base under the tab (mm3)",
          base.solid.common(box(((7.5, 9.5), (-1.5, 1.5)), -1, 0)).Volume, lo=1.0)

@@ -3,7 +3,7 @@
  "project": {
   "name": "UIUCTagv2",
   "ambient_temperature_c": 38,
-  "notes": "UIUCTagv2 (2026-12-02): layout-only revision of UIUCTag to shrink the board. Schematic, BOM and netlist are IDENTICAL to UIUCTag (kicad-cli netlist and BOM export diff, 2026-12-02). OUTLINE: 16.75 x 9.5 mm body plus a 2.75 x 3.975 mm tab at the pogo end, 19.5 x 9.5 mm overall, 169.5 mm2 (UIUCTag 19 x 10 = 189.1 mm2). Far (non-pogo) edge unchanged at KiCad x 139; top edge moved in 0.5 mm (J302/J304 with it); J201 moved -1.5 mm x, +0.25 mm y (now under J401); J401, U2, C1, C4-adjacent caps C6/C7/C404 moved +0.25 mm y; every other part stayed put. The MS621 centre (KiCad x ~157.8) sits over the tab; the tab is a battery support and end stop (designer, 2026-12-02). C3/R2 moved 0.625 mm inboard (+y) on 2026-12-02 after review. Mechanical/UIUCTag does NOT fit this board; use Mechanical/UIUCTagv2. --- Previous notes, for UIUCTag: Derived 2026-10-14 from BitPresTagBMP585 (same MCU, flash, BMP585, RTC and connecting-board contract). The only schematic change is U2 ADXL367BCCZ-RL7 -> ADXL362BCCZ-RL, with C8 (the 367's VREG_OUT cap) removed; the layout around U2 was re-placed (U2, C1, C6, C7, C404 moved; Q501 and C502 moved B.Cu -> F.Cu). OUTLINE: 19 x 10 mm, not the parent's 18 x 10 -- the far (non-pogo) edge was moved 1 mm on 2026-10-14 (J303/J304 moved with it) to give the case a far-end ledge and lid block around the larger ADXL362; the pogo end is unchanged. Parent history: ../BitPresTagBMP585/.kicad-happy.json. DEPLOYMENT: worn by birds, so the thermal ambient is body temperature, 38 C."
+  "notes": "UIUCTagv2: layout-only revision of UIUCTag to shrink the board. Schematic, BOM and netlist are IDENTICAL to UIUCTag (kicad-cli netlist diff, 2026-12-22). OUTLINE (2026-12-22): 16.5 x 9.0 mm body plus a 2.75 x 3.975 mm tab at the pogo end, 19.25 x 9.0 mm overall, 158.9 mm2 (UIUCTag 19 x 10 = 189.1; first v2 layout of 2026-12-02 19.5 x 9.5 = 169.5, never ordered). Far edge KiCad x 139.25, tab end 158.5, y 103.75 to 112.75; drill/place origin (139.25, 112.75), the lower-left corner. The tab is a battery support and end stop (designer, 2026-12-02). J201 lies under J401; both are vertically centred within 0.02 mm and did not move on 2026-12-22. Designer's layout pass 2026-12-22: C2, C3, R2, C4 moved inboard, Q501 turned to 0 deg. Case: Mechanical/UIUCTagv2 (Mechanical/UIUCTag does NOT fit). --- Previous notes, for UIUCTag: Derived 2026-10-14 from BitPresTagBMP585 (same MCU, flash, BMP585, RTC and connecting-board contract). The only schematic change is U2 ADXL367BCCZ-RL7 -> ADXL362BCCZ-RL, with C8 (the 367's VREG_OUT cap) removed; the layout around U2 was re-placed (U2, C1, C6, C7, C404 moved; Q501 and C502 moved B.Cu -> F.Cu). OUTLINE: 19 x 10 mm, not the parent's 18 x 10 -- the far (non-pogo) edge was moved 1 mm on 2026-10-14 (J303/J304 moved with it) to give the case a far-end ledge and lid block around the larger ADXL362; the pogo end is unchanged. Parent history: ../BitPresTagBMP585/.kicad-happy.json. DEPLOYMENT: worn by birds, so the thermal ambient is body temperature, 38 C."
  },
  "design_intent": {
   "product_class": "prototype",
@@ -536,7 +536,7 @@
   }
  ],
  "reviewer_notes": {
-  "last_review": "2026-12-02 (UIUCTagv2 layout revision)",
+  "last_review": "2026-12-22 (19.25 x 9.0 mm layout)",
   "report": "UIUCTagv2-design-review.md",
   "inherited": "Everything except U2 and its layout neighbourhood was reviewed and closed on BitPresTagBMP585 2026-09-04; see ../BitPresTagBMP585/.kicad-happy.json reviewer_notes for that history.",
   "verified_correct": [
@@ -552,7 +552,8 @@
    "v2 2026-12-02: schematic/BOM/netlist identical to UIUCTag; padnet_crosscheck 27 footprints, 0 mismatches; stm32_pinmap output identical to UIUCTag.",
    "v2 2026-12-02: KiCad DRC 0/0/0 on the saved fill and with --refill-zones; ERC 0; design rules and net classes identical to UIUCTag. In1 VIN and In2 GND each one fill region (100.6 / 110.0 mm2), following the tab.",
    "v2 2026-12-02: U2 decoupling distances unchanged (U2 and its caps moved together); far-end case room unchanged (0.82 mm ledge, 1.43 mm lid block).",
-   "v2 2026-12-02 (rerun, analysis/2026-12-02_1329): C3/R2 moved 0.625 mm inboard by the designer; courtyards now 1.20 mm from the top edge (v1 1.08); PM-002 gone. DRC 0/0/0 saved and refilled, ERC 0, padnet 0 mismatches."
+   "v2 2026-12-02 (rerun, analysis/2026-12-02_1329): C3/R2 moved 0.625 mm inboard by the designer; courtyards now 1.20 mm from the top edge (v1 1.08); PM-002 gone. DRC 0/0/0 saved and refilled, ERC 0, padnet 0 mismatches.",
+   "v2 2026-12-22 (19.25 x 9.0 mm, analysis/2026-12-22_0957): netlist and components identical to UIUCTag; padnet_crosscheck 27 footprints, 0 mismatches; stm32_pinmap output identical to UIUCTag; DRC 0/0/0 saved fill and --refill-zones; ERC 0 (2 recorded exclusions). In1 VIN and In2 GND each one region (92.7 / 100.5 mm2). Supersedes the 2026-12-02 dimensions above."
   ],
   "designer_responses_2026_10_14": [
    "U2 orientation (X/Y inverted vs parent and BitTagv7) is irrelevant: activity detection only, never measurement mode.",
@@ -573,8 +574,13 @@
   ],
   "previous_report": "../UIUCTag/UIUCTag-design-review.md (2026-10-14)",
   "open": [
-   "v2 case built 2026-12-02: Mechanical/UIUCTagv2 (base, standard lid, no-battery lid). The base groove walls the tab on three sides (tab tip = battery-end stop; tab rests on the base); the standard lid's pogo-end block moved onto the cell (x 6..8) since J201 is under J401. make check (5 negative controls) and make assembly ALL CLEAR.",
-   "v2: no fab package yet. JLCPCB plugin global rotation corrections are in place (2026-12-02, KiCad 10 plugin corrections.db): ^adesto_wlcsp12 -90 (U1), ^ADXL362 -90 (U2), ^SOT-883 180 (Q501); still confirm in the placement preview after export. Re-check stock for U1 C1858339, U302 C1337280, U501 C46471039."
+   "Case Mechanical/UIUCTagv2 resized 2026-12-22 for 19.25 x 9.0 mm: ledges 0.84 / 1.10 mm; make check and make assembly ALL CLEAR. Not yet checked as a print against a built board; prints for 19.5 x 9.5 do not fit.",
+   "No fab package yet; make it with the board-release skill. Rotations for U1, U2 and Q501 are in BoardDesigns/jlcpcb-rotations.toml; confirm all three in the placement preview. Re-check stock for U1 C1858339, U302 C1337280, U501 C46471039.",
+   "Order note: keep breakaway tabs and mouse-bites off the bottom (y+) edge between KiCad x 145.5 and 152.5; U1 (WLCSP), D401 and U501 are 0.79-0.81 mm from it.",
+   "Silkscreen still reads UIUCv2; the release code (${BOARD_CODE}${RELEASE_NUM}, UV1) has not been placed, and the title blocks need hw_release.py titles --fix."
+  ],
+  "designer_responses_2026_12_22": [
+   "Case side ledges of 0.60 / 0.75 mm accepted; later layout moves widened them to 0.84 / 1.10."
   ]
  }
 }

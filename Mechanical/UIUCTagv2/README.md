@@ -1,14 +1,14 @@
 ---
 type: readme
 status: current
-summary: The UIUCTagv2 case (base, lid and no-battery lid) for the 19.5 x 9.5 mm tabbed board, with build and check commands, how it shifts relative to the UIUCTag case, derived geometry and checks.
+summary: The UIUCTagv2 case (base, lid and no-battery lid) for the 19.25 x 9.0 mm tabbed board, with build and check commands, how it shifts relative to the UIUCTag case, derived geometry and checks.
 ---
 
 # UIUCTagv2 tag case
 
 A base (adapter), a standard lid and a no-battery lid for
-`BoardDesigns/Tags/UIUCTagv2`. The board is a 16.75 × 9.5 body with a
-2.75 × 3.975 tab at the pogo end, 19.5 × 9.5 overall. The case is for the
+`BoardDesigns/Tags/UIUCTagv2`. The board is a 16.5 × 9.0 body with a
+2.75 × 3.975 tab at the pogo end, 19.25 × 9.0 overall. The case is for the
 single-pin-pair tag base (`6pin_tagpoints_new_offset`).
 
 ```
@@ -23,9 +23,33 @@ with the tag drawn as simple solids, run with `-D makeassembly=true`. Add
 
 Coordinates are board-centred, with +x toward the pogo/battery end:
 
-- case x = KiCad x − 148.75
+- case x = KiCad x − 148.875
 - case y = 108.25 − KiCad y
 - z = 0 is the board underside
+
+## Change of 2026-12-22: board reduced to 19.25 × 9.0
+
+The board lost 0.25 mm at the far end, the top and the bottom, and J301–J304
+moved in with the edges. The designer then moved C2, C3 and R2 in from the +y
+edge, moved C4 in from the −y edge and rotated Q501. The board centre is now KiCad
+(148.875, 108.25), so everything that did not move is at case x − 0.125.
+**The sections below describe the 19.5 × 9.5 board; where they differ, this
+table and `UIUCTagv2.scad` are current.**
+
+| | 19.5 × 9.5 | 19.25 × 9.0 |
+|---|---|---|
+| Side ledges (−y / +y) | 0.85 / 1.00 | **0.84 / 1.10**; the −y ledge is now set by U302 |
+| B.Cu envelope | x −8.47…3.54, y −3.70…3.55 | x −8.60…3.50, y −3.46…3.20 |
+| `pogo_center`, cell centres (x) | 5.15; 9.05, 11.08 | 5.025; 8.925, 10.955 |
+| Harness holes | x −8.32 / 5.53, y ±3.5 | x −8.20 / 5.41, y ±3.25 |
+| Lid far block | 1.43 × 5.2 | 1.175 × 4.7, to stay clear of C7 and the harness holes |
+| No-battery lid pogo block | ±2.62 | ±2.37 |
+| `case_margin_width` | 7.5 | 8.0, which keeps the base 17.08 wide |
+
+`make check` and `make assembly` pass (2026-12-22, **ALL CLEAR**). The other
+gaps are as in the last-run table below, except lid to base 0.326, dowels to
+board 1.206 and no-battery lid to U3 0.450.
+The negative controls were not rerun.
 
 ## Relation to `Mechanical/UIUCTag`
 

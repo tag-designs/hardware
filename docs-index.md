@@ -167,7 +167,7 @@ are not listed.
 
 ### Tags / UIUCTagv2
 
-- [UIUCTagv2 Design Review](BoardDesigns/Tags/UIUCTagv2/UIUCTagv2-design-review.md) *(review)* — Design review (2026-12-02) of UIUCTagv2, a layout-only shrink of UIUCTag to 19.5 x 9.5 mm, finding it ready to fabricate but needing a new case and a fab package carrying v1's JLCPCB rotation fixes.
+- [UIUCTagv2 Design Review](BoardDesigns/Tags/UIUCTagv2/UIUCTagv2-design-review.md) *(review)* — Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, a layout-only shrink of UIUCTag, finding it ready to release with one request to the fab about breakaway tabs near the flash chip; the case is refitted.
 
 ## Mechanical designs
 
@@ -210,4 +210,4 @@ are not listed.
 
 ### UIUCTagv2
 
-- [UIUCTagv2 tag case](Mechanical/UIUCTagv2/README.md) — The UIUCTagv2 case (base, lid and no-battery lid) for the 19.5 x 9.5 mm tabbed board, with build and check commands, how it shifts relative to the UIUCTag case, derived geometry and checks.
+- [UIUCTagv2 tag case](Mechanical/UIUCTagv2/README.md) — The UIUCTagv2 case (base, lid and no-battery lid) for the 19.25 x 9.0 mm tabbed board, with build and check commands, how it shifts relative to the UIUCTag case, derived geometry and checks.

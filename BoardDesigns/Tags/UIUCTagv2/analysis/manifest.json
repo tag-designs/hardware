@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "UIUCTagv2.kicad_pro",
-  "current": "2026-12-02_1329-2",
+  "current": "2026-12-22_0957",
   "runs": {
     "2026-12-02_1305": {
       "source_hashes": {
@@ -57,6 +57,24 @@
         "emc": "analyze_emc.py"
       },
       "generated": "2026-12-02T13:29:36-05:00",
+      "pinned": false
+    },
+    "2026-12-22_0957": {
+      "source_hashes": {
+        "schematic.json": "sha256:95ec165757d6ffa6e9a00e46f4c8758cda27e0b3eefffccca506cb50bda38afb",
+        "pcb.json": "sha256:6aaabbd0f92c32556aba0ee7d6409f6c831a57f86dae260fc73b681902a3f1d7"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "cross_analysis": "cross_analysis.json",
+        "emc": "emc.json",
+        "thermal": "thermal.json"
+      },
+      "scripts": {
+        "emc": "analyze_emc.py"
+      },
+      "generated": "2026-12-22T09:57:35-05:00",
       "pinned": false
     }
   }

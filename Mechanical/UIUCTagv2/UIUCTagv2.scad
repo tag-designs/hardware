@@ -13,8 +13,8 @@ makechecks = false;    // interference volumes only; should render empty
 // characters between the lid screw bosses, so this names the type only.
 version_string = "UIUCv2";        // 12.33 wide at text_size_lid; ~13 fits
 
-// Fits BoardDesigns/Tags/UIUCTagv2: a 16.75 x 9.5 body with a 2.75 x 3.975
-// tab at the pogo end, 19.5 x 9.5 overall. Started from Mechanical/UIUCTag;
+// Fits BoardDesigns/Tags/UIUCTagv2: a 16.5 x 9.0 body with a 2.75 x 3.975
+// tab at the pogo end, 19.25 x 9.0 overall. Started from Mechanical/UIUCTag;
 // the changes and derivations are in README.md. Electrically the board is
 // UIUCTag; the layout is re-placed, J201 moved 1.75 toward the far end and now
 // lies under J401, and the cell sits over the tab, which is the battery
@@ -22,7 +22,7 @@ version_string = "UIUCv2";        // 12.33 wide at text_size_lid; ~13 fits
 //
 // All dimensions are millimeters. XY coordinates are board-centered with +x
 // toward the pogo/battery end and +y up the screen; KiCad's y runs down, so
-// case y = 108.25 - kicad_y and case x = kicad_x - 148.75. Z=0 is the board
+// case y = 108.25 - kicad_y and case x = kicad_x - 148.875. Z=0 is the board
 // underside.
 eps = 0.1;
 
@@ -32,15 +32,15 @@ eps = 0.1;
 
 // The outline itself is the board's Edge.Cuts, chained into a polygon by
 // `make board_outline.scad` (Mechanical/tools/board_geometry.py --scad):
-// body x -9.75..7.0, y +-4.75, corner radius 1; tab x 7.0..9.75,
+// body x -9.625..6.875, y +-4.5, corner radius 1; tab x 6.875..9.625,
 // y -2.0..1.975, tip corners radius 0.5, radius-1 fillets where it meets the
 // body. The groove is that polygon grown by board_edge_clearance, so the board
 // is held by its real shape: the tab tip, the tab sides and fillets, and the
 // body's shoulders either side of the tab.
 include <board_outline.scad>
-board_nominal_len = 19.5;
-board_nominal_width = 9.5;
-board_body_end_x = 7.0;            // the shoulders either side of the tab
+board_nominal_len = 19.25;
+board_nominal_width = 9.0;
+board_body_end_x = 6.875;            // the shoulders either side of the tab
 board_tab_halfwidth = 2.0;
 board_thickness = 0.4;             // (general (thickness 0.4)) in the .kicad_pcb
 board_sweep_height = 4.0;          // vertical clearance swept by the PCB
@@ -56,19 +56,19 @@ board_top_z = board_thickness;
 // Mechanical/tools/board_geometry.py. The
 // under-board pocket is this plus a clearance, so the ledges are as wide as
 // the bottom-side parts allow rather than a fixed inset from the board edge.
-bottom_parts_min = [-8.47, -3.70];
-bottom_parts_max = [3.54, 3.55];
+bottom_parts_min = [-8.60, -3.46];
+bottom_parts_max = [3.50, 3.20];
 bottom_parts_height = 1.06;        // ADXL362 CC-16-4 (U2) is the tallest
 bottom_parts_clearance = 0.2;
 under_board_cut_depth = 1.5;
 
 
 // J301-J304: 1.1 mm harness holes in the board corners.
-// They sit 0.06 off the board centreline: J301 -3.44, J302 3.56, J303 -3.42,
-// J304 3.56. corner_hole_y is their mean |y|; clearances use the nearest.
-corner_hole_x = [-8.32, 5.53];   // J303/J304 avg -8.32, J301/J302 5.53
-corner_hole_y = 3.5;
-corner_hole_y_min = 3.42;
+// They sit 0.06 off the board centreline: J301 -3.19, J302 3.31, J303 -3.17,
+// J304 3.31. corner_hole_y is their mean |y|; clearances use the nearest.
+corner_hole_x = [-8.20, 5.41];   // J303/J304 avg -8.20, J301/J302 5.41
+corner_hole_y = 3.25;
+corner_hole_y_min = 3.17;
 corner_hole_radius = 0.55;
 
 // ---------------------------------------------------------------------------
@@ -80,9 +80,9 @@ corner_hole_radius = 0.55;
 // centre, so the MS920 sits 2 mm further out. Both overhang the tab tip and
 // the body's shoulders beside the tab. Radii are the models' outer rims.
 // Checked in FreeCAD with the real models by `make assembly`.
-ms621_center = [9.05, 0];         // J401 at x 4.05, + 5.0
+ms621_center = [8.925, 0];         // J401 at x 3.925, + 5.0
 ms621_radius = 3.68;
-ms920_center = [11.08, 0];        // J401 + 7.03
+ms920_center = [10.955, 0];        // J401 + 7.03
 ms920_radius = 5.14;
 battery_radius_clearance = 0.4;
 battery_cell_bottom_gap = 0.15;    // under-cell tab lifts the cell off the board
@@ -108,7 +108,7 @@ battery_top_z = board_top_z + battery_stack_height;
 pogo_pin_height_at_board = 6.27 - 0.7;
 pogo_cutout_len = 3.2;
 pogo_cutout_width = 7;
-pogo_center = [5.15, 0.0];         // J201
+pogo_center = [5.025, 0.0];         // J201
 
 post_center = [pogo_center[0] - 5.0, pogo_center[1]];
 post_spacing = 20.0;
@@ -129,9 +129,9 @@ alignment_pin_radius = 0.75;       // press fit for 1/16" dowel
 // ---------------------------------------------------------------------------
 
 case_margin_len = 8.0;
-// 7.5 rather than 7: the board is 0.5 narrower, and this keeps the base at
+// 8 rather than 7: the board is 1.0 narrower, and this keeps the base at
 // UIUCTag's 17.08 width, so the base marker keeps its clearances.
-case_margin_width = 7.5;
+case_margin_width = 8.0;
 base_len = board_len + case_margin_len;
 base_width = board_width + case_margin_width;
 base_extra_height = 1;             // base top above the board underside
@@ -139,8 +139,8 @@ base_height = pogo_pin_height_at_board + base_extra_height;
 
 // Each slot covers its corner holes. The far-end slot's -x edge sits just past
 // the holes' -x edge, which keeps the far-end ledge wide. The pogo-end slot is
-// set the other way, its +x edge just past the holes' +x edge (x 3.68..6.18):
-// set like the far one it ran to x 7.38, through the body's shoulders at 7.0,
+// set the other way, its +x edge just past the holes' +x edge (x 3.56..6.06):
+// set like the far one it would run through the body's shoulders at 6.875,
 // and left the tab tip as the only stop.
 harness_slot_width = 2.5;
 harness_slot_margin = 0.1;
@@ -153,7 +153,7 @@ harness_slot_centers = [harness_slot_x(corner_hole_x[0]),
 
 // The pocket runs on into the pogo-end harness slot, so there is no
 // free-standing bar between the pocket and the slot/pogo window (UIUCTag,
-// designer 2026-10-14). Between that slot (to x 6.18) and the shoulders (7.0)
+// designer 2026-10-14). Between that slot (to x 6.06) and the shoulders (6.875)
 // the base carries the board's corners; the tab beyond rests on the base.
 under_pocket_min = bottom_parts_min - [1, 1] * bottom_parts_clearance;
 under_pocket_max = [harness_slot_centers[1],
@@ -167,7 +167,7 @@ lid_preview_z = 10;
 lid_body_height = 3;
 lid_end_height = 4;
 
-// Kept at UIUCTag's 10.08 rather than this board's 9.58, so the no-battery
+// Kept at UIUCTag's 10.08 rather than this board's 9.08, so the no-battery
 // lid's TEST label (9.08 long) keeps its margin.
 lid_body_width = 10 + 2 * board_edge_clearance;
 
@@ -176,24 +176,24 @@ lid_body_width = 10 + 2 * board_edge_clearance;
 // the lid and screws sit where they did there (cell top + 1.95).
 // On UIUCTag the cell centre was 2.4 beyond the pogo pins and a block centred
 // on J201 lay wholly on the cell. Here J201 is under J401's pads and the
-// MS621 rim starts at x 5.37, so a block centred on J201 (x 4.15..6.15) would
-// land on the cell's edge. It is moved out to x 6.0..8.0, wholly on the top
+// MS621 rim starts at x 5.25, so a block centred on J201 (x 4.03..6.03) would
+// land on the cell's edge. It is moved out to x 5.875..7.875, wholly on the top
 // of both cells, 0.85..2.85 beyond the pogo centre. The cell carries the load
 // through its tabs to J401 (1.1 from J201) and through the board tab to the
 // base under it.
 lid_pogo_block_drop = 1.95;
 lid_pogo_block_len = 2;
-lid_pogo_block_center_x = 7.0;
+lid_pogo_block_center_x = 6.875;
 lid_pogo_block_width = lid_body_width - 1;
 
 
 // Stops short of the board by lid_far_block_gap so the pogo end always seats
 // first; screw tension closes the gap. Kept inside the corner holes in y, 0.25
-// in from the board end (-9.75), and 0.25 clear of C7 (x -7.82) in x.
+// in from the board end (-9.625), and 0.25 clear of C7 (x -7.95) in x.
 lid_far_block_gap = 0.2;
 lid_far_block_drop = lid_pogo_block_drop + battery_stack_height - lid_far_block_gap;
-lid_far_block_x = [-9.5, -8.07];
-lid_far_block_width = 5.2;
+lid_far_block_x = [-9.375, -8.20];
+lid_far_block_width = 4.7;
 
 // No-battery lid: with no cell to clear it sits lower, so both end blocks are
 // short. The pogo-end block lands on the board top directly above J201; the
@@ -503,15 +503,15 @@ module makeLid(nb=lid_no_battery) {
 // F.Cu courtyards (case coordinates) and body heights above the board top.
 top_parts = [
     // [min, max, height]
-    [[-1.47, -0.42], [2.23, 3.38], 1.96],  // U3 BMP585
-    [[-0.28, -3.71], [2.52, -0.51], 0.44], // U1 flash
-    [[-3.04, -3.69], [-0.54, -1.49], 0.60], // U501 RV-3028
-    [[-5.91, -1.26], [-4.45, 1.70], 0.80], // C6 0603
-    [[-6.99, -1.23], [-6.06, 0.58], 0.50], // C404 0402
-    [[2.61, -3.72], [3.55, -1.86], 0.50],  // D401
-    [[-7.82, -1.26], [-7.12, 0.14], 0.30], // C7
-    [[-3.78, 2.17], [-2.78, 3.58], 0.50],  // Q501 SOT-883
-    [[-3.82, -3.46], [-0.49, 2.35], 0.30]  // R1, C5, C501, C502, C503, C504
+    [[-1.595, -0.42], [2.105, 3.38], 1.96],  // U3 BMP585
+    [[-0.405, -3.71], [2.395, -0.51], 0.44], // U1 flash
+    [[-3.165, -3.69], [-0.665, -1.49], 0.60], // U501 RV-3028
+    [[-6.035, -1.26], [-4.575, 1.70], 0.80], // C6 0603
+    [[-7.115, -1.23], [-6.185, 0.58], 0.50], // C404 0402
+    [[2.485, -3.72], [3.425, -1.86], 0.50],  // D401
+    [[-7.945, -1.26], [-7.245, 0.14], 0.30], // C7
+    [[-4.225, 2.25], [-2.83, 3.25], 0.50],  // Q501 SOT-883
+    [[-3.945, -3.46], [-0.615, 2.35], 0.30]  // R1, C5, C501, C502, C503, C504
 ];
 
 module tag_board() {
