@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "produced_for_run_id": "2026-12-22_0957",
-  "produced_at": "2026-12-22T10:05:00-05:00",
+  "produced_for_run_id": "2026-12-22_1603",
+  "produced_at": "2026-12-22T16:20:00-05:00",
   "findings": [
     {
       "detector": "deep_review",
@@ -56,8 +56,8 @@
       "category": "decoupling",
       "severity": "info",
       "confidence": "high",
-      "summary": "C2, C3 and C4 moves keep the MCU, barometer and flash decoupling adequate; their ground paths were checked and two were improved",
-      "description": "Pad-to-pad distance to the pin served: C2 to U302.17 0.79 -> 0.92 mm; C3 to U3.4 1.10 -> 1.24 mm (U3.8 keeps C5 at 0.65 mm); C4 to U1 VCC about 1.18 mm, unchanged. The first version of the move left C3 with a 4.8 mm trace to a GND via; a via at KiCad (153.0, 105.2) makes it 1.7 mm. C2 returns through 3.3 mm of trace to the J201.6 via (was about 1.6 mm), acceptable on a low-current board whose MCU has C501 and C504 at its other supply pins. C4 GND trace had been left touching the edge of its moved pad; it now reaches the pad centre at 0.254 mm wide.",
+      "summary": "C2, C3 and C4 keep the MCU, barometer and flash decoupling adequate; since r1, C2 has its own ground via and C3 is turned",
+      "description": "Pad-to-pad distance to the pin served: C2 to U302.17 0.92 mm; C3 to U3.4 1.15 mm (1.24 on r1; U3.8 keeps C5 at 0.65 mm); C4 to U1 VCC about 1.18 mm. Since r1 the designer turned C3 180 degrees, cutting its GND trace to the via at KiCad (153.0, 105.2) from 1.73 to 1.16 mm and its supply trace to U3.4 from 2.88 to 1.84 mm, and added a GND via at (152.025, 108.15), cutting C2's GND trace from 3.33 to 0.47 mm. That via's hole is 0.145 mm from C2's pad and tented on both sides; C404 and J201 have closer ones. C4's GND trace reaches the pad centre at 0.254 mm wide.",
       "recommendation": "None.",
       "evidence": {
         "components": [
@@ -93,7 +93,7 @@
         "GND",
         "LPS_VDD"
       ],
-      "finding_id": "deep_review:74b27ecea146"
+      "finding_id": "deep_review:7a04320ba131"
     },
     {
       "detector": "deep_review",
@@ -211,8 +211,8 @@
       "category": "manufacturability",
       "severity": "info",
       "confidence": "high",
-      "summary": "Before ordering: confirm U1, U2 and Q501 rotations in JLCPCB's preview, and re-check stock for U1, U302, U501",
-      "description": "v1's CPL was hand-corrected for U1, U2 and Q501. Those corrections are now in BoardDesigns/jlcpcb-rotations.toml (^adesto_wlcsp12 270, ^ADXL362 270, ^SOT-883 180), which the release tool applies. The table records ^ADXL362 as still in question (0 on an older order). Q501 was turned to 0 degrees on this layout, so its preview is new. Stock figures are from 2026-11-17: U1 C1858339 0, U302 C1337280 4, U501 C46471039 not listed; not refreshed.",
+      "summary": "Before ordering: confirm U1, U2 and Q501 rotations in JLCPCB's preview, and re-check stock for U302, U2 and C6; U1 and U501 are preordered",
+      "description": "v1's CPL was hand-corrected for U1, U2 and Q501. Those corrections are now in BoardDesigns/jlcpcb-rotations.toml (^adesto_wlcsp12 270, ^ADXL362 270, ^SOT-883 180), which the release tool applies. The table records ^ADXL362 as still in question (0 on an older order). Q501 was turned to 0 degrees on this layout, so its preview is new. Stock on the jlcsearch mirror, 2026-12-22: U302 C1341298 257, U2 C192252 1022, U3 C18184976 8630; C6 C140782 no figure. U1 C1858339 (0) and U501 C46471039 (not listed) are preordered by the designer.",
       "recommendation": "Follow the board-release skill: draft package, placement preview, then release.",
       "evidence": {
         "components": [
@@ -223,7 +223,7 @@
           "U501"
         ],
         "computation": {
-          "description": "BOM and netlist identical to v1 (kicad-cli export diff), so v1's part-level CPL and sourcing findings apply unchanged",
+          "description": "Netlist identical to v1 apart from the part numbers of U302, U2 and C6 (kicad-cli export diff), so v1's part-level CPL findings apply",
           "script": "../../kicad-helpers/padnet_crosscheck.py",
           "result": "27 footprints, 0 schematic/PCB pad-net mismatches on v2"
         }
@@ -236,7 +236,7 @@
         "U302",
         "U501"
       ],
-      "finding_id": "deep_review:d7de5b697e9b"
+      "finding_id": "deep_review:002b32db0b2c"
     },
     {
       "detector": "deep_review",
@@ -335,8 +335,8 @@
       "category": "part_identity",
       "severity": "info",
       "confidence": "high",
-      "summary": "Post-review MPN changes inherited from BitPresTagBMP585 commit b6daea5: U302 -> STM32L432KCU6TR and nine 0.1 uF caps -> GRM033R61A104ME15D",
-      "description": "These changes landed on the parent after its 2026-09-04 review closed and were never reviewed. U302: STM32L432KCU6TR is the tape-and-reel packing of the same STM32L432KCU6, so no electrical change; Value and MPN agree. Caps C1, C2, C3, C5, C7, C501, C502, C503 and C504 changed from GRM033C81E104KE14D to GRM033R61A104ME15D (Murata code: 0201, 100 nF, 10 V, X5R, +-20%). 10 V against the 3.1 V maximum rail is 31% of rating. 0201 X5R loses a significant fraction of its capacitance at 3 V DC bias (inference, no Murata curve in the datasheet store), which is irrelevant at the ~10 uA operating point.",
+      "summary": "0.1 uF capacitors are GRM033R61A104ME15D, a change inherited from BitPresTagBMP585 commit b6daea5",
+      "description": "These changes landed on the parent after its 2026-09-04 review closed and were never reviewed. U302 changed there to STM32L432KCU6TR, superseded since r1 by the STM32L431KCU6 (own finding). Caps C1, C2, C3, C5, C7, C501, C502, C503 and C504 changed from GRM033C81E104KE14D to GRM033R61A104ME15D (Murata code: 0201, 100 nF, 10 V, X5R, +-20%). 10 V against the 3.1 V maximum rail is 31% of rating. 0201 X5R loses a significant fraction of its capacitance at 3 V DC bias (inference, no Murata curve in the datasheet store), which is irrelevant at the ~10 uA operating point.",
       "recommendation": "No action.",
       "evidence": {
         "components": [
@@ -369,7 +369,79 @@
         "C503",
         "C504"
       ],
-      "finding_id": "deep_review:e45e30612c17"
+      "finding_id": "deep_review:333e40027abf"
+    },
+    {
+      "detector": "deep_review",
+      "category": "part_identity",
+      "severity": "info",
+      "confidence": "medium",
+      "summary": "C6 is now Murata GRM188R60J476ME15D: the same 47 uF, 6.3 V, X5R, 0603 rating; RS lists it as being discontinued",
+      "description": "Changed since r1 from KYOCERA AVX 06036D476MAT2A for JLCPCB stock. Both are 47 uF, 20 %, 6.3 V, X5R, 0603, so DC-bias loss at 3.1 V should be similar (inference; no curves compared). Distributor listings give 0.8 mm nominal height; U3 beside it is 1.96 mm, so the lid clearance is unaffected. RS's listing says the manufacturer is discontinuing it.",
+      "recommendation": "None for this order. Choose an alternative before a later one.",
+      "evidence": {
+        "components": [
+          "C6"
+        ],
+        "nets": [
+          "VIN",
+          "GND"
+        ],
+        "computation": {
+          "description": "Schematic fields compared with r1; jlcsearch and distributor listings, 2026-12-22",
+          "result": "C140782 = GRM188R60J476ME15D, 47uF 6.3V X5R 20% 0603"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "C6"
+      ],
+      "nets": [
+        "VIN",
+        "GND"
+      ],
+      "finding_id": "deep_review:578854ce9520"
+    },
+    {
+      "detector": "deep_review",
+      "category": "part_identity",
+      "severity": "info",
+      "confidence": "high",
+      "summary": "U302 is now STM32L431KCU6: the STM32L432KCU6 without USB, same UFQFPN32 pinout and memory; no firmware has run on one in this design yet",
+      "description": "Changed since r1 for JLCPCB stock. The UFQFPN32 pinouts in the two datasheets match pin for pin (L431 Figure 14, L432 Figure 5), and the alternate functions differ only in USB_DM, USB_DP and USB_NOE on PA11, PA12 and PA13. Both have 256 KB flash, 64 KB SRAM and a 1.71-3.6 V supply. The UIUCTag firmware disables USB and HSI48 (families/BitPresTag/cfg/mcuconf.h). The host tools match device ID 0x435, which the family shares, and will name the part STM32L432.",
+      "recommendation": "Run tag-test and the firmware release check on the first assembled boards.",
+      "evidence": {
+        "components": [
+          "U302"
+        ],
+        "pins": [
+          "U302.21",
+          "U302.22",
+          "U302.23"
+        ],
+        "datasheet": [
+          {
+            "mpn": "DS_stm32l431cb",
+            "page": 59,
+            "quote": "STM32L431Kx UFQFPN32 pinout"
+          }
+        ],
+        "computation": {
+          "description": "Pin map from the schematic, checked against ST's pin data for STM32L431KCUx",
+          "script": "../../kicad-helpers/stm32_pinmap.py",
+          "result": "pin numbering matches the package (25 GPIO pins checked); the same nets and functions as on the L432"
+        }
+      },
+      "evidence_checked": "full",
+      "components": [
+        "U302"
+      ],
+      "pins": [
+        "U302.21",
+        "U302.22",
+        "U302.23"
+      ],
+      "finding_id": "deep_review:5dbccbb46ba8"
     },
     {
       "detector": "deep_review",
@@ -575,23 +647,23 @@
       "category": "sourcing",
       "severity": "info",
       "confidence": "high",
-      "summary": "U2 LCSC C59641 confirmed as ADXL362BCCZ-RL by the designer (JLCPCB parts library), although the community jlcsearch mirror has no entry for it",
-      "description": "U2 carries MPN ADXL362BCCZ-RL and LCSC C59641. A query of the community JLC parts mirror (jlcsearch) returned C17643415 = ADXL367BCCZ-RL7 for the old part but nothing for C59641 or for any ADXL362. The mirror is incomplete, so this is not proof the number is wrong, but the JLCPCB placement of this part has never been exercised; BitTagv7 used ADXL362BCCZ-RL7 with no LCSC number. -RL is a 5000-piece reel; -RL7 (1500) is the same die and more commonly stocked as cut tape. RESOLVED 2026-10-14: the designer confirmed C59641 in the JLCPCB parts library (jlcpcb.com/parts/componentSearch?searchTxt=C59641).",
-      "recommendation": "None. -RL7 (1500 reel, BitTagv7's choice) remains an option if -RL sourcing is ever a problem.",
+      "summary": "U2 is ADXL362BCCZ-RL7, LCSC C192252, since r1 (was -RL, C59641): the same part on a smaller reel",
+      "description": "The designer changed U2 from ADXL362BCCZ-RL (C59641, confirmed 2026-10-14) to ADXL362BCCZ-RL7 for stock. -RL is a 5000-piece reel and -RL7 a 1500-piece one of the same die; BitTagv7 used -RL7. The jlcsearch mirror gives C192252 = ADXL362BCCZ-RL7, LGA-16 3 x 3.3 mm, stock 1022.",
+      "recommendation": "None.",
       "evidence": {
         "components": [
           "U2"
         ],
         "computation": {
-          "description": "jlcsearch.tscircuit.com components/list.json?search= for C59641, ADXL362, C17643415 on 2026-10-14",
-          "result": "C59641: no result; ADXL362: no ADXL362 entry; C17643415: ADXL367BCCZ-RL7, LGA-12, stock 42; designer confirmation 2026-10-14: C59641 is the ADXL362"
+          "description": "jlcsearch.tscircuit.com search for C192252 on 2026-12-22",
+          "result": "C192252: ADXL362BCCZ-RL7, LGA-16_3.3x3mm, stock 1022"
         }
       },
       "evidence_checked": "full",
       "components": [
         "U2"
       ],
-      "finding_id": "deep_review:06ba1d3d9449"
+      "finding_id": "deep_review:d03590e66ad0"
     },
     {
       "detector": "deep_review",
@@ -599,7 +671,7 @@
       "severity": "info",
       "confidence": "high",
       "summary": "ADXL362 VS and VDD I/O ranges (1.6-3.5 V, VDD I/O <= VS) cover the unregulated cell rail across its life",
-      "description": "VIN is VBAT minus the D401 Schottky drop: about 3.1 V fresh, falling to about 1.9 V at end of life (config power_rails notes). Table 1 (p.4) gives VS 1.6-3.5 V and VDD I/O 1.6 V to VS. Both pins are on VIN, so VDD I/O = VS by construction. The binding floor stays the STM32L432 BOR and BMP585 at 1.71 V, not the accelerometer. Note the 362 floor (1.6 V) is higher than the 367's (1.1 V), which does not matter at a 1.9 V end-of-life rail.",
+      "description": "VIN is VBAT minus the D401 Schottky drop: about 3.1 V fresh, falling to about 1.9 V at end of life (config power_rails notes). Table 1 (p.4) gives VS 1.6-3.5 V and VDD I/O 1.6 V to VS. Both pins are on VIN, so VDD I/O = VS by construction. The binding floor stays the STM32L431 BOR and BMP585 at 1.71 V, not the accelerometer. Note the 362 floor (1.6 V) is higher than the 367's (1.1 V), which does not matter at a 1.9 V end-of-life rail.",
       "recommendation": "No action. A connecting board that powers VIN through J201.1 must stay at or below 3.5 V.",
       "evidence": {
         "components": [

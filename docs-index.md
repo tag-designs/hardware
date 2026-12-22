@@ -167,7 +167,7 @@ are not listed.
 
 ### Tags / UIUCTagv2
 
-- [UIUCTagv2 Design Review](BoardDesigns/Tags/UIUCTagv2/UIUCTagv2-design-review.md) *(review)* — Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, a layout-only shrink of UIUCTag, finding it ready to release with one request to the fab about breakaway tabs near the flash chip; the case is refitted.
+- [UIUCTagv2 Design Review](BoardDesigns/Tags/UIUCTagv2/UIUCTagv2-design-review.md) *(review)* — Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, UIUCTag's circuit on a smaller board, updated for release r2 (STM32L431 processor, two other part numbers, C2 and C3 grounding); ready to release, with one request to the fab about breakaway tabs near the flash chip.
 
 ## Mechanical designs
 

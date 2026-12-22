@@ -3,7 +3,7 @@
  "project": {
   "name": "UIUCTagv2",
   "ambient_temperature_c": 38,
-  "notes": "UIUCTagv2: layout-only revision of UIUCTag to shrink the board. Schematic, BOM and netlist are IDENTICAL to UIUCTag (kicad-cli netlist diff, 2026-12-22). OUTLINE (2026-12-22): 16.5 x 9.0 mm body plus a 2.75 x 3.975 mm tab at the pogo end, 19.25 x 9.0 mm overall, 158.9 mm2 (UIUCTag 19 x 10 = 189.1; first v2 layout of 2026-12-02 19.5 x 9.5 = 169.5, never ordered). Far edge KiCad x 139.25, tab end 158.5, y 103.75 to 112.75; drill/place origin (139.25, 112.75), the lower-left corner. The tab is a battery support and end stop (designer, 2026-12-02). J201 lies under J401; both are vertically centred within 0.02 mm and did not move on 2026-12-22. Designer's layout pass 2026-12-22: C2, C3, R2, C4 moved inboard, Q501 turned to 0 deg. Case: Mechanical/UIUCTagv2 (Mechanical/UIUCTag does NOT fit). --- Previous notes, for UIUCTag: Derived 2026-10-14 from BitPresTagBMP585 (same MCU, flash, BMP585, RTC and connecting-board contract). The only schematic change is U2 ADXL367BCCZ-RL7 -> ADXL362BCCZ-RL, with C8 (the 367's VREG_OUT cap) removed; the layout around U2 was re-placed (U2, C1, C6, C7, C404 moved; Q501 and C502 moved B.Cu -> F.Cu). OUTLINE: 19 x 10 mm, not the parent's 18 x 10 -- the far (non-pogo) edge was moved 1 mm on 2026-10-14 (J303/J304 moved with it) to give the case a far-end ledge and lid block around the larger ADXL362; the pogo end is unchanged. Parent history: ../BitPresTagBMP585/.kicad-happy.json. DEPLOYMENT: worn by birds, so the thermal ambient is body temperature, 38 C."
+  "notes": "UIUCTagv2: revision of UIUCTag to shrink the board. Connections and footprints are IDENTICAL to UIUCTag (kicad-cli netlist diff, 2026-12-22). Since r1 three part numbers differ, chosen for JLCPCB stock: U302 STM32L431KCU6 (was STM32L432KCU6TR), U2 ADXL362BCCZ-RL7 (was -RL), C6 GRM188R60J476ME15D (was 06036D476MAT2A). OUTLINE (2026-12-22): 16.5 x 9.0 mm body plus a 2.75 x 3.975 mm tab at the pogo end, 19.25 x 9.0 mm overall, 158.9 mm2 (UIUCTag 19 x 10 = 189.1; first v2 layout of 2026-12-02 19.5 x 9.5 = 169.5, never ordered). Far edge KiCad x 139.25, tab end 158.5, y 103.75 to 112.75; drill/place origin (139.25, 112.75), the lower-left corner. The tab is a battery support and end stop (designer, 2026-12-02). J201 lies under J401; both are vertically centred within 0.02 mm and did not move on 2026-12-22. Designer's layout pass 2026-12-22: C2, C3, R2, C4 moved inboard, Q501 turned to 0 deg. After r1: C3 turned 180 deg, GND via added beside C2. Case: Mechanical/UIUCTagv2 (Mechanical/UIUCTag does NOT fit). --- Previous notes, for UIUCTag: Derived 2026-10-14 from BitPresTagBMP585 (same MCU, flash, BMP585, RTC and connecting-board contract). The only schematic change is U2 ADXL367BCCZ-RL7 -> ADXL362BCCZ-RL, with C8 (the 367's VREG_OUT cap) removed; the layout around U2 was re-placed (U2, C1, C6, C7, C404 moved; Q501 and C502 moved B.Cu -> F.Cu). OUTLINE: 19 x 10 mm, not the parent's 18 x 10 -- the far (non-pogo) edge was moved 1 mm on 2026-10-14 (J303/J304 moved with it) to give the case a far-end ledge and lid block around the larger ADXL362; the pogo end is unchanged. Parent history: ../BitPresTagBMP585/.kicad-happy.json. DEPLOYMENT: worn by birds, so the thermal ambient is body temperature, 38 C."
  },
  "design_intent": {
   "product_class": "prototype",
@@ -17,7 +17,7 @@
   "preferred_passive_size": "0201",
   "test_coverage_target": 0,
   "operating_temp_range_note": "NOT A DECISION -- this is the kicad-happy tool's built-in commercial default. project_config.py line 586 sets operating_temp_range = [-10, 70] for any target_market that is not industrial/medical, automotive or aerospace; both 'hobby' and 'research' fall through to it. The value was written by the tool, never chosen, and the identical [-10, 70] appears in all six board configs in this repo. It is also currently INERT: no analyzer reads it. Its only real consumer is lifecycle_audit.py --temp-range (rule LT-001), which needs distributor API credentials that are not configured. Replace it with the real deployment envelope when that is known.",
-  "part_temperature_limits": "Every part on this board is rated -40...+85 C, verified against the manufacturer datasheets: STM32L432KC, BMP585, ADXL362, AT25FF321A, RV-3028-C8. D401 CDBQC0130L-HF is Tj -40...+125 C. So the silicon does not constrain the deployment envelope anywhere near [-10, 70]; the binding constraint is the cell and the current budget, not the parts."
+  "part_temperature_limits": "Every part on this board is rated -40...+85 C, verified against the manufacturer datasheets: STM32L431KC, BMP585, ADXL362, AT25FF321A, RV-3028-C8. D401 CDBQC0130L-HF is Tj -40...+125 C. So the silicon does not constrain the deployment envelope anywhere near [-10, 70]; the binding constraint is the cell and the current budget, not the parts."
  },
  "power_profile": {
   "source": "User-provided design intent",
@@ -31,7 +31,7 @@
    "Typical current about 10 uA; operating current below 1 mA; peak about 10 mA on flash write.",
    "U3 BMP585 peak draw is 260 uA max DC (BMP581 DS p.12), power-gated from PB1.",
    "Bulk on VIN is C4 22uF + C404 22uF + C6 47uF plus six 0.1uF, sized for flash-write pulses.",
-   "TEMPERATURE: the ~10 uA typical figure is a room-temperature number. In service the tag runs at 38 C body temperature, and the standby terms are leakage-dominated. The BMP585 datasheet gives standby 1.0 uA at 25 C and 3.5 uA at 55 C, which fits a doubling every ~16.6 C and puts it at ~1.7 uA at 38 C; deep standby 0.55 -> 0.85 uA. STM32L432 stop-mode leakage roughly doubles every 10 C. Battery-life estimates built on the 25 C budget will be optimistic - re-derive them at 38 C.",
+   "TEMPERATURE: the ~10 uA typical figure is a room-temperature number. In service the tag runs at 38 C body temperature, and the standby terms are leakage-dominated. The BMP585 datasheet gives standby 1.0 uA at 25 C and 3.5 uA at 55 C, which fits a doubling every ~16.6 C and puts it at ~1.7 uA at 38 C; deep standby 0.55 -> 0.85 uA. STM32L431 stop-mode leakage roughly doubles every 10 C. Battery-life estimates built on the 25 C budget will be optimistic - re-derive them at 38 C.",
    "D401 (CDBQC0130L-HF) verified 2026-09-04: Vf typ 0.25 V / max 0.30 V at IF = 10 mA, 25 C; Io = 100 mA; VR = 30 V; IFSM 3 A; RthJA 200 C/W; Tj -40...+125 C. Schottky Vf falls ~65 mV/decade, so at the 10 uA typical point the drop is only ~0.06 V and the rail sits essentially at the cell voltage. The 10 mA flash-write pulse is supplied by the 91 uF of bulk on VCC, not carried by the diode.",
    "D401 thermal is a non-issue: 10 mA x 0.25 V = 2.5 mW into 200 C/W is a 0.5 C rise, so Tj ~ 38.5 C against a 125 C limit. Io = 100 mA against a 10 mA peak is 10x margin."
   ],
@@ -64,13 +64,13 @@
  },
  "mating_design": {
   "name": "UIUCTag tag on external connecting board (via J201)",
-  "host_mcu": "STM32L432KCU6",
+  "host_mcu": "STM32L431KCU6",
   "source": "Derived 2026-10-14 from the schematic via kicad-helpers/stm32_pinmap.py, alternate functions cross-checked against ST STM32_open_pin_data. Identical to BitPresTagBMP585 except the U2 pins.",
   "notes": [
    "This tag is driven by an external connecting board through J201. It is NOT self-contained.",
    "Q501's base series resistor is on the CONNECTING BOARD, NOT on this board. Net RST reaching Q501.1 with no series resistor is intentional. Any new connecting board must supply it. Same arrangement as BitTagNG.",
    "J201 (6-pin) carries VIN, VBAT, SWDIO, SWCLK, RST and GND to the connecting board. J401 (2-pin) is the battery connector. J301-J304 are 1.1 mm NPTH mounting holes, not I/O.",
-   "Actual devices: U302 STM32L432KCU6, U1 AT25 SPI flash (12-ball WLCSP), U2 ADXL362 accelerometer, U3 BMP585 pressure sensor, U501 RV-3028-C8 RTC.",
+   "Actual devices: U302 STM32L431KCU6 (an STM32L432KCU6 without USB: same UFQFPN32 pinout, alternate functions, memory and device ID 0x435, so it runs the L432 firmware build and the host tools report it as STM32L432; not yet run on hardware, 2026-12-22), U1 AT25 SPI flash (12-ball WLCSP), U2 ADXL362 accelerometer, U3 BMP585 pressure sensor, U501 RV-3028-C8 RTC.",
    "THREE serial buses, each on a DIFFERENT hardware peripheral -- all can be live at once: ADXL362 -> USART2 SYNCHRONOUS MODE (AF7, PA4/PA2/PA3 = CK/TX/RX, CS on PA1); BMP585 -> SPI1 (AF5, PA5/PA12/PA11); flash -> SPI3 (AF6, PB3/PB5/PB4). Assigning them this way is what resolves the SPI1 collisions stm32_pinmap.py reports.",
    "STM32L432 datasheet Table 11 confirms USART2 supports synchronous mode, and the text states USART1/USART2 provide 'SPI-like communication capability', DMA-served, up to 10 Mbit/s.",
    "Sibling board BitTagNG solves the same problem differently -- accelerometer on PA5/PA6/PA7 (true SPI1) with CS on PA4. Neither board bit-bangs its accelerometer.",
@@ -87,7 +87,7 @@
     "host_function": "power",
     "connected_part": "rail (16 nodes)",
     "required_state": "Supply.",
-    "reason": "STM32L432KC VDD range 1.71-3.6 V; VIN is in range across cell life."
+    "reason": "STM32L431KC VDD range 1.71-3.6 V; VIN is in range across cell life."
    },
    {
     "host_pin": "PC14",
@@ -536,7 +536,7 @@
   }
  ],
  "reviewer_notes": {
-  "last_review": "2026-12-22 (19.25 x 9.0 mm layout)",
+  "last_review": "2026-12-22 (19.25 x 9.0 mm layout; updated for r2 the same day)",
   "report": "UIUCTagv2-design-review.md",
   "inherited": "Everything except U2 and its layout neighbourhood was reviewed and closed on BitPresTagBMP585 2026-09-04; see ../BitPresTagBMP585/.kicad-happy.json reviewer_notes for that history.",
   "verified_correct": [
@@ -547,13 +547,14 @@
    "padnet_crosscheck: 27 footprints, 0 mismatches (includes Q501/C502 after their B.Cu -> F.Cu flip).",
    "KiCad DRC: 0 violations / 0 unconnected / 0 parity on the 19 mm board, saved fill and --refill-zones. ERC: 0 violations (after the S2 pin-type fixes and the GND PWR_FLAG). Design rules identical to the parent.",
    "Q501 Q_NPN_BEC, U1, U3, U501 unchanged from the parent; verified there.",
-   "LCSC C59641 = ADXL362BCCZ-RL confirmed by the designer against the JLCPCB parts library, 2026-10-14 (the community jlcsearch mirror has no entry for it -- do not re-raise).",
+   "r1 and UIUCTag only (since r1 U2 is ADXL362BCCZ-RL7, C192252): LCSC C59641 = ADXL362BCCZ-RL confirmed by the designer against the JLCPCB parts library, 2026-10-14 (the community jlcsearch mirror has no entry for it -- do not re-raise).",
    "Production package pcbway_production/2026-10-14-10-22-05 VERIFIED against the board by geometry: Edge.Cuts gerber spans (0,0)-(19,10) (origin at the board corner); 580/580 track endpoints, 35/35 vias and 2856/2856 In1/In2 fill vertices present; PTH 35 x 0.2007 mm = 35 vias, NPTH 4 x 1.0998 mm = J301-J304; inner planes 18.399 x 9.399 mm; BOM 21 designators == CPL 21, every CPL position equals the board position; U2 ADXL362BCCZ-RL/C59641, no C8. DRC 0/0/0 and ERC 0 after the origin change.",
    "v2 2026-12-02: schematic/BOM/netlist identical to UIUCTag; padnet_crosscheck 27 footprints, 0 mismatches; stm32_pinmap output identical to UIUCTag.",
    "v2 2026-12-02: KiCad DRC 0/0/0 on the saved fill and with --refill-zones; ERC 0; design rules and net classes identical to UIUCTag. In1 VIN and In2 GND each one fill region (100.6 / 110.0 mm2), following the tab.",
    "v2 2026-12-02: U2 decoupling distances unchanged (U2 and its caps moved together); far-end case room unchanged (0.82 mm ledge, 1.43 mm lid block).",
    "v2 2026-12-02 (rerun, analysis/2026-12-02_1329): C3/R2 moved 0.625 mm inboard by the designer; courtyards now 1.20 mm from the top edge (v1 1.08); PM-002 gone. DRC 0/0/0 saved and refilled, ERC 0, padnet 0 mismatches.",
-   "v2 2026-12-22 (19.25 x 9.0 mm, analysis/2026-12-22_0957): netlist and components identical to UIUCTag; padnet_crosscheck 27 footprints, 0 mismatches; stm32_pinmap output identical to UIUCTag; DRC 0/0/0 saved fill and --refill-zones; ERC 0 (2 recorded exclusions). In1 VIN and In2 GND each one region (92.7 / 100.5 mm2). Supersedes the 2026-12-02 dimensions above."
+   "v2 2026-12-22 (19.25 x 9.0 mm, analysis/2026-12-22_0957): netlist and components identical to UIUCTag; padnet_crosscheck 27 footprints, 0 mismatches; stm32_pinmap output identical to UIUCTag; DRC 0/0/0 saved fill and --refill-zones; ERC 0 (2 recorded exclusions). In1 VIN and In2 GND each one region (92.7 / 100.5 mm2). Supersedes the 2026-12-02 dimensions above.",
+   "r2 changes 2026-12-22 (analysis/2026-12-22_1603): connections identical to r1 (netlist diff); L431 and L432 UFQFPN32 pinouts and alternate functions compared from ST's datasheets, identical except USB; padnet_crosscheck 27 footprints, 0 mismatches; DRC 0/0/0 saved fill and --refill-zones; ERC 0 (2 recorded exclusions). In1 VIN and In2 GND each one region (91.7 / 100.5 mm2)."
   ],
   "designer_responses_2026_10_14": [
    "U2 orientation (X/Y inverted vs parent and BitTagv7) is irrelevant: activity detection only, never measurement mode.",
@@ -575,9 +576,9 @@
   "previous_report": "../UIUCTag/UIUCTag-design-review.md (2026-10-14)",
   "open": [
    "Case Mechanical/UIUCTagv2 resized 2026-12-22 for 19.25 x 9.0 mm: ledges 0.84 / 1.10 mm; make check and make assembly ALL CLEAR. Not yet checked as a print against a built board; prints for 19.5 x 9.5 do not fit.",
-   "No fab package yet; make it with the board-release skill. Rotations for U1, U2 and Q501 are in BoardDesigns/jlcpcb-rotations.toml; confirm all three in the placement preview. Re-check stock for U1 C1858339, U302 C1337280, U501 C46471039.",
+   "No fab package yet; make it with the board-release skill. Rotations for U1, U2 and Q501 are in BoardDesigns/jlcpcb-rotations.toml; confirm all three in the placement preview. Re-check stock for U1 C1858339, U302 C1341298, U2 C192252, C6 C140782. U1 and U501 (C46471039) preordered for JLCPCB by the designer, 2026-12-22.",
    "Order note: keep breakaway tabs and mouse-bites off the bottom (y+) edge between KiCad x 145.5 and 152.5; U1 (WLCSP), D401 and U501 are 0.79-0.81 mm from it.",
-   "Labels done 2026-12-22: silkscreen carries the release code (UV1 on the first release), title blocks take the release variables, title UIUCTagv2: pressure and activity tag."
+   "Labels done 2026-12-22: silkscreen carries the release code (UV2 on r2), title blocks take the release variables, title UIUCTagv2: pressure and activity tag."
   ],
   "designer_responses_2026_12_22": [
    "Case side ledges of 0.60 / 0.75 mm accepted; later layout moves widened them to 0.84 / 1.10."

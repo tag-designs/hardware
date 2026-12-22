@@ -1,17 +1,18 @@
 ---
 type: review
 status: current
-summary: Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, a layout-only shrink of UIUCTag, finding it ready to release with one request to the fab about breakaway tabs near the flash chip; the case is refitted.
+summary: Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, UIUCTag's circuit on a smaller board, updated for release r2 (STM32L431 processor, two other part numbers, C2 and C3 grounding); ready to release, with one request to the fab about breakaway tabs near the flash chip.
 ---
 
 # UIUCTagv2 Design Review
 
 **Project:** UIUCTagv2 (KiCad 10, single sheet, 4-layer 0.4 mm PCB, 19.25 × 9.0 mm overall)
-**Date:** 2026-12-22. Replaces the review of 2026-12-02, which covered the 19.5 × 9.5 mm layout (in git history).
+**Date:** 2026-12-22, updated the same day for r2 ([Changes since r1](#changes-since-r1)). Replaces the review of 2026-12-02, which covered the 19.5 × 9.5 mm layout (in git history).
 **Baseline:** UIUCTag (v1), reviewed 2026-10-14 (`../UIUCTag/UIUCTag-design-review.md`).
 **Reviewed state:** the layout committed together with this review.
 **Analyzers run:** `analyze_schematic.py`, `analyze_pcb.py --full`, `cross_analysis.py`,
-`analyze_emc.py`, `analyze_thermal.py --ambient 38`, as run `2026-12-22_0957`. Both
+`analyze_emc.py`, `analyze_thermal.py --ambient 38`, as run `2026-12-22_1603`
+(r1: `2026-12-22_0957`). Both
 `project_settings.source` and `rules_source` are `UIUCTagv2.kicad_pro`.
 **Also run:**
 - KiCad DRC (`--schematic-parity`, on the saved fill and with `--refill-zones`) and ERC
@@ -24,14 +25,15 @@ summary: Design review (2026-12-22) of UIUCTagv2 at 19.25 x 9.0 mm, a layout-onl
 
 ## Overview
 
-UIUCTagv2 is a **layout-only** shrink of UIUCTag, an STM32L432 pressure and activity
-tag on an MS621 cell. The netlist and components are still identical to v1: 27 parts and
-45 nets, with the same values, footprints and part fields (raw-file verified). The
-electrical findings of the v1 review therefore carry over. This review covers the layout.
+UIUCTagv2 is UIUCTag, a pressure and activity tag on an MS621 cell, on a smaller board.
+The connections are identical to v1: 27 parts and 45 nets, pin for pin, with the same
+footprints. Release r1 also had v1's part numbers. Since r1, three parts have new part
+numbers, the processor among them ([Changes since r1](#changes-since-r1)). The electrical
+findings of the v1 review otherwise carry over.
 
 ## Verdict
 
-**The board is ready to release.** There are no critical findings and no open defects.
+**The board is ready to release as r2.** There are no critical findings and no open defects.
 
 - **DRC:** 0 violations, 0 unconnected and 0 parity, on the saved fill and refilled.
 - **ERC:** 0, with two recorded exclusions.
@@ -51,7 +53,45 @@ The rest are the normal release steps ([W2](#w2--before-ordering)).
 | CLOSED | Risk | C3 was left with a 4.8 mm path to a ground via | [Layout pass](#layout-pass-of-2026-12-22) |
 | CLOSED | — | A new case is needed (W1 of 2026-12-02) | [Case](#case) |
 
+## Changes since r1
+
+Release r1 (tag `hw/tag/UIUCTagv2/r1`, review `review/UIUCTagv2-2026-12-22`) was never
+ordered. The designer then changed three part numbers for JLCPCB stock, and the grounding
+of C2 and C3. A netlist export shows no change to any connection.
+
+| Part | r1 | Now | Assessment |
+|---|---|---|---|
+| U302, processor | STM32L432KCU6TR, C1337280 | **STM32L431KCU6, C1341298** | Same pinout and memory; see below |
+| U2, accelerometer | ADXL362BCCZ-RL, C59641 | ADXL362BCCZ-RL7, C192252 | The same part on a smaller reel |
+| C6, 47 µF bulk | KYOCERA AVX 06036D476MAT2A, C2185054 | Murata GRM188R60J476ME15D, C140782 | Also 6.3 V, X5R, ±20 %, 0603. Nominally 0.8 mm tall (distributor listings), and U3 beside it is 1.96 mm, so the case is unaffected |
+
+**STM32L431 for STM32L432.** Compared from ST's datasheets (DS11453 for the L431):
+
+- The UFQFPN32 pinouts are the same, pin for pin (L431 Figure 14, L432 Figure 5).
+- Every pin's alternate functions are the same except the USB ones (PA11, PA12, PA13),
+  which the L431 lacks. `stm32_pinmap.py`, with ST's own pin data for the L431, gives the
+  same map.
+- Both have 256 KB of flash, 64 KB of RAM and a 1.71–3.6 V supply.
+- The UIUCTag firmware has USB and the 48 MHz oscillator disabled, so the existing L432
+  build should run unchanged. **It has not been run on an L431.**
+- The host tools identify the processor by its device ID, 0x435, which this family
+  shares. They will report an L431 tag as "STM32L432".
+
+| Layout | r1 | Now |
+|---|---|---|
+| C3 (barometer VDD) | GND trace to its via 1.73 mm; supply trace to U3.4 2.88 mm | Turned 180° in place: **1.16 mm** and **1.84 mm** |
+| C2 (MCU VDD) | GND trace to the nearest via 3.33 mm | GND via added at (152.025, 108.15): **0.47 mm**. Its hole is 0.145 mm from the pad and tented; other vias here are closer |
+| J401 pad 2 (cell −) | | Also joined to the new via, on the top side |
+| Routing | 288 segments, 33 vias | 282 segments, 34 vias |
+
+**Analyzer deltas against `2026-12-22_0957`:** the same finding counts from the schematic,
+PCB, cross-analysis and thermal analyzers. EMC has 53 findings, one suppressed warning
+fewer. The deep review now has 20 findings, all passed by the gate (one partial); the L431 and
+C6 findings are new.
+
 ## Previous Review Delta
+
+This section describes r1.
 
 | Change since 2026-12-02 | Status |
 |---|---|
@@ -94,8 +134,8 @@ MS621 cell (J401) -> VBAT -> D401 Schottky -> VIN (about 3.1 V fresh, 1.9 V at e
 
 - **Component count:** 27 schematic parts and 27 footprints.
 - **Pin to net:** `padnet_crosscheck.py` reports 0 mismatches; KiCad parity reports 0.
-- **Pin map:** `stm32_pinmap.py` output is identical to v1's.
-- **Planes:** In1 VIN (92.7 mm²) and In2 GND (100.5 mm²) are each one fill region.
+- **Pin map:** `stm32_pinmap.py` gives v1's map, checked against ST's pin data for the L431.
+- **Planes:** In1 VIN (91.7 mm²) and In2 GND (100.5 mm²) are each one fill region.
 
 ## PCB Layout
 
@@ -114,6 +154,9 @@ MS621 cell (J401) -> VBAT -> D401 Schottky -> VIN (about 3.1 V fresh, 1.9 V at e
 - **Track and via sizes:** 0.1016 mm minimum track, 0.5048/0.2 mm vias, as before.
 
 ### Layout pass of 2026-12-22
+
+This is the pass that made r1. C2 and C3 have changed again since
+([Changes since r1](#changes-since-r1)).
 
 | Part | Change | Checked |
 |---|---|---|
@@ -169,10 +212,16 @@ Follow the `board-release` skill. Specific to this board:
 - **Rotations.** v1's hand corrections for U1, U2 and Q501 are now in
   `BoardDesigns/jlcpcb-rotations.toml`. Confirm all three in the placement preview: the
   table still questions U2's, and Q501 has been turned on this layout.
-- **Stock.** On 2026-11-17 the plugin's library showed U1 (C1858339) 0, U302 (C1337280) 4
-  and U501 (C46471039) not listed. This has not been refreshed.
-- **Labels: done 2026-12-22.** The silkscreen carries the release code (`UV1` on the first
-  release, `UV?` until then), and the title blocks take the release's revision and date.
+- **Stock.** The designer has preordered U1 (C1858339) and U501 (C46471039) for JLCPCB
+  assembly. On 2026-12-22 a third-party mirror of JLCPCB's library (jlcsearch) showed U302
+  (C1341298) 257, U2 (C192252) 1022 and U3 (C18184976) 8630. It gave no figure for C6
+  (C140782), Q501 or most of the small passives. Check all of them on JLCPCB before ordering.
+- **C6.** RS lists GRM188R60J476ME15D as being discontinued by Murata. This affects later
+  orders, not this one.
+- **First boards.** Run `tag-test` and the firmware release check on them before relying on
+  the L431.
+- **Labels: done 2026-12-22.** The silkscreen carries the release code (`UV2` on r2,
+  `UV?` outside a release), and the title blocks take the release's revision and date.
   The title is now "UIUCTagv2: pressure and activity tag".
 
 ## Designer Responses
@@ -180,8 +229,10 @@ Follow the `board-release` skill. Specific to this board:
 - **2026-12-02:** the pogo-end tab is a battery support and an end stop.
 - **2026-12-22:** side ledges of 0.60 and 0.75 mm were accepted. Later moves widened them
   to 0.84 and 1.10 mm.
+- **2026-12-22, after r1:** the part numbers were changed to meet JLCPCB's stock. The L431
+  was chosen because the tag does not use USB. The flash and RTC are preordered.
 
-## STM32L432KC Pin Map
+## STM32L431KC Pin Map
 
 From `stm32_pinmap.py`, with alternate functions checked against ST's pin data. Unchanged
 from v1.
@@ -228,7 +279,7 @@ from v1.
 
 ## EMC / Cross-Domain
 
-- **EMC:** 47 of 54 findings are suppressed in the config with reasons; the other 7 are
+- **EMC:** 46 of 53 findings are suppressed in the config with reasons; the other 7 are
   info.
 - **Cross-analysis:** 7 warnings, "GND split into 6 islands" and six nets crossing it.
   Both planes are single regions and DRC reports 0 unconnected, so this is the known
@@ -259,12 +310,15 @@ from v1.
 - **SPICE:** no simulator is installed. The one analog subcircuit is unchanged from v1.
 - **Gerbers:** no package exists. Only the outline and placement exports were checked, to
   confirm the origin: the outline runs from (0, 0) to (19.25, 9.0).
-- **Lifecycle and stock:** not queried.
-- **Datasheets:** not re-read. The netlist is identical to v1, whose pin-level checks apply.
+- **Lifecycle:** no audit was run. Stock is from a third-party mirror (W2).
+- **Datasheets:** only the two processors' were read again. The connections are identical to
+  v1, whose pin-level checks apply to the other parts.
+- **C6's maximum height:** Murata's drawing was not checked, only distributor listings.
+- **STM32L431:** compared on paper. No firmware has run on one in this design.
 - **Physical fit:** not checked with a print or a built board.
 
 ## Positive Findings
 
-1. The board is 16 % smaller than v1, with no electrical change and no relaxed rule.
+1. The board is 16 % smaller than v1, with the same connections and no relaxed rule.
 2. Both planes survived the smaller outline as single regions.
 3. The case ledges are about as wide as before, on a board 0.5 mm narrower.
