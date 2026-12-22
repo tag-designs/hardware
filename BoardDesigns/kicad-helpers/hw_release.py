@@ -304,7 +304,8 @@ def fix_project_variables(pro: Path, design: str) -> bool:
     merged = {**have, **{k: v for k, v in want.items() if k not in have or k == "BOARD_CODE"}}
     if merged == have:
         return False
-    body = json.dumps(merged, indent=2, ensure_ascii=False).replace("\n", "\n  ")
+    # Sorted, as KiCad saves them, so opening the project does not change the file.
+    body = json.dumps(merged, indent=2, ensure_ascii=False, sort_keys=True).replace("\n", "\n  ")
     pro.write_text(text[:m.start()] + f'\n  "text_variables": {body}' + text[m.end():])
     return True
 
