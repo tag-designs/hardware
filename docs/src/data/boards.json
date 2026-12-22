@@ -123,6 +123,26 @@
       "render_bottom": "images/boards/UIUCTag-bottom.png",
       "schematic": "schematics/UIUCTag.pdf"
     },
+    "UIUCTagv2": {
+      "name": "UIUCTagv2",
+      "family": "UIUC Tag",
+      "page": "tags/uiuctag.md",
+      "pcb": "BoardDesigns/Tags/UIUCTagv2/UIUCTagv2.kicad_pcb",
+      "outline_mm": [
+        19.25,
+        9.0
+      ],
+      "thickness_mm": 0.4,
+      "copper_layers": 4,
+      "cells": [
+        "MS621FE-FL11E",
+        "MS920SE-FL27E"
+      ],
+      "production": false,
+      "render_top": "images/boards/UIUCTagv2-top.png",
+      "render_bottom": "images/boards/UIUCTagv2-bottom.png",
+      "schematic": "schematics/UIUCTagv2.pdf"
+    },
     "imutag-smps": {
       "name": "imutag-smps",
       "family": "IMUTag",

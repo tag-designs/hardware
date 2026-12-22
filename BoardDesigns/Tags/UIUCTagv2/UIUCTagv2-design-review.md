@@ -171,9 +171,9 @@ Follow the `board-release` skill. Specific to this board:
   table still questions U2's, and Q501 has been turned on this layout.
 - **Stock.** On 2026-11-17 the plugin's library showed U1 (C1858339) 0, U302 (C1337280) 4
   and U501 (C46471039) not listed. This has not been refreshed.
-- **Labels.** The silkscreen still says `UIUCv2`. The release code `UV1`
-  (`${BOARD_CODE}${RELEASE_NUM}`) has not been placed, and the title blocks need
-  `hw_release.py titles --fix`. The schematic's title is inherited from another board.
+- **Labels: done 2026-12-22.** The silkscreen carries the release code (`UV1` on the first
+  release, `UV?` until then), and the title blocks take the release's revision and date.
+  The title is now "UIUCTagv2: pressure and activity tag".
 
 ## Designer Responses
 

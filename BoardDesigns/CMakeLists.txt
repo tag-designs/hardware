@@ -294,6 +294,7 @@ add_subdirectory(Tags/PresTag-v6)
 add_subdirectory(Tags/CompassTag)
 add_subdirectory(Tags/imutag-smps)
 add_subdirectory(Tags/UIUCTag)
+add_subdirectory(Tags/UIUCTagv2)
 
 # Base boards -- top view only
 add_subdirectory(Bases/tagbase-v7)

@@ -577,7 +577,7 @@
    "Case Mechanical/UIUCTagv2 resized 2026-12-22 for 19.25 x 9.0 mm: ledges 0.84 / 1.10 mm; make check and make assembly ALL CLEAR. Not yet checked as a print against a built board; prints for 19.5 x 9.5 do not fit.",
    "No fab package yet; make it with the board-release skill. Rotations for U1, U2 and Q501 are in BoardDesigns/jlcpcb-rotations.toml; confirm all three in the placement preview. Re-check stock for U1 C1858339, U302 C1337280, U501 C46471039.",
    "Order note: keep breakaway tabs and mouse-bites off the bottom (y+) edge between KiCad x 145.5 and 152.5; U1 (WLCSP), D401 and U501 are 0.79-0.81 mm from it.",
-   "Silkscreen still reads UIUCv2; the release code (${BOARD_CODE}${RELEASE_NUM}, UV1) has not been placed, and the title blocks need hw_release.py titles --fix."
+   "Labels done 2026-12-22: silkscreen carries the release code (UV1 on the first release), title blocks take the release variables, title UIUCTagv2: pressure and activity tag."
   ],
   "designer_responses_2026_12_22": [
    "Case side ledges of 0.60 / 0.75 mm accepted; later layout moves widened them to 0.84 / 1.10."

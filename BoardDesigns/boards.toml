@@ -81,6 +81,13 @@ page = "tags/uiuctag.md"
 cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
 production = true
 
+[boards.UIUCTagv2]
+name = "UIUCTagv2"
+family = "UIUC Tag"
+pcb = "Tags/UIUCTagv2/UIUCTagv2.kicad_pcb"
+page = "tags/uiuctag.md"
+cells = ["MS621FE-FL11E", "MS920SE-FL27E"]
+
 [boards.imutag-smps]
 name = "imutag-smps"
 family = "IMUTag"
