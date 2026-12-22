@@ -145,9 +145,8 @@ What changes:
 - **Layout.** Four layers instead of two, still 0.4 mm thick: a GND plane
   and a VIN plane in the middle, signals outside, as on imutag-smps. The
   whole board is placed and routed again, with the parts drawn in from the
-  edges toward the core of the tag. Q501 moved to the back's upper-right
-  corner beside the tag points, C502 to the back beside the processor, C404
-  to the front.
+  edges toward the core of the tag. As on BitTagNG, the back carries only
+  the processor and the tag points.
 - **Supply limit.** The ADXL362's absolute maximum is 3.6 V, so the warning
   about LiPo cells above applies with no margin at all.
 

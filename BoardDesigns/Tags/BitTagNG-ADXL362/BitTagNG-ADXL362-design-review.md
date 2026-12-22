@@ -7,7 +7,7 @@ summary: Design review (2026-12-21) of BitTagNG-ADXL362, BitTagNG with the ADXL3
 # BitTagNG-ADXL362: design review
 
 **Board:** BitTagNG-ADXL362, board code BA (`Tags/BitTagNG-ADXL362/`)
-**Reviewed:** 2026-12-21, analysis run `2026-12-21_1515` (four layers, the designer's optimized layout); the first, two-layer layout is run `2026-12-21_1236`
+**Reviewed:** 2026-12-21, analysis run `2026-12-21_1945` (four layers, the designer's second optimization pass); the first pass is run `2026-12-21_1515` and the first, two-layer layout run `2026-12-21_1236`
 **Files:** `BitTagNG-ADXL362.kicad_sch`, `BitTagNG-ADXL362.kicad_pcb` (KiCad 10)
 **Parent design:** BitTagNG, reviewed 2026-08-31 (`../BitTagNG/BitTagNG-design-review.md`) and
 fabricated twice by PCBWay.
@@ -25,8 +25,8 @@ The board is now **four layers**, 0.4 mm thick: signals on F.Cu and B.Cu, a soli
 In1.Cu and a VIN plane on In2.Cu. The first layout kept BitTagNG's two layers and had no zones;
 the designer asked for the planes to simplify routing, and for parts to be brought in from the
 edges. The whole board was re-placed and re-routed, then the designer tightened the placement
-toward the core of the tag and improved the routes in KiCad. 22 footprints, 41 nets, 29 vias,
-2 planes, 120 mm of track.
+toward the core of the tag and improved the routes in KiCad, in two passes. 22 footprints, 41
+nets, 29 vias, 2 planes, 114 mm of track.
 
 **Verdict: no blockers.** What remains are confirmations to make with the fab order and on the
 bench, and the items BitTagNG's review already settled.
@@ -43,10 +43,10 @@ and listed under [Inherited from BitTagNG](#inherited-from-bittagng).
 | --- | --- |
 | KiCad ERC | 3 warnings (`lib_symbol_issues`, `multiple_net_names`, `pin_to_pin`), the same three as BitTagNG |
 | KiCad DRC with `--schematic-parity --refill-zones --severity-all`, in the board directory | No items at all. The 16 library-metadata items BitTagNG still has cleared when the designer updated the footprints from the library: pads unchanged, graphics and the J201/J401 type updated. No DRC exclusions |
-| Plane fill, from KiCad's own zone filler | GND (In1) and VIN (In2) are each one piece: 92.2 mm² and 88.6 mm² |
+| Plane fill, from KiCad's own zone filler | GND (In1) and VIN (In2) are each one piece: 92.4 mm² and 88.2 mm² |
 | Copper to edge, every track, via and pad | 0.448 mm minimum (a VIN via at the bottom edge); the rule is 0.30 mm |
-| Courtyard to edge | 0.53 mm minimum (C501), U501 and C2 0.55 mm, the rest 0.71 mm or more; the RV-3028 was 0.10 mm in the first layout |
-| Vias against pads and part bodies | No via overlaps an SMD pad; the NRST via touches the edge of Q501 pin 3 (0.02 mm), against BitTagNG's shipped 0.09 mm. Two vias sit under the ADXL362 body, clear of its pads, which the designer accepts |
+| Courtyard to edge | 0.53 mm minimum (C501), U501 0.55 mm, C2 0.56 mm, the rest 0.94 mm or more; the RV-3028 was 0.10 mm in the first layout |
+| Vias against pads and part bodies | No via overlaps an SMD pad or touches another net's pad. Three vias sit under the ADXL362 body (two GND, one WKUP4), which the designer accepts; the closest comes 0.111 mm from a pad of another net |
 | `padnet_crosscheck.py` | 22 footprints, 0 mismatches (U302 pad 9, PA3, to GND is deliberate) |
 | `stm32_pinmap.py` with ST's pin data | Pin numbering matches the package; SPI1 collisions as on BitTagNG (below) |
 | Analyzer rule source | `project_settings.source` and `rules_source` both name `BitTagNG-ADXL362.kicad_pro` |
@@ -67,7 +67,7 @@ Copied from imutag-smps, which PCBWay has made as four layers at 0.4 mm:
 | Core | 0.08 mm | |
 | In2.Cu | 0.035 mm | VIN plane |
 | Prepreg | 0.08 mm | |
-| B.Cu | 0.035 mm | Signals, U302, J201, Q501, C502 |
+| B.Cu | 0.035 mm | Signals, U302, J201 |
 
 Rules, also imutag-smps's: vias 0.5048/0.2 mm, so the annular ring is 0.152 mm (the two-layer
 layout's 0.102 mm is gone); copper to edge 0.30 mm; tracks and clearance 0.1016 mm; hole clearance
@@ -123,25 +123,30 @@ config both say so.
 ### Placement
 
 Every part's courtyard is at least 0.53 mm from the edge. Against the first layout: U501 moved in
-from 0.10 to 0.55 mm and C6 from 0.22 mm to 0.94 mm. The layout went through three rounds. In the
+from 0.10 to 0.55 mm and C6 from 0.22 mm to 0.94 mm. The layout went through four rounds. In the
 first four-layer layout the parts were spread to the edges. After the designer's first look, U302
 and U2 moved 0.5 mm right, and Q501 went to the back's upper-right corner with its base facing
 J201.5, so RST is a 1.9 mm back-side track. The designer then pulled the parts into the core of
 the tag: C2 and C501 sit along the bottom edge, U1 is turned 90°, D401 stands vertical beside the
-J401 tab, and C503 sits beside the MCU's right column. C502 is on the back beside the NRST pin. The
-pin assignments are BitTagNG's: no pin swaps were needed.
+J401 tab, and C503 sits beside the MCU's right column. In the designer's second pass Q501 and
+C502 moved to the front: Q501 stays in the upper-right corner, and C502 sits beside C503. The back
+now carries only U302 and J201, as BitTagNG's does. The pin assignments are BitTagNG's: no pin
+swaps were needed.
 
 ### Routing
 
-Power pads reach their planes through vias beside the pads. The designer's pass cut the vias from
-41 to 29 and the track length from 144 mm to 120 mm. NRST runs from Q501's collector, 8.4 mm on
-the front and 4.2 mm on the back, to C502 and pin 4: a long reset line, but C502 sits at the pin.
-SWDIO and RST are short back-side tracks to J201.
+Power pads reach their planes through vias beside the pads. The designer's passes cut the vias
+from 41 to 29 and the track length from 144 mm to 114 mm. NRST runs from Q501's collector to C502
+(3.1 mm) and on to pin 4 (6.2 mm, all but 0.8 mm of it on the front): 9.4 mm in all, down from
+13.5 mm. C502 is now 4.6 mm from the pin rather than beside it, the arrangement BitTagNG shipped
+with (C502 on the front, 5.4 mm from the pin). RST crosses to the back through one via beside
+Q501 and reaches J201.5 in 1.8 mm; SWDIO and SWCLK are short back-side tracks to J201.
 
 The ADXL362's GND pads 12, 13 and 16 join under the package to a GND via inside its pad ring, at
 (144.23, 107.09). The via is tented and clear of every pad; so is the WKUP4 via at (142.48, 105.44),
-inside the pad outline. The designer accepts vias under the ADXL362, and the datasheet does not
-forbid copper there.
+inside the pad outline, which joins its own pad 9. U302's exposed-pad GND via at (145.04, 108.36),
+on the other side, also falls under the ADXL362's body, 0.111 mm from pad 1 (VIN). The designer
+accepts vias under the ADXL362, and the datasheet does not forbid copper there.
 
 ---
 
@@ -151,13 +156,16 @@ forbid copper there.
 | --- | --- | --- |
 | R1 | Question | **Four layers at 0.4 mm.** Order from PCBWay, as imutag-smps was; JLCPCB did not offer it for UIUCTag. If the order goes elsewhere at 0.6 mm, the tag case must change too. |
 | R2 | Risk | **ADXL362 power-up.** The datasheet asks for the supplies to start below 100 mV for 200 ms and reach 1.6 V within 250 µs. VS is on VIN with no switch, as on BitTagv7, so the rise is set by inserting the cell or by the base. BitTag has worked this way; confirm on the bench with this board. |
-| R3 | Note | **Back-side parts changed.** The back now carries U302, J201, Q501 (upper right) and C502 (C404 moved to the front). The thickness is unchanged at 0.4 mm. `Mechanical/` has no BitTagNG case yet; a case made for this board must clear these back-side parts. |
 
 ### Settled during the review
 
 - **Vias overlapping SMD pads.** The NRST via overlapped Q501 pin 3 by 0.14 mm and the ACCEL_CS via
-  overlapped U2 pad 8, an LGA land, by 0.11 mm. The designer moved both: ACCEL_CS is clear, and NRST
-  touches the pin's edge by 0.02 mm. The GND vias that touched C4.2 and C6.2 were moved clear too.
+  overlapped U2 pad 8, an LGA land, by 0.11 mm. The designer moved both: ACCEL_CS is clear, and the
+  NRST via, which still touched the pin's edge by 0.02 mm, went when Q501 moved to the front. The
+  GND vias that touched C4.2 and C6.2 were moved clear too.
+- **Back-side parts.** The first passes put Q501 and C502 on the back, which a tag case would have
+  had to clear. The designer moved both to the front, so the back carries only U302 and J201, as on
+  BitTagNG.
 - **J201 and J401 in the placement file.** The library update made them SMD-type footprints, which
   put the tag points and the battery pads in the CPL. The designer excluded both from the position
   files; they were already excluded from the BOM.

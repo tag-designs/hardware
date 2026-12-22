@@ -47,7 +47,7 @@
       "U2 is an ADXL362 (BitTagv7's accelerometer), replacing BitTagNG's ADXL367. Its INT2 drives WKUP4, as BitTag firmware maps AWAKE to INT2 (ADXL362_REG_INTMAP2). INT1, NC (2, 15) and RES (3, 5, 10) are left open, which the datasheet allows.",
       "ADXL362 VS and VDDIO both run from VIN, each with its own 0.1 uF capacitor (C5 on VS, C1 on VDDIO). The ADXL367's C3 is gone.",
       "U501 is an RV-3028-C8 (same pinout and firmware as the C7, smaller package).",
-      "Board outline, the J201 tag points and the J301-J304 holes are unchanged from BitTagNG. The board is four layers, 0.4 mm (imutag-smps's stack): signals on F.Cu/B.Cu, GND plane on In1.Cu, VIN plane on In2.Cu. Re-placed and re-routed 2026-12-21; U302/U2 then moved 0.5 mm right, Q501 to the upper-right corner, and the designer tightened placement and routing.",
+      "Board outline, the J201 tag points and the J301-J304 holes are unchanged from BitTagNG. The board is four layers, 0.4 mm (imutag-smps's stack): signals on F.Cu/B.Cu, GND plane on In1.Cu, VIN plane on In2.Cu. Re-placed and re-routed 2026-12-21; U302/U2 then moved 0.5 mm right, and the designer tightened placement and routing in two passes; the second moved Q501 and C502 to the front, so the back carries only U302 and J201, as on BitTagNG.",
       "RV-3028-C8 EVI (pin 8) is tied to GND, as on BitTagNG; the application manual says EVI should not float."
     ],
     "host_pin_map": [
@@ -422,23 +422,23 @@
   ],
   "reviewer_notes": {
     "known_false_positives": [
-      "PS-002 / RP-002 / GP-001 plane islands, 'crosses plane gap' and 'reference plane gap': KiCad's own zone fill has GND (In1, 92.2 mm2) and VIN (In2, 88.6 mm2) each in one piece, and DRC reports 0 unconnected. The analyzer's union-find does not merge copper as KiCad does.",
+      "PS-002 / RP-002 / GP-001 plane islands, 'crosses plane gap' and 'reference plane gap': KiCad's own zone fill has GND (In1, 92.4 mm2) and VIN (In2, 88.2 mm2) each in one piece, and DRC reports 0 unconnected. The analyzer's union-find does not merge copper as KiCad does.",
       "RP-001 'missing stitching via at layer transition': signals change between the outer layers, which reference the GND and VIN planes; the planes are tied by decoupling at every supply pin. Slow SPI and a 32.768 kHz clock on a 17 mm board.",
       "CK-001 'clock on outer layer': clkout is 32.768 kHz.",
       "TV-001 / VP-001 'untented': the board sets (tenting (front yes) (back yes)), so vias ARE tented.",
       "Via in pad at U302 pad 33: the vias inside the exposed pad are GND, as the pad is (house practice, shipped on BitTagNG).",
       "PM-002 warnings measure courtyards: every courtyard is at least 0.53 mm from the edge (C501), and copper at least 0.448 mm.",
-      "Vias at pads: vias are 0.5048/0.2 mm (annular ring 0.152 mm) and none overlaps an SMD pad; the NRST via touches Q501 pin 3's edge by 0.02 mm (BitTagNG shipped with up to 0.09 mm). J201 and J401 are SMD-type footprints excluded from BOM and position files."
+      "Vias at pads: vias are 0.5048/0.2 mm (annular ring 0.152 mm) and none overlaps an SMD pad or touches another net's pad. J201 and J401 are SMD-type footprints excluded from BOM and position files."
     ],
     "open_items": [
       "Four layers at 0.4 mm: order from PCBWay (as imutag-smps). JLCPCB did not offer 0.4 mm four-layer for UIUCTag, which went to 0.6 mm; a thickness change moves the tag case too.",
       "ADXL362 power-up: the datasheet asks for the supplies to start below 100 mV for 200 ms and rise to 1.6 V within 250 us (600 us from fully discharged). VS sits on VIN with no switch, as on BitTagv7, so the rise is set by the cell insertion or the base. Confirm on the bench.",
-      "U2 GND pads 12, 13 and 16 join under the ADXL362 body to a tented GND via at (144.23, 107.09); the WKUP4 via at (142.48, 105.44) is also inside U2's pad outline. Both clear every pad. Vias under the ADXL362 are accepted by the designer (2026-12-21).",
-      "Closest copper to the edge: 0.448 mm (a VIN via at the bottom edge). Courtyards: C501 0.53 mm, U501 and C2 0.55 mm, the rest 0.71 mm or more.",
-      "Back side now carries U302, J201, Q501 (upper-right corner, base facing J201.5) and C502 (beside the NRST pin) (C404 is on the front). A tag case must clear them.",
+      "U2 GND pads 12, 13 and 16 join under the ADXL362 body to a tented GND via at (144.23, 107.09); the WKUP4 via at (142.48, 105.44) is also inside U2's pad outline, and U302's exposed-pad GND via at (145.04, 108.36) is under U2's body, 0.111 mm from U2.1 (VIN). All clear every other-net pad. Vias under the ADXL362 are accepted by the designer (2026-12-21).",
+      "Closest copper to the edge: 0.448 mm (a VIN via at the bottom edge). Courtyards: C501 0.53 mm, U501 0.55 mm, C2 0.56 mm, the rest 0.94 mm or more.",
+      "Back side carries only U302 and J201, as on BitTagNG; Q501, C502 and C404 are on the front. A tag case must clear U302 on the back. C502 (NRST) is 4.6 mm from the pin, as on BitTagNG (5.4 mm).",
       "VBAT is exposed on J201.2 with no charge control and the MS621 is rechargeable; document charge voltage and current."
     ],
     "suppression_scope": "VERIFIED 2026-08-31: only analyze_emc.py and analyze_thermal.py apply these suppressions. analyze_schematic.py and analyze_pcb.py load this config but do not filter their findings, so PR-002, PU-001, RS-001, CC-002, TE-001 and FD-001 below will still appear as active findings. Measured effect on this board: 19 of 35 EMC findings suppressed, 0 schematic/PCB findings. Treat the schematic/PCB entries as reviewer guidance to apply by hand.",
-    "review": "Design review 2026-12-21: BitTagNG-ADXL362-design-review.md. Designer-optimized four-layer layout: analysis run 2026-12-21_1515; the first, two-layer layout: run 2026-12-21_1236."
+    "review": "Design review 2026-12-21: BitTagNG-ADXL362-design-review.md. Designer-optimized four-layer layout: analysis run 2026-12-21_1945 (the previous pass, run 2026-12-21_1515); the first, two-layer layout: run 2026-12-21_1236."
   }
 }

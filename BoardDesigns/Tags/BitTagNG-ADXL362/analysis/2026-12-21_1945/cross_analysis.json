@@ -1,0 +1,162 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "analysis/2026-12-21_1945/schematic.json",
+      "analysis/2026-12-21_1945/pcb.json"
+    ],
+    "source_hashes": {
+      "analysis/2026-12-21_1945/schematic.json": "58c9272847cf63228a03e3b3c347938f905fcbf7e254919040e06fca5bdb2080",
+      "analysis/2026-12-21_1945/pcb.json": "03c9b5ee3f0ee58aa00651880e1344038c078c6dfe2cf6435905d3b31469c8b1"
+    },
+    "run_id": "20261221T172935Z-ceb2f4",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "analysis/2026-12-21_1945/schematic.json",
+        "sha256": "58c9272847cf63228a03e3b3c347938f905fcbf7e254919040e06fca5bdb2080",
+        "schema_version": "1.4.0",
+        "run_id": "20261221T172935Z-ceb2f4"
+      },
+      "pcb": {
+        "path": "analysis/2026-12-21_1945/pcb.json",
+        "sha256": "03c9b5ee3f0ee58aa00651880e1344038c078c6dfe2cf6435905d3b31469c8b1",
+        "schema_version": "1.4.0",
+        "run_id": "20261221T172935Z-ceb2f4"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "elapsed_s": 0.005,
+  "summary": {
+    "total_findings": 1,
+    "by_severity": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net /clkout: 80% reference plane coverage",
+      "description": "High-speed net /clkout has only 80% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "/clkout"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "finding_id": "cross_analysis:RP-002:/clkout",
+      "stages": [
+        "layout"
+      ]
+    }
+  ],
+  "assessments": [],
+  "trust_summary": {
+    "total_findings": 1,
+    "trust_level": "low",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 1,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 1,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 1,
+      "by_severity": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "by_category": {
+        "return_path": 1
+      },
+      "top_issues": [
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net /clkout: 80% reference plane coverage",
+          "description": "High-speed net /clkout has only 80% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "/clkout"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "finding_id": "cross_analysis:RP-002:/clkout",
+          "stages": [
+            "layout"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 1,
+      "by_category": {
+        "return_path": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net /clkout: 80% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 1,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "needs_review",
+        "pre_fab": "pass",
+        "bring_up": "pass"
+      },
+      "one_liner": "1 warning across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261221T172935Z-ceb2f4"
+  }
+}
