@@ -160,7 +160,7 @@ jobs:
 
       - name: Upload what the container produced
         if: steps.select.outputs.targets != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: board-figures
           path: |
