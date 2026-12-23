@@ -28,11 +28,11 @@ are not listed.
 ## Published pages
 
 - [Fabrication Orders](docs/src/orders.md) *(page)* — Every fabrication order of the boards, from JLCPCB, PCBWay and CircuitHub: which design, the text printed on the board, when, how many, and how each was made, with thickness changes and part substitutions, and a CSV export.
-- [Hardware](docs/src/index.md) *(page)* — The hardware documentation for the tag project: board designs, mechanical designs and board assembly, and how to get the designs from the hardware repository.
+- [Hardware](docs/src/index.md) *(page)* — The hardware documentation for the tag project: board designs and mechanical designs, and how to get the designs from the hardware repository.
 
 ### Assembly
 
-- [Board Assembly](docs/src/assembly/index.md) *(page)* — The bench procedure for turning a fabricated BitTag board into a deployable tag: dressing, programming, labelling, attaching the battery, conformal coating and the final check.
+- [Board Assembly](docs/src/assembly/index.md) *(page)* — Points to Building Tags on the project site, which is now the procedure for turning fabricated boards into deployable tags.
 
 ### Bases
 

@@ -1,7 +1,7 @@
 ---
 description: >-
-  The hardware documentation for the tag project: board designs, mechanical
-  designs and board assembly, and how to get the designs from the hardware
+  The hardware documentation for the tag project: board designs and
+  mechanical designs, and how to get the designs from the hardware
   repository.
 ---
 
@@ -21,7 +21,7 @@ fabricated board into a tag ready for a bird.
 | --- | --- |
 | [Board Designs](boards/index.md) | KiCad designs for tags, bases, chargers and bench equipment, and how fabrication outputs are generated |
 | [Mechanical Designs](mechanical/index.md) | Printed cases, adapters and jigs, and the parametric model behind the tag cases |
-| [Board Assembly](assembly/index.md) | Preparing a fabricated BitTag board: programming, labelling, battery, conformal coating |
+| [Board Assembly](assembly/index.md) | Now [Building Tags](https://tag-designs.github.io/use/get-tags/tag-building/) on the project site |
 
 The project overview, the tag families and the field guides are on the
 [project home](https://tag-designs.github.io/). The host applications,
